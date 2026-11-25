@@ -163,6 +163,8 @@ Variables</h2></td></tr>
 <tr class="memdesc:ga18d28e67a778ad982416254773f0241f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Four-character blob identifier used for data blobs in CBO data.  <br /></td></tr>
 <tr class="memitem:ga5de713bac1e2b01f1b8f25ae94cc6ba6" id="r_ga5de713bac1e2b01f1b8f25ae94cc6ba6"><td class="memItemLeft">constexpr size_t&#160;</td><td class="memItemRight"><a class="el" href="#ga5de713bac1e2b01f1b8f25ae94cc6ba6">Bond::BOND_BLOB_ID_LENGTH</a> = 4</td></tr>
 <tr class="memdesc:ga5de713bac1e2b01f1b8f25ae94cc6ba6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of bytes in a CBO blob identifier.  <br /></td></tr>
+<tr class="memitem:gaf9abe23994b23109f2937719b03c295a" id="r_gaf9abe23994b23109f2937719b03c295a"><td class="memItemLeft">constexpr size_t&#160;</td><td class="memItemRight"><a class="el" href="#gaf9abe23994b23109f2937719b03c295a">Bond::BOND_EXT_ENTRY_SIZE</a> = 6</td></tr>
+<tr class="memdesc:gaf9abe23994b23109f2937719b03c295a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of bytes in an entry of a function's extended instruction table in CBO data: a 16-bit opcode followed by a 32-bit operand.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>These classes implement tools for querying, validating and debugging <a class="el" href="namespace_bond.html">Bond</a> parse trees and compiled code. </p>
@@ -447,6 +449,30 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Four-character blob identifier used for data blobs in CBO data. </p>
+
+</div>
+</div>
+<a id="gaf9abe23994b23109f2937719b03c295a" name="gaf9abe23994b23109f2937719b03c295a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf9abe23994b23109f2937719b03c295a">&#9670;&#160;</a></span>BOND_EXT_ENTRY_SIZE</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t Bond::BOND_EXT_ENTRY_SIZE = 6</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Number of bytes in an entry of a function's extended instruction table in CBO data: a 16-bit opcode followed by a 32-bit operand. </p>
 
 </div>
 </div>

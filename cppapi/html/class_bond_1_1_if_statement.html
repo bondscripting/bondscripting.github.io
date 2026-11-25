@@ -155,6 +155,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a6db6f9725b5d1f6b30fbb7afaf6688d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the else-branch statement.  <br /></td></tr>
 <tr class="memitem:a3cea3b8f1ed416b21c8a61bd607872c2" id="r_a3cea3b8f1ed416b21c8a61bd607872c2"><td class="memItemLeft">const <a class="el" href="class_bond_1_1_parse_node.html">ParseNode</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a3cea3b8f1ed416b21c8a61bd607872c2">GetElseStatement</a> () const</td></tr>
 <tr class="memdesc:a3cea3b8f1ed416b21c8a61bd607872c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the else-branch statement.  <br /></td></tr>
+<tr class="memitem:a98cb3d73be010a3bd65fba10d0f85314" id="r_a98cb3d73be010a3bd65fba10d0f85314"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a98cb3d73be010a3bd65fba10d0f85314">ThenEndsWithJump</a> () const</td></tr>
+<tr class="memdesc:a98cb3d73be010a3bd65fba10d0f85314"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if control can't reach the end of the then-branch.  <br /></td></tr>
+<tr class="memitem:a431f4b1f7bcf54de42e15443bd6132e7" id="r_a431f4b1f7bcf54de42e15443bd6132e7"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a431f4b1f7bcf54de42e15443bd6132e7">SetThenEndsWithJump</a> (bool endsWithJump)</td></tr>
+<tr class="memdesc:a431f4b1f7bcf54de42e15443bd6132e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets whether control can't reach the end of the then-branch.  <br /></td></tr>
 <tr class="inherit_header pub_methods_class_bond_1_1_list_parse_node"><td colspan="2">Public Member Functions inherited from <a class="el" href="class_bond_1_1_list_parse_node.html">Bond::ListParseNode</a></td></tr>
 <tr class="memitem:ad34e3a955708dfa0ff6be03639492619 pub_methods_class_bond_1_1_list_parse_node" id="r_ad34e3a955708dfa0ff6be03639492619"><td class="memItemLeft">virtual&#160;</td><td class="memItemRight"><a class="el" href="class_bond_1_1_list_parse_node.html#ad34e3a955708dfa0ff6be03639492619">~ListParseNode</a> ()</td></tr>
 <tr class="memdesc:ad34e3a955708dfa0ff6be03639492619 pub_methods_class_bond_1_1_list_parse_node"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroys a <a class="el" href="class_bond_1_1_list_parse_node.html" title="Base class for parse nodes that can be linked into singly linked lists.">ListParseNode</a> object.  <br /></td></tr>
@@ -542,6 +546,66 @@ Additional Inherited Members</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Returns the then-branch statement. </p>
+
+</div>
+</div>
+<a id="a431f4b1f7bcf54de42e15443bd6132e7" name="a431f4b1f7bcf54de42e15443bd6132e7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a431f4b1f7bcf54de42e15443bd6132e7">&#9670;&#160;</a></span>SetThenEndsWithJump()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Bond::IfStatement::SetThenEndsWithJump </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>endsWithJump</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets whether control can't reach the end of the then-branch. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">endsWithJump</td><td>True if every path through the then-branch ends in a jump. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a98cb3d73be010a3bd65fba10d0f85314" name="a98cb3d73be010a3bd65fba10d0f85314"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a98cb3d73be010a3bd65fba10d0f85314">&#9670;&#160;</a></span>ThenEndsWithJump()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Bond::IfStatement::ThenEndsWithJump </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns true if control can't reach the end of the then-branch. </p>
 
 </div>
 </div>

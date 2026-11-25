@@ -8,6 +8,7 @@ var group__tools =
         [ "mDataBlobIdIndex", "struct_bond_1_1_cbo_validator_1_1_result.html#a5d9807e98aaabb7d8f7ebad13f988504", null ],
         [ "mDataCount", "struct_bond_1_1_cbo_validator_1_1_result.html#a2987df002f6d3a382bc70af58fcaea19", null ],
         [ "mDataSize", "struct_bond_1_1_cbo_validator_1_1_result.html#a0051f0f2a4a874903a2c8a5aa33dadc6", null ],
+        [ "mExtEntryCount", "struct_bond_1_1_cbo_validator_1_1_result.html#a92503ae1f2f2dd3cb538fb362f43cc06", null ],
         [ "mFunctionBlobIdIndex", "struct_bond_1_1_cbo_validator_1_1_result.html#a374d9e36f86a6aab015d4729cb8021fd", null ],
         [ "mFunctionCount", "struct_bond_1_1_cbo_validator_1_1_result.html#aa9e263c65e753a3cc2cc59949e83d222", null ],
         [ "mListBlobIdIndex", "struct_bond_1_1_cbo_validator_1_1_result.html#af2bf31de7db546b8d9bdcb93025bbb74", null ],
@@ -125,6 +126,7 @@ var group__tools =
     [ "Bond::IsCBOFormatSupported", "group__tools.html#gae32e8641d70ac83b719260758886f3cb", null ],
     [ "Bond::BOND_BLOB_ID_LENGTH", "group__tools.html#ga5de713bac1e2b01f1b8f25ae94cc6ba6", null ],
     [ "Bond::BOND_DATA_BLOB_ID", "group__tools.html#ga18d28e67a778ad982416254773f0241f", null ],
+    [ "Bond::BOND_EXT_ENTRY_SIZE", "group__tools.html#gaf9abe23994b23109f2937719b03c295a", null ],
     [ "Bond::BOND_FUNCTION_BLOB_ID", "group__tools.html#gabd4127a50b9f70b3d7f56c2060e0ef06", null ],
     [ "Bond::BOND_LIST_BLOB_ID", "group__tools.html#gaad4d09607526fa32b2f0bacb3a3441f0", null ]
 ];

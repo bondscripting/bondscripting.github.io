@@ -32,6 +32,7 @@ var hierarchy =
       [ "Bond::InvocationStackFrame", "class_bond_1_1_invocation_stack_frame.html", null ]
     ] ],
     [ "Bond::Exception", "class_bond_1_1_exception.html", null ],
+    [ "Bond::ExtEntry", "struct_bond_1_1_ext_entry.html", null ],
     [ "Bond::FrontEnd", "class_bond_1_1_front_end.html", null ],
     [ "Bond::Function", "struct_bond_1_1_function.html", null ],
     [ "Bond::InputStreamAdaptor", "class_bond_1_1_input_stream_adaptor.html", null ],

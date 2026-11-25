@@ -109,6 +109,7 @@ var class_bond_1_1_compiler_error =
       [ "STRING_TABLE_OVERFLOW", "class_bond_1_1_compiler_error.html#a430955157112716ca7099c81e8eaff4ca4a0e167207f8ab04eca756da779b4a00", null ],
       [ "QUALIFIED_NAME_TABLE_OVERFLOW", "class_bond_1_1_compiler_error.html#a430955157112716ca7099c81e8eaff4ca256192df96def49fd4e38a59d5af0fed", null ],
       [ "STRING_OVERFLOW", "class_bond_1_1_compiler_error.html#a430955157112716ca7099c81e8eaff4ca4544bf779380af604e391f705cc97adc", null ],
+      [ "EXT_TABLE_OVERFLOW", "class_bond_1_1_compiler_error.html#a430955157112716ca7099c81e8eaff4cac5b00af8e8a3c485592e1d65a6b4f4d3", null ],
       [ "INTERNAL_ERROR", "class_bond_1_1_compiler_error.html#a430955157112716ca7099c81e8eaff4cafbff367435dc427c53770c388d20dc2e", null ]
     ] ],
     [ "CompilerError", "class_bond_1_1_compiler_error.html#a63542242178727d42f4ef8d702c82a95", null ],

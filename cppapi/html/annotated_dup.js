@@ -33,6 +33,7 @@ var annotated_dup =
       [ "Exception", "class_bond_1_1_exception.html", "class_bond_1_1_exception" ],
       [ "Expression", "class_bond_1_1_expression.html", "class_bond_1_1_expression" ],
       [ "ExpressionStatement", "class_bond_1_1_expression_statement.html", "class_bond_1_1_expression_statement" ],
+      [ "ExtEntry", "struct_bond_1_1_ext_entry.html", "struct_bond_1_1_ext_entry" ],
       [ "ForStatement", "class_bond_1_1_for_statement.html", "class_bond_1_1_for_statement" ],
       [ "FrontEnd", "class_bond_1_1_front_end.html", "class_bond_1_1_front_end" ],
       [ "Function", "struct_bond_1_1_function.html", "struct_bond_1_1_function" ],

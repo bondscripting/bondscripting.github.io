@@ -32,11 +32,17 @@ var group__vm =
       [ "mSize", "struct_bond_1_1_return_signature.html#a18ee14852b7d1bc8acad1e9463cef595", null ],
       [ "mType", "struct_bond_1_1_return_signature.html#a318f27a8ccba9a3cc3bcf6afda5f4b3e", null ]
     ] ],
+    [ "Bond::ExtEntry", "struct_bond_1_1_ext_entry.html", [
+      [ "mOpCode", "struct_bond_1_1_ext_entry.html#a23bf11eb7af741d37db201ca43a0a659", null ],
+      [ "mOperand", "struct_bond_1_1_ext_entry.html#acfb40fdd46c8a7a174063a9fe27d7a28", null ]
+    ] ],
     [ "Bond::Function", "struct_bond_1_1_function.html", [
       [ "IsNative", "struct_bond_1_1_function.html#a0bf5bcd2a06e38d8ecf0b111e507fdaa", null ],
       [ "mArgSize", "struct_bond_1_1_function.html#afb63a56e268992b8e10fa410e098d136", null ],
       [ "mCodeSize", "struct_bond_1_1_function.html#a6fb96268dd0ce3c6eb4968834ddf927b", null ],
       [ "mConstantTable", "struct_bond_1_1_function.html#a3eda26969a6a790b6119bfdd901bebb2", null ],
+      [ "mExtCount", "struct_bond_1_1_function.html#af5907f0749cfde2931c6f14c8bd9b82c", null ],
+      [ "mExtTable", "struct_bond_1_1_function.html#afcde004b3ecab88e37c26bfe06e533e8", null ],
       [ "mFramePointerAlignment", "struct_bond_1_1_function.html#a054b4b4b84e5df6e52527dae32a96281", null ],
       [ "mLocalSize", "struct_bond_1_1_function.html#ad272f0fc91eee6bb7ebc99805782b6fb", null ],
       [ "mName", "struct_bond_1_1_function.html#aaac71471cc407930ef4128b525669dde", null ],

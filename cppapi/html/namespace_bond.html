@@ -185,6 +185,8 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Base class for expression nodes.  <a href="class_bond_1_1_expression.html#details">More...</a><br /></td></tr>
 <tr class="memitem:ExpressionStatement" id="r_ExpressionStatement"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_bond_1_1_expression_statement.html">ExpressionStatement</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Represents a statement that evaluates an expression.  <a href="class_bond_1_1_expression_statement.html#details">More...</a><br /></td></tr>
+<tr class="memitem:ExtEntry" id="r_ExtEntry"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_bond_1_1_ext_entry.html">ExtEntry</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">An entry of a function's extended instruction table, executed by the ext instruction.  <a href="struct_bond_1_1_ext_entry.html#details">More...</a><br /></td></tr>
 <tr class="memitem:ForStatement" id="r_ForStatement"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_bond_1_1_for_statement.html">ForStatement</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Represents a for loop and its local scope.  <a href="class_bond_1_1_for_statement.html#details">More...</a><br /></td></tr>
 <tr class="memitem:FrontEnd" id="r_FrontEnd"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_bond_1_1_front_end.html">FrontEnd</a></td></tr>
@@ -442,240 +444,235 @@ Enumerations</h2></td></tr>
 , <br />
 &#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a86eced4a6440918cc80701fd52925132">OPCODE_CONSTD_2</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6aa7604cac3f3826d3e947b0b4dd0bb36f">OPCODE_LOADFP</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a8900959c4279ab879ccff7f6f183bc71">OPCODE_LOADFPW</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6aafdabd06627d01b2a0f94644fd763d62">OPCODE_LOADEA</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a9fa6b2dcbc920d6e048ac4a5021f8169">OPCODE_LOADSTR</a>
 , <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a9fa6b2dcbc920d6e048ac4a5021f8169">OPCODE_LOADSTR</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a760d7e84cd3b6fb6585eaa4b9603c613">OPCODE_LOADC</a>
+&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a760d7e84cd3b6fb6585eaa4b9603c613">OPCODE_LOADC</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a1176476428b8a7a1d30727aab5fc481f">OPCODE_LOADUC</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a4497965bdcdb40b505422bf6637c906d">OPCODE_LOADS</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a27ab47f2efa9d32fc04ab33e3914c6e9">OPCODE_LOADUS</a>
 , <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a27ab47f2efa9d32fc04ab33e3914c6e9">OPCODE_LOADUS</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a88377ee7fee5152809836611da842c7e">OPCODE_LOAD32</a>
+&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a88377ee7fee5152809836611da842c7e">OPCODE_LOAD32</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a1bcfb79a18a514df80989e395644be5c">OPCODE_LOAD64</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a735c4146ba6dc252e352de390345e5b4">OPCODE_LOADMEMW</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6aba566df9e4588187083a40c301295b52">OPCODE_LOAD32O</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ab735d5eebd2f0f937e92b070a5c8733a">OPCODE_LOAD64O</a>
 , <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6aac5e4a7a19e1e95aa596176c4ca26e10">OPCODE_STOREC</a>
+&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a63101d40787ccf91660edb0c63362416">OPCODE_LOADMEM</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6aac5e4a7a19e1e95aa596176c4ca26e10">OPCODE_STOREC</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a41d03e796781d0bb63930c3098bce599">OPCODE_STORES</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a943081c8ebe8f8120da09bae81683ae7">OPCODE_STORE32</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a34f84f94f59e714474cff459630255ab">OPCODE_STORE64</a>
 , <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a704bf27abe815a5c1506166b6da7ee62">OPCODE_PUSHC</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a0f2919e8543f142b013ec580d475a280">OPCODE_PUSHCW</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ac1a9ebabc1cf6be2bf790959d9a6685b">OPCODE_PUSHUC</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a29812754363703b6933983295ae9bf2c">OPCODE_PUSHUCW</a>
+&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a34f84f94f59e714474cff459630255ab">OPCODE_STORE64</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a04c78fb3eacd95727ff6f1728826cb0a">OPCODE_STORE32O</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a873eb85b47d49b8f655c2ed578ed4649">OPCODE_STORE64O</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a704bf27abe815a5c1506166b6da7ee62">OPCODE_PUSHC</a>
 , <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ad79ad734053e7e7d9d8ec6361e321df5">OPCODE_PUSHS</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a01745c7ea0fd5e7483c9b4afbd3ff11d">OPCODE_PUSHSW</a>
+&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ac1a9ebabc1cf6be2bf790959d9a6685b">OPCODE_PUSHUC</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ad79ad734053e7e7d9d8ec6361e321df5">OPCODE_PUSHS</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a0efc4226ca8c5dda8b860c068031d8ca">OPCODE_PUSHUS</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a89065e3aaed005e5305ac2c8c8b27d96">OPCODE_PUSHUSW</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a10ab47c3e99b5ec9bf8d3e4d2936edba">OPCODE_PUSH32</a>
 , <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a10ab47c3e99b5ec9bf8d3e4d2936edba">OPCODE_PUSH32</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ab7ee1337347a1b54eaf594dba51c42dd">OPCODE_PUSH32W</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ac8a3937790238dc1bfae38f2ce73e9dd">OPCODE_PUSH32_P0</a>
+&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ac8a3937790238dc1bfae38f2ce73e9dd">OPCODE_PUSH32_P0</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a2d8a03637f3d2b6b8d274585502128fb">OPCODE_PUSH32_P1</a>
-, <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ad0c54c2ae8b9428e0940914988141630">OPCODE_PUSH32_P2</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ad0c54c2ae8b9428e0940914988141630">OPCODE_PUSH32_P2</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a13a9f64734d0fdbd2dfcce7aea37fbee">OPCODE_PUSH32_P3</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a9edc5682a109f268d293cdbecbd6f01f">OPCODE_PUSH32_L0</a>
+, <br />
+&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a9edc5682a109f268d293cdbecbd6f01f">OPCODE_PUSH32_L0</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a54713a15bbce1821d804e6ae41466265">OPCODE_PUSH32_L1</a>
-, <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a52fc1860444a7ca3ab79d0c5cc84f32c">OPCODE_PUSH32_L2</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a52fc1860444a7ca3ab79d0c5cc84f32c">OPCODE_PUSH32_L2</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ad552da3d5fad300a8f53f8b3420e6edc">OPCODE_PUSH32_L3</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a0731cad1af5049eb53888a58ff42e7dd">OPCODE_PUSH64</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6af9d480ffcc722d4454a1abaa8a530c9f">OPCODE_PUSH64W</a>
 , <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a283212796472c93124b8343040b5a038">OPCODE_PUSH64_P0</a>
+&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a0731cad1af5049eb53888a58ff42e7dd">OPCODE_PUSH64</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a283212796472c93124b8343040b5a038">OPCODE_PUSH64_P0</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a80926e4fbd2c73507ae4229521d4cd65">OPCODE_PUSH64_P1</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a42c8455a6734e1db2bc70f67a3a4a4e3">OPCODE_PUSH64_P2</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6af65043807bbb122613fc89373670fd63">OPCODE_PUSH64_P3</a>
 , <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a07ecf9ac1c2e3465de4570a512ea8528">OPCODE_PUSH64_L0</a>
+&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6af65043807bbb122613fc89373670fd63">OPCODE_PUSH64_P3</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a07ecf9ac1c2e3465de4570a512ea8528">OPCODE_PUSH64_L0</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a324f7a906162a43c84f624875b88bc44">OPCODE_PUSH64_L1</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6af4f1c41d8f781fb73d434b2cba4b4161">OPCODE_PUSH64_L2</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6af43d98ae29da4fe0490159fce5c1fb1a">OPCODE_PUSH64_L3</a>
 , <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6af2221342b5f39d7346ecbd932380d961">OPCODE_POP</a>
+&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6af43d98ae29da4fe0490159fce5c1fb1a">OPCODE_PUSH64_L3</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6af2221342b5f39d7346ecbd932380d961">OPCODE_POP</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ae52f1b8c455bf3e1ab7a6bae4c8e7fec">OPCODE_POPC</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6aff4880a0ae5973a3fe0a1d48b296672c">OPCODE_POPCW</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ab8be9e9e28b1338fd88abf49a043db22">OPCODE_POPS</a>
 , <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a6cc5f8f2d10773c98c45e3d5d832aff5">OPCODE_POPSW</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a3bbe92018a9583eef7f28d515a1e19b2">OPCODE_POP32</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ab0f85fbdd60cf9d6d9d5af6eb58749e6">OPCODE_POP32W</a>
+&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a3bbe92018a9583eef7f28d515a1e19b2">OPCODE_POP32</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ae8e487e3dd972c3bd371655f62a658f1">OPCODE_POP32_P0</a>
-, <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a5607ef5bf34bde717b4f755e98a1942c">OPCODE_POP32_P1</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a5607ef5bf34bde717b4f755e98a1942c">OPCODE_POP32_P1</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a3aba9827da6a64b2a491c1d67a35f6cc">OPCODE_POP32_P2</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a9010ad4e781b78e6b4d5c5b9add8e7dc">OPCODE_POP32_P3</a>
+, <br />
+&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a9010ad4e781b78e6b4d5c5b9add8e7dc">OPCODE_POP32_P3</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a4171139aa7092970f3d247a13612aa38">OPCODE_POP32_L0</a>
-, <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ae33246292de563c980f7e0c6fe742751">OPCODE_POP32_L1</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ae33246292de563c980f7e0c6fe742751">OPCODE_POP32_L1</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a877d7036b7c342353fb5ccc5a8f52e73">OPCODE_POP32_L2</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6aa2bc51af3372591c137a2889b85d7233">OPCODE_POP32_L3</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ad926032ca17ddd6b324a492a67d6ad71">OPCODE_POP64</a>
 , <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ade09eca40c692952a24165ce2191d5b7">OPCODE_POP64W</a>
+&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6aa2bc51af3372591c137a2889b85d7233">OPCODE_POP32_L3</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ad926032ca17ddd6b324a492a67d6ad71">OPCODE_POP64</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a865bc04df55f822e77d36dc5dfa027de">OPCODE_POP64_P0</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a383b9ece8ee77865c54341b068ed22a1">OPCODE_POP64_P1</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ab14c329bb8538c972a4b23b08ce63971">OPCODE_POP64_P2</a>
 , <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a26b7ffe0a27453f3ded6c0ba3087c7b8">OPCODE_POP64_P3</a>
+&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ab14c329bb8538c972a4b23b08ce63971">OPCODE_POP64_P2</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a26b7ffe0a27453f3ded6c0ba3087c7b8">OPCODE_POP64_P3</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a7e8ca370cdca7318304b17f016f34354">OPCODE_POP64_L0</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a799458384c86c02d67b09a2860f2e9b9">OPCODE_POP64_L1</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a80bb9cf396328361ec77954607fdc4ec">OPCODE_POP64_L2</a>
 , <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a4cf94e9b6b8f2489a1cffeb24cc6c5ef">OPCODE_POP64_L3</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ab6e9efffb7cb57f43db9459cc66848dd">OPCODE_MEMCOPYW</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a95178c351e18ec89f0e4d76b6c004a77">OPCODE_MEMZEROW</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6aca4aed31a7bf9b2d20eb0db7dc562f2e">OPCODE_DUP</a>
+&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a80bb9cf396328361ec77954607fdc4ec">OPCODE_POP64_L2</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a4cf94e9b6b8f2489a1cffeb24cc6c5ef">OPCODE_POP64_L3</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ad703d170fe5b28e0896a559647b74370">OPCODE_MEMCOPY</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a3ed7657ef4195742ea2094ae61cba006">OPCODE_MEMZERO</a>
 , <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a3f75df975e2723d42222022cee1af4ca">OPCODE_DUPINS</a>
+&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6aca4aed31a7bf9b2d20eb0db7dc562f2e">OPCODE_DUP</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a3f75df975e2723d42222022cee1af4ca">OPCODE_DUPINS</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6aa85579b6a897bd7a040ae3ef8c80bab5">OPCODE_SWAP</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a3fa7353d11e2da19b04339f1db4ae245">OPCODE_ITOC</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a1a90be8b65eb805dd3d26d1cb82e83ef">OPCODE_UITOUC</a>
 , <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a211b40eeebbead29addd84a345a68bdf">OPCODE_ITOS</a>
+&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a1a90be8b65eb805dd3d26d1cb82e83ef">OPCODE_UITOUC</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a211b40eeebbead29addd84a345a68bdf">OPCODE_ITOS</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a7f5d645ed980d61a5892e552e5ddb0e5">OPCODE_UITOUS</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a8cfa022898c2185c812c2111ad6f545b">OPCODE_ITOL</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6acb584e4ad8791358941ecf238894ec66">OPCODE_UITOUL</a>
 , <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ad82d27d2f95448ff9d0ff132ffeea4d1">OPCODE_ITOF</a>
+&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6acb584e4ad8791358941ecf238894ec66">OPCODE_UITOUL</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ad82d27d2f95448ff9d0ff132ffeea4d1">OPCODE_ITOF</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6aff4bf2909007cec71e26481ab9950ffd">OPCODE_UITOF</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a556832d81bd5c6f76df0b76e10fafd00">OPCODE_ITOD</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ac5d9da5165daec0e2f68134fbd248f5c">OPCODE_UITOD</a>
 , <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a784af2fcaa9160f704a1f4d7b95e9399">OPCODE_LTOI</a>
+&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ac5d9da5165daec0e2f68134fbd248f5c">OPCODE_UITOD</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a784af2fcaa9160f704a1f4d7b95e9399">OPCODE_LTOI</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a016472e6e35dcc92674d77838c50d42d">OPCODE_LTOF</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a5098b69013726d9c7a4099574af36474">OPCODE_ULTOF</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6aae51705e82c9a956353956b4d1c294fa">OPCODE_LTOD</a>
 , <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6aa0ccc786aa3c9c664c34d71885d40f5b">OPCODE_ULTOD</a>
+&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6aae51705e82c9a956353956b4d1c294fa">OPCODE_LTOD</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6aa0ccc786aa3c9c664c34d71885d40f5b">OPCODE_ULTOD</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a9675f1f08b4815dad963904c9c3ffb78">OPCODE_FTOI</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6abc1f1501a6d2e538ea082440bbfda972">OPCODE_FTOUI</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a80c49b07a38c9417f966a535ae8631e4">OPCODE_FTOL</a>
 , <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6afaceea698d19abc469cdbf33c19d532d">OPCODE_FTOUL</a>
+&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a80c49b07a38c9417f966a535ae8631e4">OPCODE_FTOL</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6afaceea698d19abc469cdbf33c19d532d">OPCODE_FTOUL</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ac1a28cb5eeb96cdfaf183ca0be222d16">OPCODE_FTOD</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a8cb31bcd9eb772b1395074118c6a8204">OPCODE_DTOI</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a83acba0772270f7bdbbbf3009b4a6926">OPCODE_DTOUI</a>
 , <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ad117e5f454d809e7cf5d02681018404c">OPCODE_DTOL</a>
+&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a83acba0772270f7bdbbbf3009b4a6926">OPCODE_DTOUI</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ad117e5f454d809e7cf5d02681018404c">OPCODE_DTOL</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a72d8416cd5abda0a18c576b618af8e37">OPCODE_DTOUL</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6af3b14211361c4e89071d9dc8a4f31779">OPCODE_DTOF</a>
+, <br />
+&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a13d72fac2b114b42509a74a0bcbb8b29">OPCODE_PTRADDC</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a37be172b12359eb02d201674e7836db2">OPCODE_PTROFFI</a>
-, <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a8e5e9c12bcc16ff51932d6a8be41c727">OPCODE_PTROFFL</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a8e5e9c12bcc16ff51932d6a8be41c727">OPCODE_PTROFFL</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a6a0354a6434ea828196294d79adaf471">OPCODE_PTRDIFF</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a0cedaa9edf74facfa62de289d9f4e702">OPCODE_INCI</a>
+, <br />
+&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a0cedaa9edf74facfa62de289d9f4e702">OPCODE_INCI</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a751154513f473a99686122b1a012b302">OPCODE_INCL</a>
-, <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a411810dd47b783a82267df6dce7bc9c6">OPCODE_ADDI</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a411810dd47b783a82267df6dce7bc9c6">OPCODE_ADDI</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a35b92fe69157faae509d27c46bd4586e">OPCODE_ADDL</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6abd43eee4c2af64074eddfb46a14bd0cc">OPCODE_ADDF</a>
+, <br />
+&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6abd43eee4c2af64074eddfb46a14bd0cc">OPCODE_ADDF</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ad58a15d813bc2321ee6817150f62f374">OPCODE_ADDD</a>
-, <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a6b3881679915556ca094076cf86e0c41">OPCODE_SUBI</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a6b3881679915556ca094076cf86e0c41">OPCODE_SUBI</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a03960b19ef41e54a966235bb64d02bdd">OPCODE_SUBL</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a3fac46e6d3fb5ebb0e52111602180d8b">OPCODE_SUBF</a>
+, <br />
+&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a3fac46e6d3fb5ebb0e52111602180d8b">OPCODE_SUBF</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6aaee25bc85804a198b9cb80e9e72eee27">OPCODE_SUBD</a>
-, <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6abae27ddd635904bab6ed8bc26e1e2a30">OPCODE_MULI</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6abae27ddd635904bab6ed8bc26e1e2a30">OPCODE_MULI</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6acadc3609872b8adbc5ad6c3e44ae9bf4">OPCODE_MULL</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a88d8410b70f79b39ecdcea3cbdc97314">OPCODE_MULF</a>
+, <br />
+&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a88d8410b70f79b39ecdcea3cbdc97314">OPCODE_MULF</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6affb3d6e63ff33cc8f6b675096ee0c9a6">OPCODE_MULD</a>
-, <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a212c706ba3505148721f14130f3f0442">OPCODE_DIVI</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a212c706ba3505148721f14130f3f0442">OPCODE_DIVI</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ab2fa3c128eaf75a9f740a9185bf3aa4c">OPCODE_DIVUI</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a2187c9cce121504d8655322316639a18">OPCODE_DIVL</a>
+, <br />
+&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a2187c9cce121504d8655322316639a18">OPCODE_DIVL</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a876d77ba82eede320baa3f4ace65623e">OPCODE_DIVUL</a>
-, <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ad07e0f87c9863017ac962e8223044225">OPCODE_DIVF</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ad07e0f87c9863017ac962e8223044225">OPCODE_DIVF</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ac77ef5fca50ed3a4d1e1627cf9e6ccb8">OPCODE_DIVD</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a0da8378be4faf5517ff3221bd87ca585">OPCODE_REMI</a>
+, <br />
+&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a0da8378be4faf5517ff3221bd87ca585">OPCODE_REMI</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ad54df7d8857d8c41837f9302a647e0d2">OPCODE_REMUI</a>
-, <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6aafc29c6ef130cafee989b7ebfeb7fbee">OPCODE_REML</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6aafc29c6ef130cafee989b7ebfeb7fbee">OPCODE_REML</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a2af9162c487827728674a6ae5a673a36">OPCODE_REMUL</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ae9b79473d904b718adfc9b3c8f4238f4">OPCODE_LSHI</a>
+, <br />
+&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ae9b79473d904b718adfc9b3c8f4238f4">OPCODE_LSHI</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ab76ba2b7df2edbf6e3d22422d6a06531">OPCODE_LSHL</a>
-, <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a4a1c36f6e448f59cfe0cce1e71ec0ffe">OPCODE_RSHI</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a4a1c36f6e448f59cfe0cce1e71ec0ffe">OPCODE_RSHI</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6abf97670a032f76d4bb5edb6b675e14ab">OPCODE_RSHUI</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6add830b82f0d5b6b884d330a32cd70ca6">OPCODE_RSHL</a>
+, <br />
+&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6add830b82f0d5b6b884d330a32cd70ca6">OPCODE_RSHL</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a6c9191451ac00375e2da6176bdc4ade3">OPCODE_RSHUL</a>
-, <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6aad2e9478426e2f65dd20143ca5cdc5e1">OPCODE_ANDI</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6aad2e9478426e2f65dd20143ca5cdc5e1">OPCODE_ANDI</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a25907fa39c796e493662f97785155f66">OPCODE_ANDL</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a6c08f66351d7dc90bb74ad522a7738a4">OPCODE_ORI</a>
+, <br />
+&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a6c08f66351d7dc90bb74ad522a7738a4">OPCODE_ORI</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6aa91528f020f2bd53f8453a76c32621d4">OPCODE_ORL</a>
-, <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6aaba3408ce72f867506a107e31b05ec21">OPCODE_XORI</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6aaba3408ce72f867506a107e31b05ec21">OPCODE_XORI</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6aab2ae3428e304dd020fac53337acc64f">OPCODE_XORL</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a47b074d4dfb2eb735f2173aabd1a644f">OPCODE_NEGI</a>
+, <br />
+&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a47b074d4dfb2eb735f2173aabd1a644f">OPCODE_NEGI</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6adbbe7d564ef678abd3cec4263561f212">OPCODE_NEGL</a>
-, <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6aa732a944ffbe97a4e2b96c4c32a96083">OPCODE_NEGF</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6aa732a944ffbe97a4e2b96c4c32a96083">OPCODE_NEGF</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a11e41c9a5280154f8ceeffcb5d6c56b7">OPCODE_NEGD</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ac3fb9625278144557308999fb7334abd">OPCODE_NOT</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a6b0cd2421b2b347716bc5f1d32fd7f83">OPCODE_CMPEQI</a>
 , <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6aa9b4231115b7f266f8375b3f9a2d738b">OPCODE_CMPEQL</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a3e2ff9f6b912a524e2bde3d8d2fa2143">OPCODE_CMPEQF</a>
+&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ac3fb9625278144557308999fb7334abd">OPCODE_NOT</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6afdffc9f7e5b4e0c4b6115dc669a92404">OPCODE_TSTL</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a6b0cd2421b2b347716bc5f1d32fd7f83">OPCODE_CMPEQI</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6aa9b4231115b7f266f8375b3f9a2d738b">OPCODE_CMPEQL</a>
+, <br />
+&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a3e2ff9f6b912a524e2bde3d8d2fa2143">OPCODE_CMPEQF</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6acd1db757ec00500c09fe862470f88ad6">OPCODE_CMPEQD</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a366329815c8a793635b6e603123672e1">OPCODE_CMPNEQI</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a3782960948b1f69b62e2234c2d0e46f5">OPCODE_CMPNEQL</a>
 , <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a3782960948b1f69b62e2234c2d0e46f5">OPCODE_CMPNEQL</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a1002db793839f8121dcc19ac8e0f013b">OPCODE_CMPNEQF</a>
+&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a1002db793839f8121dcc19ac8e0f013b">OPCODE_CMPNEQF</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a37b30f8ce9e4ad7d4aab23465b878bd6">OPCODE_CMPNEQD</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a47a6b93d7b01d6414ee2d8f78173c7c4">OPCODE_CMPLTI</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a3e8e333c7a56e47122506962b8129549">OPCODE_CMPLTUI</a>
 , <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a3e8e333c7a56e47122506962b8129549">OPCODE_CMPLTUI</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a7c988461d50055ef7fbf37ead3ae6a81">OPCODE_CMPLTL</a>
+&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a7c988461d50055ef7fbf37ead3ae6a81">OPCODE_CMPLTL</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a8d3904ce537c7744d8817233e1a54bc0">OPCODE_CMPLTUL</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ab430c5b747578bb3bd757a252394ec74">OPCODE_CMPLTF</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ac892d530cfcc30f8d2b6a5fbe75cb261">OPCODE_CMPLTD</a>
 , <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ac892d530cfcc30f8d2b6a5fbe75cb261">OPCODE_CMPLTD</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a3a5fcd67e38acfb42cfbe59c1bf3d7e6">OPCODE_CMPLEI</a>
+&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a3a5fcd67e38acfb42cfbe59c1bf3d7e6">OPCODE_CMPLEI</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ae2b3804178d0227fdd2718e2910f4d86">OPCODE_CMPLEUI</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a9ed6c3363b159c3e2c1624b2b2cbad52">OPCODE_CMPLEL</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6aef03e285590f50f99e22c1d46bffa208">OPCODE_CMPLEUL</a>
 , <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6aef03e285590f50f99e22c1d46bffa208">OPCODE_CMPLEUL</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a81e91d05a11a71f5299d4bbbcd738714">OPCODE_CMPLEF</a>
+&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a81e91d05a11a71f5299d4bbbcd738714">OPCODE_CMPLEF</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a738c39e96c7e0ad3b90db5e38dcae58e">OPCODE_CMPLED</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6aca46cea2741977408f7d0ec29c01daa2">OPCODE_CMPGTI</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6aa117ff7698fa125f0be246eaf17028df">OPCODE_CMPGTUI</a>
 , <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6aa117ff7698fa125f0be246eaf17028df">OPCODE_CMPGTUI</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a82ef0d0ee333d3c816fedd187301a808">OPCODE_CMPGTL</a>
+&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a82ef0d0ee333d3c816fedd187301a808">OPCODE_CMPGTL</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a7cc1591137375ef413d05cb7f33d9322">OPCODE_CMPGTUL</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a7ad393b2816feef56d327577ec8bc7f8">OPCODE_CMPGTF</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a81b7d71aafbe128e9d8702fac2d31201">OPCODE_CMPGTD</a>
 , <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a81b7d71aafbe128e9d8702fac2d31201">OPCODE_CMPGTD</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a32360323c2d27661e24a81ee940f9e02">OPCODE_CMPGEI</a>
+&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a32360323c2d27661e24a81ee940f9e02">OPCODE_CMPGEI</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6afdd6873aabd4f2cbed79c4aa5a61ec2c">OPCODE_CMPGEUI</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a307ce4865b849c7be523133f4e108881">OPCODE_CMPGEL</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6aadf217f5274b740f7e6cc551a5a57d54">OPCODE_CMPGEUL</a>
 , <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6aadf217f5274b740f7e6cc551a5a57d54">OPCODE_CMPGEUL</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6adcff43b5ad1b8eec74801a522c42a349">OPCODE_CMPGEF</a>
+&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6adcff43b5ad1b8eec74801a522c42a349">OPCODE_CMPGEF</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6add7683b17c4611e69d5d0759d68e7367">OPCODE_CMPGED</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a5b6abd76abca906104622d1d9114ebc2">OPCODE_BRZ</a>
-, <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a073a87b7a23be17cfb315f85a7ecf94b">OPCODE_BRZW</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a735f16c9fd9ee8edd6614c747af0fcd8">OPCODE_BRNZ</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a7cc7752793c48119497556f7fc6ba14b">OPCODE_BRNZW</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ad6959440752d19a3905f2fdfab7a8354">OPCODE_NBRZ</a>
 , <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a22bb4eb2f0a63238a17c8d78692e95d3">OPCODE_NBRZW</a>
+&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ad6959440752d19a3905f2fdfab7a8354">OPCODE_NBRZ</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a35b09bacb0021c8f8b5228fe87812f4a">OPCODE_NBRNZ</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a1136ec3c9eb2d0e20bc4df48c7f4cc6a">OPCODE_NBRNZW</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6abd7b53fe344df169c4cc1cdae978509c">OPCODE_IFZ</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a532c240aafef78b66d739a00162235a5">OPCODE_IFZI</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a88d28abd9de0158b39aa8f6ff5a83e91">OPCODE_IFNZI</a>
 , <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ac774973e02556b8e53ce365d6fb773f7">OPCODE_IFZW</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a9a72f58139082b69039d397f1bd6d060">OPCODE_IFNZ</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ab4db77c52d69fa466473c9cfb9c21967">OPCODE_IFNZW</a>
-, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a14f6866ca9e90efdc723af10151cf526">OPCODE_GOTO</a>
+&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a54bfd9f5fe88e02d34148da47db0000b">OPCODE_IFZL</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6aef60a236337f6691b227610334c3f430">OPCODE_IFNZL</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a0013ad1f3e7b216b3710be897c598d6e">OPCODE_IFEQI</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a5b632e5606d559e18547e97d25ab5c0f">OPCODE_IFNEI</a>
 , <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6aaa26cadc36a19d2beb7ffa33c049a6f6">OPCODE_GOTOW</a>
+&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a8d3de4c7b02be94b076e0b7a7e50357e">OPCODE_IFLTI</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a3b7fba50d54411df6d39643804259b04">OPCODE_IFGEI</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a8de1bf4c71cabde9a8b76752a17dadbd">OPCODE_IFGTI</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6abce5e9f9255c3aa39ec7c94426e3a72e">OPCODE_IFLEI</a>
+, <br />
+&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a14f6866ca9e90efdc723af10151cf526">OPCODE_GOTO</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a9e71045e0ebbcc890b939079c7c9d830">OPCODE_LOOKUPSWITCH</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a6ad85e85e7b1a05e16d5c06cdd4d52e1">OPCODE_TABLESWITCH</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a0265d829bcbec109b9cb7f4c55936510">OPCODE_INVOKE</a>
@@ -685,7 +682,8 @@ Enumerations</h2></td></tr>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6af5f973e715b442d4eba352a54e437a87">OPCODE_RETURN32</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a81610495cc1ddc7f3549122b19bcf3c0">OPCODE_RETURN64</a>
 , <br />
-&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a9e80fad8bd78803f936c99a59acf9958">OPCODE_RETURNMEMW</a>
+&#160;&#160;<a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a52e874d990c368cd5b1058a6d2855800">OPCODE_RETURNMEM</a>
+, <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6ad88245480ac6b570988a6ee9d738e004">OPCODE_EXT</a>
 , <a class="el" href="group__types.html#gga557394428c2bb1199d13db3825d0c0f6a86d97ced0b03966534c9178477bef5fd">OPCODE_MAX</a>
 <br />
  }</td></tr>
@@ -703,12 +701,12 @@ Enumerations</h2></td></tr>
 , <br />
 &#160;&#160;<a class="el" href="group__types.html#gga2490c24df3d969eccdecb7ea1150c4ccab5b59e5b1efc165fa96c63d340db1eda">OC_PARAM_VAL64</a>
 , <a class="el" href="group__types.html#gga2490c24df3d969eccdecb7ea1150c4cca0dfdea159a1caceea9608fc438f631c6">OC_PARAM_OFF16</a>
-, <a class="el" href="group__types.html#gga2490c24df3d969eccdecb7ea1150c4cca1547c157ab2f594ccb8f80ef9c89923d">OC_PARAM_OFF32</a>
 , <a class="el" href="group__types.html#gga2490c24df3d969eccdecb7ea1150c4cca33bc4f69f2dbbba0031539fd770bda46">OC_PARAM_STRING</a>
+, <a class="el" href="group__types.html#gga2490c24df3d969eccdecb7ea1150c4cca75c63dae57e4961aa8d1757c88f4789c">OC_PARAM_NAME</a>
 , <br />
-&#160;&#160;<a class="el" href="group__types.html#gga2490c24df3d969eccdecb7ea1150c4cca75c63dae57e4961aa8d1757c88f4789c">OC_PARAM_NAME</a>
-, <a class="el" href="group__types.html#gga2490c24df3d969eccdecb7ea1150c4ccab28fb25a575604c44cd47b06678c2d65">OC_PARAM_LOOKUPSWITCH</a>
+&#160;&#160;<a class="el" href="group__types.html#gga2490c24df3d969eccdecb7ea1150c4ccab28fb25a575604c44cd47b06678c2d65">OC_PARAM_LOOKUPSWITCH</a>
 , <a class="el" href="group__types.html#gga2490c24df3d969eccdecb7ea1150c4cca28df9d91823552ba53410d09cb65fc4c">OC_PARAM_TABLESWITCH</a>
+, <a class="el" href="group__types.html#gga2490c24df3d969eccdecb7ea1150c4cca3bfab70ebfe8e969d2b305543ce59dc3">OC_PARAM_EXT</a>
 <br />
  }</td></tr>
 <tr class="memdesc:ga2490c24df3d969eccdecb7ea1150c4cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enumeration describing all combinations of parameter types for the instructions in the <a class="el" href="namespace_bond.html">Bond</a> Virtual Machine instruction set.  <a href="group__types.html#ga2490c24df3d969eccdecb7ea1150c4cc">More...</a><br /></td></tr>
@@ -1082,7 +1080,9 @@ Functions</h2></td></tr>
 <tr class="memitem:ga8a49b1403026b17ee3852475621182d9" id="r_ga8a49b1403026b17ee3852475621182d9"><td class="memItemLeft">BOND_API <a class="el" href="group__types.html#ga2490c24df3d969eccdecb7ea1150c4cc">OpCodeParam</a>&#160;</td><td class="memItemRight"><a class="el" href="group__types.html#ga8a49b1403026b17ee3852475621182d9">GetOpCodeParamType</a> (<a class="el" href="group__types.html#ga557394428c2bb1199d13db3825d0c0f6">OpCode</a> opCode)</td></tr>
 <tr class="memdesc:ga8a49b1403026b17ee3852475621182d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a value of the <a class="el" href="group__types.html#ga2490c24df3d969eccdecb7ea1150c4cc" title="Enumeration describing all combinations of parameter types for the instructions in the Bond Virtual M...">OpCodeParam</a> enumeration describing the parameter types for the given opcode.  <br /></td></tr>
 <tr class="memitem:gab10767436bbc126b73af9551d43b86d7" id="r_gab10767436bbc126b73af9551d43b86d7"><td class="memItemLeft">BOND_API int32_t&#160;</td><td class="memItemRight"><a class="el" href="group__types.html#gab10767436bbc126b73af9551d43b86d7">GetStackDelta</a> (<a class="el" href="group__types.html#ga557394428c2bb1199d13db3825d0c0f6">OpCode</a> opCode)</td></tr>
-<tr class="memdesc:gab10767436bbc126b73af9551d43b86d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns how much the given opcode moves the stack pointer in multiples of BOND_SLOT_SIZE bytes.  <br /></td></tr>
+<tr class="memdesc:gab10767436bbc126b73af9551d43b86d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns how much the given opcode moves the stack pointer in bytes, which is its stack delta in BOND_OPCODE_LIST multiplied by BOND_SLOT_SIZE.  <br /></td></tr>
+<tr class="memitem:ga2b6657a07aa141e5d7d29792d93b7536" id="r_ga2b6657a07aa141e5d7d29792d93b7536"><td class="memItemLeft">BOND_API bool&#160;</td><td class="memItemRight"><a class="el" href="group__types.html#ga2b6657a07aa141e5d7d29792d93b7536">IsExtOpCode</a> (uint32_t opCode)</td></tr>
+<tr class="memdesc:ga2b6657a07aa141e5d7d29792d93b7536"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether the given opcode may appear in an entry of a function's extended instruction table, i.e. executed by the ext instruction with a 32-bit operand. These are the branches with a 16-bit offset and loadfp. Values of 256 and above are reserved for a secondary opcode space, none of which is defined yet.  <br /></td></tr>
 <tr class="memitem:gaa334d8b6d2203114fef557fe57bf74fe" id="r_gaa334d8b6d2203114fef557fe57bf74fe"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="group__types.html#gaa334d8b6d2203114fef557fe57bf74fe">GetPointerSize</a> (<a class="el" href="group__types.html#gad6df57f21c24017711bb3ccd316fb4b6">PointerSize</a> pointerSize)</td></tr>
 <tr class="memdesc:gaa334d8b6d2203114fef557fe57bf74fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the number of bytes in a pointer of the given size.  <br /></td></tr>
 <tr class="memitem:ga6c21003293af59a112ae1ba8c7fccd60" id="r_ga6c21003293af59a112ae1ba8c7fccd60"><td class="memItemLeft">BOND_API const char *&#160;</td><td class="memItemRight"><a class="el" href="group__types.html#ga6c21003293af59a112ae1ba8c7fccd60">GetBondTypeMnemonic</a> (<a class="el" href="group__types.html#ga852f7fbdd2b590ad8ede531c62fcd649">SignatureType</a> signatureType)</td></tr>
@@ -1228,6 +1228,8 @@ Variables</h2></td></tr>
 <tr class="memdesc:ga18d28e67a778ad982416254773f0241f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Four-character blob identifier used for data blobs in CBO data.  <br /></td></tr>
 <tr class="memitem:ga5de713bac1e2b01f1b8f25ae94cc6ba6" id="r_ga5de713bac1e2b01f1b8f25ae94cc6ba6"><td class="memItemLeft">constexpr size_t&#160;</td><td class="memItemRight"><a class="el" href="group__tools.html#ga5de713bac1e2b01f1b8f25ae94cc6ba6">BOND_BLOB_ID_LENGTH</a> = 4</td></tr>
 <tr class="memdesc:ga5de713bac1e2b01f1b8f25ae94cc6ba6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of bytes in a CBO blob identifier.  <br /></td></tr>
+<tr class="memitem:gaf9abe23994b23109f2937719b03c295a" id="r_gaf9abe23994b23109f2937719b03c295a"><td class="memItemLeft">constexpr size_t&#160;</td><td class="memItemRight"><a class="el" href="group__tools.html#gaf9abe23994b23109f2937719b03c295a">BOND_EXT_ENTRY_SIZE</a> = 6</td></tr>
+<tr class="memdesc:gaf9abe23994b23109f2937719b03c295a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of bytes in an entry of a function's extended instruction table in CBO data: a 16-bit opcode followed by a 32-bit operand.  <br /></td></tr>
 <tr class="memitem:gac1111f40416f5f7561ba5f769a8b9151" id="r_gac1111f40416f5f7561ba5f769a8b9151"><td class="memItemLeft">const uint32_t&#160;</td><td class="memItemRight"><a class="el" href="group__types.html#gac1111f40416f5f7561ba5f769a8b9151">BOND_VOID_SIZE</a> = 0</td></tr>
 <tr class="memdesc:gac1111f40416f5f7561ba5f769a8b9151"><td class="mdescLeft">&#160;</td><td class="mdescRight">Size in bytes of the <a class="el" href="namespace_bond.html">Bond</a> void type.  <br /></td></tr>
 <tr class="memitem:gaf9258f6ac5a5191f7e5640ef7fc87529" id="r_gaf9258f6ac5a5191f7e5640ef7fc87529"><td class="memItemLeft">const uint32_t&#160;</td><td class="memItemRight"><a class="el" href="group__types.html#gaf9258f6ac5a5191f7e5640ef7fc87529">BOND_BOOL_SIZE</a> = 1</td></tr>

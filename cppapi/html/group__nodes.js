@@ -273,6 +273,7 @@ var group__nodes =
       [ "~FunctionDefinition", "class_bond_1_1_function_definition.html#aeb37ad4b1f5cd3665442a55a112346eb", null ],
       [ "Accept", "class_bond_1_1_function_definition.html#ac442970edc072fde9e4e1d30a08946b3", null ],
       [ "Accept", "class_bond_1_1_function_definition.html#a4e19472cfe486e88ef7865e8e379f757", null ],
+      [ "BodyEndsWithJump", "class_bond_1_1_function_definition.html#a8e6b8bcd4c6c13942b5652736e9ea5ee", null ],
       [ "GetBody", "class_bond_1_1_function_definition.html#aff6d1d744371bb7c6f6f62934a6792da", null ],
       [ "GetBody", "class_bond_1_1_function_definition.html#aad74dca1e8c460d15e4064621f11baeb", null ],
       [ "GetName", "class_bond_1_1_function_definition.html#a6337bdbad7f705832d68d6009bf47e79", null ],
@@ -286,6 +287,7 @@ var group__nodes =
       [ "GetTypeAndValue", "class_bond_1_1_function_definition.html#a7f01719522dbb5ea2db00a7ac8d58a9c", null ],
       [ "GetTypeAndValue", "class_bond_1_1_function_definition.html#affee3d54bc6af2c29f69fc6329edf2a1", null ],
       [ "IsNative", "class_bond_1_1_function_definition.html#afa0d2125d0470a41cf5278a0d10a774e", null ],
+      [ "SetBodyEndsWithJump", "class_bond_1_1_function_definition.html#ae88424c47ee059d6dbe6cdb55d13190a", null ],
       [ "SetNumReservedJumpTargetIds", "class_bond_1_1_function_definition.html#a6a7f32e1ebd5a1e352ac377da683e9b4", null ]
     ] ],
     [ "Bond::Parameter", "class_bond_1_1_parameter.html", [
@@ -360,7 +362,9 @@ var group__nodes =
       [ "GetElseStatement", "class_bond_1_1_if_statement.html#a3cea3b8f1ed416b21c8a61bd607872c2", null ],
       [ "GetKeyword", "class_bond_1_1_if_statement.html#ac8bcf940d47cb389741f522f7177bce0", null ],
       [ "GetThenStatement", "class_bond_1_1_if_statement.html#aaae29984b6d8923c8e8fc35a31cffe5f", null ],
-      [ "GetThenStatement", "class_bond_1_1_if_statement.html#a5080a4a1703ead44f6b4d8b08ee20185", null ]
+      [ "GetThenStatement", "class_bond_1_1_if_statement.html#a5080a4a1703ead44f6b4d8b08ee20185", null ],
+      [ "SetThenEndsWithJump", "class_bond_1_1_if_statement.html#a431f4b1f7bcf54de42e15443bd6132e7", null ],
+      [ "ThenEndsWithJump", "class_bond_1_1_if_statement.html#a98cb3d73be010a3bd65fba10d0f85314", null ]
     ] ],
     [ "Bond::SwitchStatement", "class_bond_1_1_switch_statement.html", [
       [ "SwitchStatement", "class_bond_1_1_switch_statement.html#a0eee0ccee3b600da2533c650b617be5c", null ],
