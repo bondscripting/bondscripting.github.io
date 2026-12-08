@@ -124,11 +124,11 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a23bf11eb7af741d37db201ca43a0a659" id="r_a23bf11eb7af741d37db201ca43a0a659"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a23bf11eb7af741d37db201ca43a0a659">mOpCode</a></td></tr>
 <tr class="memdesc:a23bf11eb7af741d37db201ca43a0a659"><td class="mdescLeft">&#160;</td><td class="mdescRight">The opcode of the instruction to execute.  <br /></td></tr>
 <tr class="memitem:acfb40fdd46c8a7a174063a9fe27d7a28" id="r_acfb40fdd46c8a7a174063a9fe27d7a28"><td class="memItemLeft">int32_t&#160;</td><td class="memItemRight"><a class="el" href="#acfb40fdd46c8a7a174063a9fe27d7a28">mOperand</a></td></tr>
-<tr class="memdesc:acfb40fdd46c8a7a174063a9fe27d7a28"><td class="mdescLeft">&#160;</td><td class="mdescRight">The operand of the instruction. For a branch, it is the offset relative to the end of the ext instruction.  <br /></td></tr>
+<tr class="memdesc:acfb40fdd46c8a7a174063a9fe27d7a28"><td class="mdescLeft">&#160;</td><td class="mdescRight">The operand of the instruction. For a branch, it is the offset relative to the end of the ext instruction. For loadmem, memcopy, memzero and returnmem, it is the size in bytes, read as an unsigned 32-bit value.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>An entry of a function's extended instruction table, executed by the ext instruction. </p>
-<p>It holds an instruction whose operand doesn't fit in its normal encoding: a branch whose offset doesn't fit in 16 bits, or a loadfp whose frame offset doesn't. See IsExtOpCode. </p>
+<p>It holds an instruction whose operand doesn't fit in its normal encoding: a branch whose offset doesn't fit in 16 bits, a loadfp whose frame offset doesn't, or a loadmem, memcopy, memzero or returnmem whose size doesn't fit in an unsigned 16-bit value. See IsExtOpCode. </p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
 <a id="a23bf11eb7af741d37db201ca43a0a659" name="a23bf11eb7af741d37db201ca43a0a659"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a23bf11eb7af741d37db201ca43a0a659">&#9670;&#160;</a></span>mOpCode</h2>
@@ -158,7 +158,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>The operand of the instruction. For a branch, it is the offset relative to the end of the ext instruction. </p>
+<p>The operand of the instruction. For a branch, it is the offset relative to the end of the ext instruction. For loadmem, memcopy, memzero and returnmem, it is the size in bytes, read as an unsigned 32-bit value. </p>
 
 </div>
 </div>
