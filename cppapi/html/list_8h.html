@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('list_8h.html',
 <code>#include &quot;bond/private/list.h&quot;</code><br />
 </div><a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The doubly linked list container used by <a class="el" href="namespace_bond.html">Bond</a>. </p>
-<p>By default, Bond::List&lt;ValueType&gt; is an alias of std::list whose memory is allocated from a <a class="el" href="class_bond_1_1_allocator.html" title="Abstract base class defining the interface through which all components of Bond perform memory and ob...">Bond::Allocator</a> via StlAllocator. It can be replaced by defining USER_BOND_LIST_HEADER. A replacement must provide a Bond::List class template with the interface of std::list that is constructible from a StlAllocator, e.g. <code>List&lt;int&gt; list((List&lt;int&gt;::allocator_type(&amp;allocator)));</code>. </p>
+<p>By default, Bond::List&lt;ValueType&gt; is an alias of std::list whose memory is allocated from a <a class="el" href="class_bond_1_1_allocator.html" title="Abstract base class defining the interface through which all components of Bond perform memory and ob...">Bond::Allocator</a> via StlAllocator. It can be replaced by defining BOND_USER_LIST_HEADER. A replacement must provide a Bond::List class template with the interface of std::list that is constructible from a StlAllocator, e.g. <code>List&lt;int&gt; list((List&lt;int&gt;::allocator_type(&amp;allocator)));</code>. </p>
 </div></div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

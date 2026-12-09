@@ -165,10 +165,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a0074ece5a6c1030276b83645df27d8dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calls the non-const form of FreeAligned after casting away the constness of the given pointer.  <br /></td></tr>
 <tr class="memitem:ae6fc41e19d69ca0e452baca6cc3ea6ef" id="r_ae6fc41e19d69ca0e452baca6cc3ea6ef"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:ae6fc41e19d69ca0e452baca6cc3ea6ef template"><td class="memItemLeft">T *&#160;</td><td class="memItemRight"><a class="el" href="#ae6fc41e19d69ca0e452baca6cc3ea6ef">Alloc</a> ()</td></tr>
-<tr class="memdesc:ae6fc41e19d69ca0e452baca6cc3ea6ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocates and returns a pointer to a block of uninitialized memory large enough to accommodate an object of type T.  <br /></td></tr>
+<tr class="memdesc:ae6fc41e19d69ca0e452baca6cc3ea6ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocates and returns a pointer to a block of uninitialized memory large enough to accommodate an object of type T. Throws std::bad_alloc if the memory cannot be allocated.  <br /></td></tr>
 <tr class="memitem:a701c14ddd9f69ee62c1cd04bae97f060" id="r_a701c14ddd9f69ee62c1cd04bae97f060"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:a701c14ddd9f69ee62c1cd04bae97f060 template"><td class="memItemLeft">T *&#160;</td><td class="memItemRight"><a class="el" href="#a701c14ddd9f69ee62c1cd04bae97f060">Alloc</a> (size_t numElements)</td></tr>
-<tr class="memdesc:a701c14ddd9f69ee62c1cd04bae97f060"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocates and returns a pointer to a block of uninitialized memory large enough to accommodate an array of objects of type T.  <br /></td></tr>
+<tr class="memdesc:a701c14ddd9f69ee62c1cd04bae97f060"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocates and returns a pointer to a block of uninitialized memory large enough to accommodate an array of objects of type T. Throws std::bad_array_new_length if the size of the array overflows, or std::bad_alloc if the memory cannot be allocated.  <br /></td></tr>
 <tr class="memitem:a1d30e7bd9fb008abc4805827414949f4" id="r_a1d30e7bd9fb008abc4805827414949f4"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:a1d30e7bd9fb008abc4805827414949f4 template"><td class="memItemLeft"><a class="el" href="class_bond_1_1_allocator_1_1_handle.html">Handle</a>&lt; T &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a1d30e7bd9fb008abc4805827414949f4">AllocOwned</a> ()</td></tr>
 <tr class="memdesc:a1d30e7bd9fb008abc4805827414949f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocates and returns an owning handle to a block of uninitialized memory large enough to accommodate an object of type T.  <br /></td></tr>
@@ -177,10 +177,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a558295be4f904ee9dd3c5703925cd712"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocates and returns an owning handle to a block of uninitialized memory large enough to accommodate an array of objects of type T.  <br /></td></tr>
 <tr class="memitem:a74713893e2b4c9179e3fe68018d75d52" id="r_a74713893e2b4c9179e3fe68018d75d52"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:a74713893e2b4c9179e3fe68018d75d52 template"><td class="memItemLeft">T *&#160;</td><td class="memItemRight"><a class="el" href="#a74713893e2b4c9179e3fe68018d75d52">AllocAligned</a> (size_t align)</td></tr>
-<tr class="memdesc:a74713893e2b4c9179e3fe68018d75d52"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocates and returns a pointer to a block of uninitialized aligned memory large enough to accommodate an object of type T.  <br /></td></tr>
+<tr class="memdesc:a74713893e2b4c9179e3fe68018d75d52"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocates and returns a pointer to a block of uninitialized aligned memory large enough to accommodate an object of type T. Throws std::bad_alloc if the memory cannot be allocated.  <br /></td></tr>
 <tr class="memitem:a4dd901bc6741244d438651a64cb1dc66" id="r_a4dd901bc6741244d438651a64cb1dc66"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:a4dd901bc6741244d438651a64cb1dc66 template"><td class="memItemLeft">T *&#160;</td><td class="memItemRight"><a class="el" href="#a4dd901bc6741244d438651a64cb1dc66">AllocAligned</a> (size_t numElements, size_t align)</td></tr>
-<tr class="memdesc:a4dd901bc6741244d438651a64cb1dc66"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocates and returns a pointer to a block of uninitialized aligned memory large enough to accommodate an array of objects of type T.  <br /></td></tr>
+<tr class="memdesc:a4dd901bc6741244d438651a64cb1dc66"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocates and returns a pointer to a block of uninitialized aligned memory large enough to accommodate an array of objects of type T. Throws std::bad_array_new_length if the size of the array overflows, or std::bad_alloc if the memory cannot be allocated.  <br /></td></tr>
 <tr class="memitem:aaafa1426bf06776391ff70c8f599ad65" id="r_aaafa1426bf06776391ff70c8f599ad65"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:aaafa1426bf06776391ff70c8f599ad65 template"><td class="memItemLeft"><a class="el" href="class_bond_1_1_allocator_1_1_aligned_handle.html">AlignedHandle</a>&lt; T &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aaafa1426bf06776391ff70c8f599ad65">AllocOwnedAligned</a> (size_t align)</td></tr>
 <tr class="memdesc:aaafa1426bf06776391ff70c8f599ad65"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocates and returns an owning handle to a block of uninitialized aligned memory large enough to accommodate an object of type T.  <br /></td></tr>
@@ -258,7 +258,7 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Allocates and returns a pointer to a block of uninitialized memory large enough to accommodate an object of type T. </p>
+<p>Allocates and returns a pointer to a block of uninitialized memory large enough to accommodate an object of type T. Throws std::bad_alloc if the memory cannot be allocated. </p>
 
 </div>
 </div>
@@ -287,7 +287,7 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Allocates and returns a pointer to a block of uninitialized memory large enough to accommodate an array of objects of type T. </p>
+<p>Allocates and returns a pointer to a block of uninitialized memory large enough to accommodate an array of objects of type T. Throws std::bad_array_new_length if the size of the array overflows, or std::bad_alloc if the memory cannot be allocated. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">numElements</td><td>The number of elements in the allocated array. </td></tr>
@@ -322,7 +322,7 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Allocates and returns a pointer to a block of uninitialized aligned memory large enough to accommodate an object of type T. </p>
+<p>Allocates and returns a pointer to a block of uninitialized aligned memory large enough to accommodate an object of type T. Throws std::bad_alloc if the memory cannot be allocated. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">align</td><td>The alignment requirements for the allocated memory. </td></tr>
@@ -361,7 +361,7 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Allocates and returns a pointer to a block of uninitialized aligned memory large enough to accommodate an array of objects of type T. </p>
+<p>Allocates and returns a pointer to a block of uninitialized aligned memory large enough to accommodate an array of objects of type T. Throws std::bad_array_new_length if the size of the array overflows, or std::bad_alloc if the memory cannot be allocated. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">numElements</td><td>The number of elements in the allocated array. </td></tr>
@@ -436,7 +436,7 @@ template&lt;typename T, typename... Args&gt; </div>
 </div><div class="memdoc">
 
 <p>Allocates and returns a pointer to a block of uninitialized memory of the given size. </p>
-<p>Implementations are expected to report failure by throwing an exception, such as std::bad_alloc, or by returning null. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>Implementations should report failure by throwing std::bad_alloc or an exception derived from it. They may instead return null, which the typed helpers below, such as Alloc, AllocOwned and AllocObject, convert to std::bad_alloc. Callers of this method itself must check for null. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">size</td><td>The size of the block in bytes. </td></tr>
   </table>
@@ -475,7 +475,7 @@ template&lt;typename T, typename... Args&gt; </div>
 </div><div class="memdoc">
 
 <p>Allocates and returns a pointer to a block of uninitialized memory with the given size and alignment. </p>
-<p>Implementations are expected to report failure by throwing an exception, such as std::bad_alloc, or by returning null. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>Failure is reported as described for Allocate. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">size</td><td>The size of the block in bytes. </td></tr>
     <tr><td class="paramname">align</td><td>The alignment of the block in bytes. </td></tr>

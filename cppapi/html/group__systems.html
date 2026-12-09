@@ -126,6 +126,11 @@ Topics</h2></td></tr>
 <tr class="memitem:math" id="r_math"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__math.html">Math</a></td></tr>
 <tr class="memdesc:group__math"><td class="mdescLeft">&#160;</td><td class="mdescRight">Useful math functions. <br /></td></tr>
 </table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-files" class="groupheader"><a id="files" name="files"></a>
+Files</h2></td></tr>
+<tr class="memitem:include_2Fbond_2Fsystems_2Fconfiguration_2Eh" id="r_include_2Fbond_2Fsystems_2Fconfiguration_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="configuration_8h.html">include/bond/systems/configuration.h</a></td></tr>
+<tr class="memdesc:configuration_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">Detection of mismatches between the configuration of the <a class="el" href="namespace_bond.html">Bond</a> library and that of the code that uses it. <br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:Bond_3A_3AAllocator" id="r_Bond_3A_3AAllocator"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_bond_1_1_allocator.html">Bond::Allocator</a></td></tr>
@@ -134,10 +139,62 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A simple implementation of <a class="el" href="class_bond_1_1_allocator.html" title="Abstract base class defining the interface through which all components of Bond perform memory and ob...">Allocator</a> that allocates and frees memory using the new and delete operators and also tracks the number of outstanding allocations.  <a href="class_bond_1_1_default_allocator.html#details">More...</a><br /></td></tr>
 <tr class="memitem:Bond_3A_3AException" id="r_Bond_3A_3AException"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_bond_1_1_exception.html">Bond::Exception</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="class_bond_1_1_exception.html" title="Exception thrown for all types of errors in the Bond Runtime Library.">Exception</a> thrown for all types of errors in the <a class="el" href="namespace_bond.html">Bond</a> Runtime Library.  <a href="class_bond_1_1_exception.html#details">More...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:gaceb5f648a03d7dca17c65eea8c709041" id="r_gaceb5f648a03d7dca17c65eea8c709041"><td class="memItemLeft">BOND_API uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#gaceb5f648a03d7dca17c65eea8c709041">Bond::GetLibraryConfigurationFingerprint</a> ()</td></tr>
+<tr class="memdesc:gaceb5f648a03d7dca17c65eea8c709041"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the value of BOND_CONFIGURATION_FINGERPRINT when the <a class="el" href="namespace_bond.html">Bond</a> library was compiled.  <br /></td></tr>
+<tr class="memitem:gaddfc51c9828cd26838d2fb1e667592c3" id="r_gaddfc51c9828cd26838d2fb1e667592c3"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="#gaddfc51c9828cd26838d2fb1e667592c3">Bond::CheckLibraryConfiguration</a> (uint32_t fingerprint)</td></tr>
+<tr class="memdesc:gaddfc51c9828cd26838d2fb1e667592c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Throws a <a class="el" href="class_bond_1_1_exception.html" title="Exception thrown for all types of errors in the Bond Runtime Library.">Bond::Exception</a> if the given fingerprint differs from that of the <a class="el" href="namespace_bond.html">Bond</a> library.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>These classes implement low-level utilities. </p>
-</div></div><!-- contents -->
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="gaddfc51c9828cd26838d2fb1e667592c3" name="gaddfc51c9828cd26838d2fb1e667592c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaddfc51c9828cd26838d2fb1e667592c3">&#9670;&#160;</a></span>CheckLibraryConfiguration()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">BOND_API void Bond::CheckLibraryConfiguration </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>fingerprint</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Throws a <a class="el" href="class_bond_1_1_exception.html" title="Exception thrown for all types of errors in the Bond Runtime Library.">Bond::Exception</a> if the given fingerprint differs from that of the <a class="el" href="namespace_bond.html">Bond</a> library. </p>
+<p>It is typically invoked as <a class="el" href="configuration_8h.html#a1f136115c07f7ea0585f549bef3fb010" title="Throws a Bond::Exception if the configuration of the code in which it is expanded differs from that o...">BOND_CHECK_LIBRARY_CONFIGURATION()</a>, which passes the fingerprint of the calling code. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fingerprint</td><td>The value of BOND_CONFIGURATION_FINGERPRINT in the calling code. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaceb5f648a03d7dca17c65eea8c709041" name="gaceb5f648a03d7dca17c65eea8c709041"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaceb5f648a03d7dca17c65eea8c709041">&#9670;&#160;</a></span>GetLibraryConfigurationFingerprint()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">BOND_API uint32_t Bond::GetLibraryConfigurationFingerprint </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the value of BOND_CONFIGURATION_FINGERPRINT when the <a class="el" href="namespace_bond.html">Bond</a> library was compiled. </p>
+
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
 <div id="page-nav-resize-handle"></div>

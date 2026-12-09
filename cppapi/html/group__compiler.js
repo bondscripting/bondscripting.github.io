@@ -17,7 +17,7 @@ var group__compiler =
     ] ],
     [ "Bond::CompilerError", "class_bond_1_1_compiler_error.html", [
       [ "Type", "class_bond_1_1_compiler_error.html#a430955157112716ca7099c81e8eaff4c", [
-        [ "NO_ERROR", "class_bond_1_1_compiler_error.html#a430955157112716ca7099c81e8eaff4ca75cf3e1e8d0a2e1955ac7d0565af89b2", null ],
+        [ "NONE", "class_bond_1_1_compiler_error.html#a430955157112716ca7099c81e8eaff4caadcdef2fb9afeb920e2944552e71324c", null ],
         [ "INPUT_FILE_NOT_FOUND", "class_bond_1_1_compiler_error.html#a430955157112716ca7099c81e8eaff4cac1c0ec31801111ca17e1b6a8b4af8f86", null ],
         [ "INCLUDE_FILE_NOT_FOUND", "class_bond_1_1_compiler_error.html#a430955157112716ca7099c81e8eaff4cad1b186e8e999e752dc92a843050bf206", null ],
         [ "INVALID_ESCAPE", "class_bond_1_1_compiler_error.html#a430955157112716ca7099c81e8eaff4caea44b6507a8e22e01ddfe3245281428d", null ],

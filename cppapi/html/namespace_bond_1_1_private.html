@@ -117,8 +117,58 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('namespace_bond
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:af4ee4563edf005a24221eeb0c9ad5c7b" id="r_af4ee4563edf005a24221eeb0c9ad5c7b"><td class="memItemLeft">BOND_API FILE *&#160;</td><td class="memItemRight"><a class="el" href="#af4ee4563edf005a24221eeb0c9ad5c7b">OpenStdioFile</a> (const char *fileName, const char *mode)</td></tr>
+<tr class="memitem:ab9ac834511068791b68c4838442af9cf" id="r_ab9ac834511068791b68c4838442af9cf"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="#ab9ac834511068791b68c4838442af9cf">CloseStdioFile</a> (FILE *file)</td></tr>
+<tr class="memitem:a0b6fd223cba8be77a4cd370667b37d7c" id="r_a0b6fd223cba8be77a4cd370667b37d7c"><td class="memTemplParams" colspan="2">template&lt;typename... Values&gt; </td></tr>
+<tr class="memitem:a0b6fd223cba8be77a4cd370667b37d7c template"><td class="memItemLeft">constexpr uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a0b6fd223cba8be77a4cd370667b37d7c">ComputeConfigurationFingerprint</a> (Values... values)</td></tr>
+<tr class="memdesc:a0b6fd223cba8be77a4cd370667b37d7c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Combines the given values into a 32-bit FNV-1a hash. Its definition does not depend on the configuration, so it is safe for the linker to keep a single copy of it.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="ab9ac834511068791b68c4838442af9cf" name="ab9ac834511068791b68c4838442af9cf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab9ac834511068791b68c4838442af9cf">&#9670;&#160;</a></span>CloseStdioFile()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">BOND_API void Bond::Private::CloseStdioFile </td>
+          <td>(</td>
+          <td class="paramtype">FILE *</td>          <td class="paramname"><span class="paramname"><em>file</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a0b6fd223cba8be77a4cd370667b37d7c" name="a0b6fd223cba8be77a4cd370667b37d7c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0b6fd223cba8be77a4cd370667b37d7c">&#9670;&#160;</a></span>ComputeConfigurationFingerprint()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Values&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t Bond::Private::ComputeConfigurationFingerprint </td>
+          <td>(</td>
+          <td class="paramtype">Values...</td>          <td class="paramname"><span class="paramname"><em>values</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Combines the given values into a 32-bit FNV-1a hash. Its definition does not depend on the configuration, so it is safe for the linker to keep a single copy of it. </p>
+
+</div>
+</div>
 <a id="af4ee4563edf005a24221eeb0c9ad5c7b" name="af4ee4563edf005a24221eeb0c9ad5c7b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af4ee4563edf005a24221eeb0c9ad5c7b">&#9670;&#160;</a></span>OpenStdioFile()</h2>
 

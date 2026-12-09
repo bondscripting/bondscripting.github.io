@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('map_8h.html','
 <code>#include &quot;bond/private/map.h&quot;</code><br />
 </div><a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The ordered associative container used by <a class="el" href="namespace_bond.html">Bond</a>. </p>
-<p>By default, Bond::Map&lt;KeyType, ValueType, CompareType&gt; is an alias of std::map whose memory is allocated from a <a class="el" href="class_bond_1_1_allocator.html" title="Abstract base class defining the interface through which all components of Bond perform memory and ob...">Bond::Allocator</a> via StlAllocator. CompareType defaults to std::less&lt;KeyType&gt;. It can be replaced by defining USER_BOND_MAP_HEADER. A replacement must provide a Bond::Map class template with the interface of std::map that is constructible from a StlAllocator. </p>
+<p>By default, Bond::Map&lt;KeyType, ValueType, CompareType&gt; is an alias of std::map whose memory is allocated from a <a class="el" href="class_bond_1_1_allocator.html" title="Abstract base class defining the interface through which all components of Bond perform memory and ob...">Bond::Allocator</a> via StlAllocator. CompareType defaults to std::less&lt;KeyType&gt;. It can be replaced by defining BOND_USER_MAP_HEADER. A replacement must provide a Bond::Map class template with the interface of std::map that is constructible from a StlAllocator. </p>
 </div></div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

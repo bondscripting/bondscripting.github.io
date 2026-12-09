@@ -122,7 +122,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_bond_1_1
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
 <tr class="memitem:a430955157112716ca7099c81e8eaff4c" id="r_a430955157112716ca7099c81e8eaff4c"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="#a430955157112716ca7099c81e8eaff4c">Type</a> { <br />
-&#160;&#160;<a class="el" href="#a430955157112716ca7099c81e8eaff4ca75cf3e1e8d0a2e1955ac7d0565af89b2">NO_ERROR</a>
+&#160;&#160;<a class="el" href="#a430955157112716ca7099c81e8eaff4caadcdef2fb9afeb920e2944552e71324c">NONE</a>
 , <a class="el" href="#a430955157112716ca7099c81e8eaff4cac1c0ec31801111ca17e1b6a8b4af8f86">INPUT_FILE_NOT_FOUND</a>
 , <a class="el" href="#a430955157112716ca7099c81e8eaff4cad1b186e8e999e752dc92a843050bf206">INCLUDE_FILE_NOT_FOUND</a>
 , <a class="el" href="#a430955157112716ca7099c81e8eaff4caea44b6507a8e22e01ddfe3245281428d">INVALID_ESCAPE</a>
@@ -266,7 +266,7 @@ Public Types</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a63542242178727d42f4ef8d702c82a95" id="r_a63542242178727d42f4ef8d702c82a95"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a63542242178727d42f4ef8d702c82a95">CompilerError</a> ()</td></tr>
-<tr class="memdesc:a63542242178727d42f4ef8d702c82a95"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default constructs an empty <a class="el" href="class_bond_1_1_compiler_error.html" title="A container for error information reported by the various components of the Bond compiler.">CompilerError</a> object with the <span class="tt"><a class="el" href="#a430955157112716ca7099c81e8eaff4ca75cf3e1e8d0a2e1955ac7d0565af89b2">NO_ERROR</a></span> error type.  <br /></td></tr>
+<tr class="memdesc:a63542242178727d42f4ef8d702c82a95"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default constructs an empty <a class="el" href="class_bond_1_1_compiler_error.html" title="A container for error information reported by the various components of the Bond compiler.">CompilerError</a> object with the <span class="tt"><a class="el" href="#a430955157112716ca7099c81e8eaff4caadcdef2fb9afeb920e2944552e71324c">NONE</a></span> error type.  <br /></td></tr>
 <tr class="memitem:a200662609fc9c845d64be10e55076a7e" id="r_a200662609fc9c845d64be10e55076a7e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a200662609fc9c845d64be10e55076a7e">CompilerError</a> (<a class="el" href="#a430955157112716ca7099c81e8eaff4c">Type</a> type, const <a class="el" href="class_bond_1_1_token.html">Token</a> *context, intptr_t arg0, intptr_t arg1)</td></tr>
 <tr class="memdesc:a200662609fc9c845d64be10e55076a7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a <a class="el" href="class_bond_1_1_compiler_error.html" title="A container for error information reported by the various components of the Bond compiler.">CompilerError</a> object with the given type and arguments supplied by the compiler to format the error message.  <br /></td></tr>
 <tr class="memitem:a77d330f4e5558d0026ce284a7359869c" id="r_a77d330f4e5558d0026ce284a7359869c"><td class="memItemLeft"><a class="el" href="#a430955157112716ca7099c81e8eaff4c">Type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a77d330f4e5558d0026ce284a7359869c">GetType</a> () const</td></tr>
@@ -307,7 +307,7 @@ Static Public Member Functions</h2></td></tr>
 
 <p>An enumeration identifying all types of compiler errors. </p>
 <table class="fieldtable">
-<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a430955157112716ca7099c81e8eaff4ca75cf3e1e8d0a2e1955ac7d0565af89b2" name="a430955157112716ca7099c81e8eaff4ca75cf3e1e8d0a2e1955ac7d0565af89b2"></a>NO_ERROR&#160;</td><td class="fielddoc"></td></tr>
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a430955157112716ca7099c81e8eaff4caadcdef2fb9afeb920e2944552e71324c" name="a430955157112716ca7099c81e8eaff4caadcdef2fb9afeb920e2944552e71324c"></a>NONE&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a430955157112716ca7099c81e8eaff4cac1c0ec31801111ca17e1b6a8b4af8f86" name="a430955157112716ca7099c81e8eaff4cac1c0ec31801111ca17e1b6a8b4af8f86"></a>INPUT_FILE_NOT_FOUND&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a430955157112716ca7099c81e8eaff4cad1b186e8e999e752dc92a843050bf206" name="a430955157112716ca7099c81e8eaff4cad1b186e8e999e752dc92a843050bf206"></a>INCLUDE_FILE_NOT_FOUND&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a430955157112716ca7099c81e8eaff4caea44b6507a8e22e01ddfe3245281428d" name="a430955157112716ca7099c81e8eaff4caea44b6507a8e22e01ddfe3245281428d"></a>INVALID_ESCAPE&#160;</td><td class="fielddoc"></td></tr>
@@ -445,7 +445,7 @@ Static Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Default constructs an empty <a class="el" href="class_bond_1_1_compiler_error.html" title="A container for error information reported by the various components of the Bond compiler.">CompilerError</a> object with the <span class="tt"><a class="el" href="#a430955157112716ca7099c81e8eaff4ca75cf3e1e8d0a2e1955ac7d0565af89b2">NO_ERROR</a></span> error type. </p>
+<p>Default constructs an empty <a class="el" href="class_bond_1_1_compiler_error.html" title="A container for error information reported by the various components of the Bond compiler.">CompilerError</a> object with the <span class="tt"><a class="el" href="#a430955157112716ca7099c81e8eaff4caadcdef2fb9afeb920e2944552e71324c">NONE</a></span> error type. </p>
 
 </div>
 </div>

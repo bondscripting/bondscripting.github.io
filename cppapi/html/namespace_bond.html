@@ -1035,6 +1035,10 @@ Functions</h2></td></tr>
 <tr class="memdesc:gaaf703843801b253138e8e6b865719467"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lexically normalizes the path formed by joining a directory and a path.  <br /></td></tr>
 <tr class="memitem:ga998a5fe25527f44d0c0020cb19b39979" id="r_ga998a5fe25527f44d0c0020cb19b39979"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="group__stl.html#ga998a5fe25527f44d0c0020cb19b39979">PrintTo</a> (const StringView &amp;str, <a class="el" href="class_bond_1_1_output_stream.html">OutputStream</a> &amp;stream)</td></tr>
 <tr class="memdesc:ga998a5fe25527f44d0c0020cb19b39979"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes the characters of a StringView to the provided output stream.  <br /></td></tr>
+<tr class="memitem:gaceb5f648a03d7dca17c65eea8c709041" id="r_gaceb5f648a03d7dca17c65eea8c709041"><td class="memItemLeft">BOND_API uint32_t&#160;</td><td class="memItemRight"><a class="el" href="group__systems.html#gaceb5f648a03d7dca17c65eea8c709041">GetLibraryConfigurationFingerprint</a> ()</td></tr>
+<tr class="memdesc:gaceb5f648a03d7dca17c65eea8c709041"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the value of BOND_CONFIGURATION_FINGERPRINT when the <a class="el" href="namespace_bond.html">Bond</a> library was compiled.  <br /></td></tr>
+<tr class="memitem:gaddfc51c9828cd26838d2fb1e667592c3" id="r_gaddfc51c9828cd26838d2fb1e667592c3"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="group__systems.html#gaddfc51c9828cd26838d2fb1e667592c3">CheckLibraryConfiguration</a> (uint32_t fingerprint)</td></tr>
+<tr class="memdesc:gaddfc51c9828cd26838d2fb1e667592c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Throws a <a class="el" href="class_bond_1_1_exception.html" title="Exception thrown for all types of errors in the Bond Runtime Library.">Bond::Exception</a> if the given fingerprint differs from that of the <a class="el" href="namespace_bond.html">Bond</a> library.  <br /></td></tr>
 <tr class="memitem:ga3a3a54dfccf5009e6bd9c74333ea7d9a" id="r_ga3a3a54dfccf5009e6bd9c74333ea7d9a"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:ga3a3a54dfccf5009e6bd9c74333ea7d9a template"><td class="memItemLeft">T&#160;</td><td class="memItemRight"><a class="el" href="group__math.html#ga3a3a54dfccf5009e6bd9c74333ea7d9a">AlignDown</a> (T value, T align)</td></tr>
 <tr class="memdesc:ga3a3a54dfccf5009e6bd9c74333ea7d9a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rounds an integer down to the nearest multiple of a specified power of two.  <br /></td></tr>
@@ -1281,7 +1285,7 @@ Variables</h2></td></tr>
 <tr class="memdesc:a8ec2fe01113ec4902f2b889cf41f9cd1"><td class="mdescLeft">&#160;</td><td class="mdescRight">The major version of the newest supported CBO file format.  <br /></td></tr>
 <tr class="memitem:a506c6647ecfd3399ce9b6836d0836dad" id="r_a506c6647ecfd3399ce9b6836d0836dad"><td class="memItemLeft">constexpr uint16_t&#160;</td><td class="memItemRight"><a class="el" href="#a506c6647ecfd3399ce9b6836d0836dad">CBO_MAX_SUPPORTED_MINOR_VERSION</a> = 0</td></tr>
 <tr class="memdesc:a506c6647ecfd3399ce9b6836d0836dad"><td class="mdescLeft">&#160;</td><td class="mdescRight">The minor version of the newest fully supported CBO file format.  <br /></td></tr>
-<tr class="memitem:a6f92e82c88d3967a70ac1282f1921580" id="r_a6f92e82c88d3967a70ac1282f1921580"><td class="memItemLeft">constexpr const char *&#160;</td><td class="memItemRight"><a class="el" href="#a6f92e82c88d3967a70ac1282f1921580">VERSION_STRING</a> = &quot;0&quot; &quot;.&quot; &quot;9&quot; &quot;.&quot; &quot;0&quot;</td></tr>
+<tr class="memitem:a6f92e82c88d3967a70ac1282f1921580" id="r_a6f92e82c88d3967a70ac1282f1921580"><td class="memItemLeft">constexpr const char *&#160;</td><td class="memItemRight"><a class="el" href="#a6f92e82c88d3967a70ac1282f1921580">VERSION_STRING</a> = BOND_STRINGIFY( 0 ) &quot;.&quot; BOND_STRINGIFY( 9 ) &quot;.&quot; BOND_STRINGIFY( 0 )</td></tr>
 <tr class="memdesc:a6f92e82c88d3967a70ac1282f1921580"><td class="mdescLeft">&#160;</td><td class="mdescRight">The version of <a class="el" href="namespace_bond.html">Bond</a> as a string of the form "major.minor.patch".  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
@@ -5752,7 +5756,7 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">const char* Bond::VERSION_STRING = &quot;0&quot; &quot;.&quot; &quot;9&quot; &quot;.&quot; &quot;0&quot;</td>
+          <td class="memname">const char* Bond::VERSION_STRING = BOND_STRINGIFY( 0 ) &quot;.&quot; BOND_STRINGIFY( 9 ) &quot;.&quot; BOND_STRINGIFY( 0 )</td>
         </tr>
       </table>
   </td>

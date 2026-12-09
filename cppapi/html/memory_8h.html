@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('memory_8h.html
 <code>#include &quot;bond/private/memory.h&quot;</code><br />
 </div><a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Smart pointers used by <a class="el" href="namespace_bond.html">Bond</a>. </p>
-<p>By default, unique_ptr is brought into the <a class="el" href="namespace_bond.html">Bond</a> namespace from the C++ standard library. It can be replaced by defining USER_BOND_MEMORY_HEADER. A replacement must declare a Bond::unique_ptr class template with the interface of std::unique_ptr, including support for custom deleters, which the handles of <a class="el" href="class_bond_1_1_allocator.html" title="Abstract base class defining the interface through which all components of Bond perform memory and ob...">Bond::Allocator</a> rely on. </p>
+<p>By default, unique_ptr is brought into the <a class="el" href="namespace_bond.html">Bond</a> namespace from the C++ standard library. It can be replaced by defining BOND_USER_MEMORY_HEADER. A replacement must declare a Bond::unique_ptr class template with the interface of std::unique_ptr, including support for custom deleters, which the handles of <a class="el" href="class_bond_1_1_allocator.html" title="Abstract base class defining the interface through which all components of Bond perform memory and ob...">Bond::Allocator</a> rely on. </p>
 </div></div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

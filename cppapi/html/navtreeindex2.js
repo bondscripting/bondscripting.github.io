@@ -1,6 +1,7 @@
 var NAVTREEINDEX2 =
 {
-"class_bond_1_1_exception.html#ae294ac00bbe8151e0667626215d7bb52":[1,4,5,0],
+"class_bond_1_1_exception.html#aba0f8c9d168342c97fb07eb14ba9de6a":[1,4,6,3],
+"class_bond_1_1_exception.html#ae294ac00bbe8151e0667626215d7bb52":[1,4,6,0],
 "class_bond_1_1_expression.html":[1,1,0,32],
 "class_bond_1_1_expression.html#a1494c1abbd56f1dda75e6b7f28b39241":[1,1,0,32,0],
 "class_bond_1_1_expression.html#a563002611966ae95fc2c5c4defeca83d":[1,1,0,32,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX2 =
 "class_bond_1_1_named_initializer.html#a714201ab9ac742ea981820e37ed8e5cf":[1,1,0,18,1],
 "class_bond_1_1_named_initializer.html#a72a2e97d22026e2e1413e2c49baf6a3d":[1,1,0,18,10],
 "class_bond_1_1_named_initializer.html#a7686920a25eb5605db230938423a7fdb":[1,1,0,18,12],
-"class_bond_1_1_named_initializer.html#aa85ecfb56d40879b6460ec3bc697f8bb":[1,1,0,18,6],
-"class_bond_1_1_named_initializer.html#aaf487e7f991ec34a5e4de9b2457ccfd8":[1,1,0,18,14]
+"class_bond_1_1_named_initializer.html#aa85ecfb56d40879b6460ec3bc697f8bb":[1,1,0,18,6]
 };

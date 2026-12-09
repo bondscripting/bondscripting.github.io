@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cstdlib_8h.htm
 <code>#include &quot;bond/private/cstdlib.h&quot;</code><br />
 </div><a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Conversions from text to numbers, used by the lexer and <a class="el" href="namespace_bond.html">Bond</a>'s string standard library. </p>
-<p>The default implementation forwards to strtoll, strtoull, strtof and strtod from the C++ standard library, which depend on the C locale (LC_NUMERIC). It can be replaced, e.g. with a locale-independent implementation, by defining USER_BOND_CSTDLIB_HEADER. A replacement must declare the following functions in the <a class="el" href="namespace_bond.html">Bond</a> namespace with the semantics described here:</p>
+<p>The default implementation forwards to strtoll, strtoull, strtof and strtod from the C++ standard library, which depend on the C locale (LC_NUMERIC). It can be replaced, e.g. with a locale-independent implementation, by defining BOND_USER_CSTDLIB_HEADER. A replacement must declare the following functions in the <a class="el" href="namespace_bond.html">Bond</a> namespace with the semantics described here:</p>
 <ul>
 <li>int64_t ParseInt64(const char *str, const char **end, int base, bool *outOfRange)</li>
 <li>uint64_t ParseUInt64(const char *str, const char **end, int base, bool *outOfRange)</li>

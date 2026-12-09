@@ -3,6 +3,7 @@ var group__systems =
     [ "Assert", "group__assert.html", "group__assert" ],
     [ "Error", "group__error.html", "group__error" ],
     [ "Math", "group__math.html", "group__math" ],
+    [ "configuration.h", "configuration_8h.html", null ],
     [ "Bond::Allocator", "class_bond_1_1_allocator.html", [
       [ "Deallocator", "struct_bond_1_1_allocator_1_1_deallocator.html", [
         [ "Deallocator", "struct_bond_1_1_allocator_1_1_deallocator.html#a224328f3ddcf2ee4c61def0ff391b57c", null ],
@@ -84,6 +85,9 @@ var group__systems =
     [ "Bond::Exception", "class_bond_1_1_exception.html", [
       [ "Exception", "class_bond_1_1_exception.html#ae294ac00bbe8151e0667626215d7bb52", null ],
       [ "Exception", "class_bond_1_1_exception.html#a3858fb02ca2bba5fecd6e47258016de1", null ],
-      [ "GetMessage", "class_bond_1_1_exception.html#a41d06a971667fa3f021bd1b7d55d2183", null ]
-    ] ]
+      [ "GetMessageText", "class_bond_1_1_exception.html#a2c2bfb8cda120cff2f0c321c8a8142cb", null ],
+      [ "what", "class_bond_1_1_exception.html#aba0f8c9d168342c97fb07eb14ba9de6a", null ]
+    ] ],
+    [ "Bond::CheckLibraryConfiguration", "group__systems.html#gaddfc51c9828cd26838d2fb1e667592c3", null ],
+    [ "Bond::GetLibraryConfigurationFingerprint", "group__systems.html#gaceb5f648a03d7dca17c65eea8c709041", null ]
 ];
