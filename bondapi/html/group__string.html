@@ -353,7 +353,7 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>The number of bytes consumed, from 1 to 4, or 0 at the end of the string. For an invalid sequence, it is the length of the invalid sequence, which is at least 1, so the string can be iterated with <span class="tt">for (uint n; (n = <a class="el" href="#ga0ea9385d2ca33648a39c22c3a72fae12" title="Decodes the UTF-8 encoded code point at the start of a string.">Utf8Decode</a>(str, &amp;cp)) &gt; 0u; str += n)</span>. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>The number of bytes consumed, from 1 to 4, or 0 at the end of the string. For an invalid sequence, it is the length of the invalid sequence, which is at least 1, so the string can be iterated with <span class="tt">for (uint n = 0; (n = <a class="el" href="#ga0ea9385d2ca33648a39c22c3a72fae12" title="Decodes the UTF-8 encoded code point at the start of a string.">Utf8Decode</a>(str, &amp;cp)) &gt; 0u; str += n)</span>. </dd></dl>
 
 </div>
 </div>

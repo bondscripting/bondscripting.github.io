@@ -83,6 +83,7 @@
 <li class="toc_h5"><a href="#type_casting_operator">Type Casting Operator</a></li>
 <li class="toc_h5"><a href="#sizeof_operator"><span class="token">sizeof</span> and <span class="token">alignof</span> Operators</a></li>
 <li class="toc_h5"><a href="#operator_precedence">Operator Precedence</a></li>
+<li class="toc_h5"><a href="#evaluation_order">Order of Evaluation</a></li>
 <li class="toc_h3"><a href="#statements">Statements</a></li>
 <li class="toc_h4"><a href="#expression_statements">Expression Statements</a></li>
 <li class="toc_h4"><a href="#declarative_statements">Declarative Statements</a></li>
@@ -135,7 +136,7 @@
 
 <p>This line of code can be parsed as the declarative statement: <span class="token">B</span> is a pointer to type <span class="token">A</span>. Or it can be parsed as the expression statement: the value of variable <span class="token">A</span> times the value of variable <span class="token">B</span>. C compilers resolve the ambiguity using forward declarations and by giving the parser access to the symbol table so that it can look up whether <span class="token">A</span> is a type. This approach introduces a burden on the programmer to add forward declarations to the source code and pushes elements of semantic analysis (e.g. maintenance of the symbol table) into the parser.</p>
 
-<p>Bond resolves the ambiguity without consulting the symbol table, by taking advantage of the rule that <a href="#diff_initialization">local variables must be initialized</a>. A statement that begins with the name of a user-defined type (not a primitive type and not <span class="token">const</span>), followed only by <span class="token">*</span> and array suffixes, is parsed as a declarative statement only if its first variable has an initializer, since <span class="token">A * B = C;</span> cannot be an expression. Otherwise, it is parsed as an expression statement. If it later turns out that <span class="token">A</span> is a type, the semantic analyzer reports that <span class="token">B</span> is an uninitialized variable, which is the error that the declaration would have produced anyway. Wrapping an expression in parentheses always makes it an expression.</p>
+<p>Bond resolves the ambiguity without consulting the symbol table, by taking advantage of the rule that <a href="#diff_initialization">local variables must be initialized</a>. A statement that begins with the name of a user-defined type (not a primitive type and not <span class="token">const</span>), followed only by <span class="token">*</span> and array suffixes, is parsed as a declarative statement only if its first variable has an initializer, since <span class="token">A * B = C;</span> cannot be an expression. Otherwise, it is parsed as an expression statement, unless it is not a valid expression, such as <span class="token">A[2] B;</span>, in which case it is parsed as a declarative statement whose variable is uninitialized. If it later turns out that <span class="token">A</span> is a type, the semantic analyzer reports that <span class="token">B</span> is an uninitialized variable, which is the error that the declaration would have produced anyway. Wrapping an expression in parentheses always makes it an expression.</p>
 
 <pre class="code">A * B;        // An expression if A is a variable. An error if A is a type: B is uninitialized.
 A * B = null; // Always a declaration: B is a pointer to an A.
@@ -174,7 +175,7 @@ int a, b = 1;        // Error: a is uninitialized.</pre>
 <p>The types <span class="token">char</span>, <span class="token">short</span>, <span class="token">int</span> and <span class="token">long</span> (as well as their unsigned counterparts) have 8, 16, 32, and 64 bits respectively. The types <span class="token">float</span> and <span class="token">double</span> have 32 and 64 bits respectively. See the section on <a href="#primitive_types">Primitive Types</a> for further details.</p>
 
 <h4 id="diff_conversions">Stricter conversions</h4>
-<p>A value is never implicitly converted to a type that cannot represent all of its possible values. For example, a <span class="token">long</span> cannot be implicitly assigned to an <span class="token">int</span> and an <span class="token">int</span> cannot be implicitly assigned to a <span class="token">float</span>; such conversions require an explicit cast. Likewise, a signed integer that may be negative is never silently converted to an unsigned type by an arithmetic or comparison operator, so comparing an <span class="token">int</span> with a <span class="token">uint</span> is an error rather than a subtle bug. Finally, integer constants are never silently truncated; a constant that does not fit its type is an error. See the sections on <a href="#variables">Variables</a> and <a href="#arithmetic_conversions">Usual Arithmetic Conversions</a> for further details.</p>
+<p>A value is never implicitly converted to a type that cannot represent all of its possible values. For example, a <span class="token">long</span> cannot be implicitly assigned to an <span class="token">int</span> and an <span class="token">int</span> cannot be implicitly assigned to a <span class="token">float</span>; such conversions require an explicit cast. Likewise, a signed integer that may be negative is never silently converted to an unsigned type by an arithmetic or comparison operator, so comparing an <span class="token">int</span> with a <span class="token">uint</span> is an error rather than a subtle bug. Finally, integer literals are never silently truncated; a literal that does not fit its type is an error. See the sections on <a href="#variables">Variables</a> and <a href="#arithmetic_conversions">Usual Arithmetic Conversions</a> for further details.</p>
 
 <pre class="code">bool IsSmaller(int i, uint u)
 {
@@ -190,7 +191,7 @@ while (count)     // Error: count is not a bool.
 while (count > 0) // OK.</pre>
 
 <h4 id="diff_unreachable_code">Unreachable code is an error</h4>
-<p>A statement that can never be executed, such as one that follows a <span class="token">return</span>, <span class="token">break</span> or <span class="token">continue</span> statement in the same block, is reported as a compile error rather than being silently ignored.</p>
+<p>A statement that can never be executed, such as one that follows a <span class="token">return</span>, <span class="token">break</span> or <span class="token">continue</span> statement in the same block, or one that follows an <span class="token">if</span> statement whose two branches both end with such a statement, is reported as a compile error rather than being silently ignored.</p>
 
 <h4 id="diff_no_function_pointers">No function pointers</h4>
 <p>Indeed, the Bond language makes no provisions for function pointers.</p>
@@ -370,7 +371,7 @@ int main()
 <p>Bond is a statically typed language, so every variable and expression has a type known at compile time. The type of a value describes how much space it occupies in memory, how that memory is interpreted and what operations and range of values are valid. At the core of the type system are the primitive types. Primitive types are predefined in the language and are named by their reserved keyword. The type system is actually much more vast and the remaining types are covered in the <a href="#data_types">Data Types</a> section.</p>
 
 <h5 id="boolean_type">Boolean Type</h5>
-<p>There is one type to represent Boolean values named <span class="token">bool</span>. It has two values: <span class="token">true</span> and <span class="token">false</span>. The <span class="token">bool</span> type is implemented in the Bond Runtime Library using the C++ <span class="token">uint8_t</span> type.</p>
+<p>There is one type to represent Boolean values named <span class="token">bool</span>. It has two values: <span class="token">true</span> and <span class="token">false</span>. The <span class="token">bool</span> type occupies 8 bits and is implemented in the Bond Runtime Library using the C++ <span class="token">bool</span> type.</p>
 
 <h5 id="integer_types">Integer Types</h5>
 <p>The integer data types are used for storing values which are whole numbers. There are several types that vary in size and range of values that they can represent. Note that the <span class="token">char</span> and <span class="token">uchar</span> types are used to store characters.</p>
@@ -454,7 +455,7 @@ int main()
 <h5 id="integer_constants">Integer Constants</h5>
 <p>Integer constants represent integral values (i.e. whole numbers). They can be expressed in decimal (base 10), octal (base 8) or hexadecimal (base 16).</p>
 
-<p>Hexadecimal integers consist of <span class="token">0x</span> (a lowercase <span class="token">x</span> is required) and a sequence of hexadecimal digits which are the digits <span class="token">0</span> through <span class="token">9</span> and the letters <span class="token">a</span> through <span class="token">f</span> and <span class="token">A</span> through <span class="token">F</span>. For example, <span class="token">0x2f</span> represents decimal value 47.</p>
+<p>Hexadecimal integers consist of <span class="token">0x</span> (a lowercase <span class="token">x</span> is required) and a sequence of at least one hexadecimal digit, which are the digits <span class="token">0</span> through <span class="token">9</span> and the letters <span class="token">a</span> through <span class="token">f</span> and <span class="token">A</span> through <span class="token">F</span>. For example, <span class="token">0x2f</span> represents decimal value 47.</p>
 
 <p>Octal integers consist of <span class="token">0</span> and a sequence of octal digits which are the digits <span class="token">0</span> through <span class="token">7</span>. For example, <span class="token">063</span> represents the decimal value 51.</p>
 
@@ -486,7 +487,7 @@ long f = 4294967296;     // Error: the constant is an int, despite the destinati
 3.14159f    // This value is of type float.
 3f          // Also a float, since the suffix makes it a floating-point constant.</pre>
 
-<p>There are no hexadecimal floating-point constants. Unlike C, an integral part with a leading zero is interpreted as an octal integer, so <span class="token">012.5</span> is an error. A constant whose magnitude is too large for its type, such as <span class="token">1e39f</span>, is also an error.</p>
+<p>There are no hexadecimal floating-point constants. Unlike C, an integral part with a leading zero is interpreted as an octal integer, so <span class="token">012.5</span> is an error. A constant whose magnitude is too large for its type, such as <span class="token">1e39f</span>, is also an error. A constant whose magnitude is too small to be represented, such as <span class="token">1e-50f</span>, is not an error; it is rounded to the nearest representable value, which may be zero.</p>
 
 <h5 id="character_constants">Character Constants</h5>
 <p>Character constants represent values of type <span class="token">char</span> and are typically expressed as a single character between single quotes. For example, <span class="token">'a'</span> represents the letter a. Since a <span class="token">char</span> holds a single byte, the character must be an ASCII character. A character such as <span class="token">'é'</span>, which occupies two bytes in UTF-8, is an error; use a <a href="#string_literals">string literal</a> instead. Empty character constants (<span class="token">''</span>) and constants containing several characters (<span class="token">'ab'</span>) are also errors.</p>
@@ -684,7 +685,7 @@ double e = +b; // e is -3.0.</pre>
 <tr><td><span class="token">float</span>, <span class="token">double</span></td><td><span class="token">double</span></td></tr>
 </table>
 
-<p>Note that the result of an operation on values of a type smaller than <span class="token">int</span> is an <span class="token">int</span>. As explained in the <a href="#variables">Variables</a> section, assigning that result back to a variable of the smaller type requires a cast. Also note that a <span class="token">float</span> is not promoted to a <span class="token">double</span>.</p>
+<p>Note that the result of an operation on values of a type smaller than <span class="token">int</span> is an <span class="token">int</span>. As explained in the <a href="#variables">Variables</a> section, assigning that result back to a variable of the smaller type requires a cast, unless the result is a constant known at compile time that fits in the smaller type. Also note that a <span class="token">float</span> is not promoted to a <span class="token">double</span>.</p>
 
 <pre class="code">short s1 = 3;
 short s2 = 4;
@@ -693,7 +694,7 @@ short s3 = cast&lt;short&gt;(s1 * s2);    // The cast is required.
 float f = 2.0f * 3;                 // The result is a float.
 double d = 1.5f + 2.0;              // The result is a double.</pre>
 
-<p>When the common type is unsigned, converting a signed operand to it would change the value of a negative operand, which is a common source of bugs in C. In Bond, it is an error for an operand of a signed type to be converted to <span class="token">uint</span> or <span class="token">ulong</span> unless it is a constant that is known not to be negative. This rule applies to the arithmetic, bitwise, relational and equality operators, the ternary operator and the compound assignment operators, but not to the bit shifting operators. A cast makes the conversion explicit when it is intended.</p>
+<p>When the common type is unsigned, converting a signed operand to it would change the value of a negative operand, which is a common source of bugs in C. In Bond, it is an error for an operand of a signed type to be converted to <span class="token">uint</span> or <span class="token">ulong</span> unless it is a constant that is known not to be negative. This rule applies to the arithmetic, bitwise, relational and equality operators, the ternary operator and the compound assignment operators, but not to the bit shifting operators (<span class="token">&lt;&lt;</span>, <span class="token">&gt;&gt;</span>, <span class="token">&lt;&lt;=</span> and <span class="token">&gt;&gt;=</span>), whose operands are not converted to a common type. A cast makes the conversion explicit when it is intended.</p>
 
 <pre class="code">int i = -1;
 uint u = 1;
@@ -728,10 +729,16 @@ a = 7;
 b = a++;
 // a is 8, but b is 7. The value of a is captured before it is incremented.</pre>
 
+<p>The equivalence with <span class="token">a = a + 1</span> is not exact for types smaller than <span class="token">int</span>. The increment and decrement operators keep the type of their operand, so they can be applied to a <span class="token">short</span> or a <span class="token">char</span> without a cast, whereas <span class="token">a + 1</span> is an <span class="token">int</span> that cannot be assigned back without one (see <a href="#arithmetic_conversions">Usual Arithmetic Conversions</a>). The increment and decrement operators can also be applied to pointers, which they move by one element (see <a href="#pointer_types">Pointer Types</a>).</p>
+
+<pre class="code">short s = 5;
+++s;          // OK: s is 6.
+s = s + 1;    // Error: s + 1 is an int.</pre>
+
 <h5 id="relational_operators">Relational and Comparison Operators</h5>
 <p>The six relational operators are <span class="token">==</span>, <span class="token">!=</span>, <span class="token">&lt;</span>, <span class="token">&gt;</span>, <span class="token">&lt;=</span> and <span class="token">&gt;=</span>, and they are used to compare the value of two expressions. The result of a relational operator is a <span class="token">bool</span> (i.e. either the value <span class="token">true</span> or <span class="token">false</span>) indicating whether the comparison was successful.</p>
 
-<p>The two operands must both be numeric, both be of type <span class="token">bool</span> or both be pointers. Numeric operands are converted to a common type by the <a href="#arithmetic_conversions">usual arithmetic conversions</a>, so comparing a signed integer that may be negative with an unsigned integer is an error. Pointers can be compared with each other and with <a href="#null_pointer"><span class="token">null</span></a>.</p>
+<p>The two operands must both be numeric, both be of type <span class="token">bool</span> or both be pointers. Numeric operands are converted to a common type by the <a href="#arithmetic_conversions">usual arithmetic conversions</a>, so comparing a signed integer that may be negative with an unsigned integer is an error. Pointers can be compared with <a href="#null_pointer"><span class="token">null</span></a>, with a <span class="token">void *</span> and with pointers to the same type, regardless of whether either of them points to <span class="token">const</span>. Comparing pointers to different types, such as an <span class="token">int *</span> and a <span class="token">char *</span>, is an error.</p>
 
 <p>The <span class="token">==</span> and <span class="token">!=</span> operators test whether two values are equal or not equal respectively.</p>
 
@@ -878,7 +885,7 @@ a >> 3;      // Result is 11111111111111111111111111110000, ones inserted on the
 </tr>
 </table>
 
-<p>The equivalence is not exact in two respects. First, the left operand of a compound assignment is evaluated only once, which matters when evaluating it has side effects (e.g. <span class="token">array[i++] += 1;</span>). Second, the result of the operation is converted back to the type of the left operand without the check for loss of data that applies to the plain assignment operator. The check that a signed operand that may be negative is not converted to an unsigned type (see <a href="#arithmetic_conversions">Usual Arithmetic Conversions</a>) still applies, however.</p>
+<p>The equivalence is not exact in two respects. First, the left operand of a compound assignment is evaluated only once, which matters when evaluating it has side effects (e.g. <span class="token">array[i++] += 1;</span>). It is evaluated after the right operand (see <a href="#evaluation_order">Order of Evaluation</a>). Second, the result of the operation is converted back to the type of the left operand without the check for loss of data that applies to the plain assignment operator. The check that a signed operand that may be negative is not converted to an unsigned type (see <a href="#arithmetic_conversions">Usual Arithmetic Conversions</a>) still applies, however.</p>
 
 <pre class="code">short s = 5;
 s += 1;     // OK: the result is converted back to short.
@@ -897,7 +904,15 @@ u += i;     // Error: i may be negative but is converted to uint.</pre>
 
 <pre class="code">condition ? expression1 : expression2</pre>
 
-<p>The condition expression is evaluated first, which must evaluate to a value of type <span class="token">bool</span>. If the result of the condition is <span class="token">true</span>, then expression1 is evaluated and the result of the ternary operator is the value of expression1. Otherwise, if the condition is <span class="token">false</span>, then expression2 is evaluated and the result of the ternary operator is the value of expression2. Note that only one of expression1 or expression2 is evaluated. The two expressions must either both be of numeric types, both be pointers, both be of type <span class="token">bool</span> or both be of the same struct type. When both are numeric, the result has the same type that an arithmetic operation on the two expressions would produce (e.g. if one is an <span class="token">int</span> and the other is a <span class="token">double</span>, the result is a <span class="token">double</span>).</p>
+<p>The condition expression is evaluated first, which must evaluate to a value of type <span class="token">bool</span>. If the result of the condition is <span class="token">true</span>, then expression1 is evaluated and the result of the ternary operator is the value of expression1. Otherwise, if the condition is <span class="token">false</span>, then expression2 is evaluated and the result of the ternary operator is the value of expression2. Note that only one of expression1 or expression2 is evaluated. The two expressions must either both be of numeric types, both be pointers that could be <a href="#relational_operators">compared</a> with each other, both be of type <span class="token">bool</span> or both be of the same struct type. When both are numeric, the result has the same type that an arithmetic operation on the two expressions would produce (e.g. if one is an <span class="token">int</span> and the other is a <span class="token">double</span>, the result is a <span class="token">double</span>).</p>
+
+<p>When both are pointers and one of them is <span class="token">null</span>, the result has the type of the other one. Otherwise, the result is a <span class="token">void *</span> if either of them is a <span class="token">void *</span>, and it points to <span class="token">const</span> if either of them points to <span class="token">const</span>.</p>
+
+<pre class="code">int *p = &amp;x;
+const int *constPtr = &amp;y;
+int *r1 = b ? p : null;          // OK: the result is an int *.
+const int *r2 = b ? p : constPtr; // OK: the result is a const int *.
+int *r3 = b ? p : constPtr;       // Error: the result points to const.</pre>
 
 <pre class="code">bool a = true;
 bool b = false;
@@ -1120,6 +1135,31 @@ alignofDouble = alignof(4.0 + 2.0); // equivalent to alignof&lt;double&gt;.</pre
 </tr>
 </table>
 
+<h5 id="evaluation_order">Order of Evaluation</h5>
+<p>Precedence and associativity determine how operands are grouped with operators, but not the order in which the operands are evaluated. That order only matters when the evaluation of one operand has a side effect, such as an assignment, an increment, a decrement or a function call, that affects another. Bond follows the rules of C++17:</p>
+
+<ul>
+<li>In a simple assignment <span class="token">a = b</span>, <span class="token">b</span> is evaluated before <span class="token">a</span>. The value is computed first, then the location that receives it. This holds for structs as well as for primitive values.</li>
+<li>In a compound assignment <span class="token">a op= b</span>, <span class="token">b</span> is evaluated before <span class="token">a</span>, and <span class="token">a</span> is evaluated only once. The current value of <span class="token">a</span> is read after <span class="token">b</span> has been evaluated, so it includes any change that <span class="token">b</span> makes to it.</li>
+<li>The left operand of <span class="token">&amp;&amp;</span>, <span class="token">||</span>, <span class="token">?:</span> and <span class="token">,</span> is evaluated first, and the remaining operands are evaluated only as the operator requires.</li>
+<li>In <span class="token">E1[E2]</span>, <span class="token">E1 &lt;&lt; E2</span> and <span class="token">E1 &gt;&gt; E2</span>, <span class="token">E1</span> is evaluated before <span class="token">E2</span>.</li>
+</ul>
+
+<pre class="code">int Double(int *x)
+{
+    *x = *x * 2;
+    return 1;
+}
+
+int[3] a = {};
+int i = 0;
+a[i++] = i;      // The value is evaluated first: a[0] is 0 and i is 1.
+
+int x = 5;
+x -= Double(&amp;x); // Double(&amp;x) makes x 10 before x is read, so x is 10 - 1 = 9.</pre>
+
+<p>The order in which the operands of the other binary operators (such as <span class="token">+</span> or <span class="token">&lt;</span>) and the arguments of a function call are evaluated is unspecified. A program must not depend on it.</p>
+
 <h3 id="statements">Statements</h3>
 
 <h4 id="expression_statements">Expression Statements</h4>
@@ -1229,7 +1269,7 @@ else
     default_statements
 }</pre>
 
-<p>The switch statement works by evaluating the <span class="token">control_expression</span> once, which must be of an integer type of 32 bits or less (i.e. <span class="token">char</span>, <span class="token">uchar</span>, <span class="token">short</span>, <span class="token">ushort</span>, <span class="token">int</span>, <span class="token">uint</span> or an <a href="#enum_types">enumerated type</a>), then comparing the result against the values next to each case label looking for an exact match. The values (<span class="token">value_1</span>, <span class="token">value_2</span> and so forth) must be integer constant expressions that can be evaluated at compile time, such as literals, constant variables, enumerators or arithmetic on those. Each value may only appear once, and there may be at most one default label. When a match is found, the statements following the matching case label are executed. When a break statement is encountered, execution resumes after the switch statement. If no exact value is matched, the statements following the default label are executed. If no exact match is found and there is no default label, then none of the statements contained within the switch statement are executed and execution resumes after the switch statement.</p>
+<p>The switch statement works by evaluating the <span class="token">control_expression</span> once, which must be of an integer type of 32 bits or less (i.e. <span class="token">char</span>, <span class="token">uchar</span>, <span class="token">short</span>, <span class="token">ushort</span>, <span class="token">int</span>, <span class="token">uint</span> or an <a href="#enum_types">enumerated type</a>), then comparing the result against the values next to each case label looking for an exact match. The values (<span class="token">value_1</span>, <span class="token">value_2</span> and so forth) must be integer constant expressions of 32 bits or less that can be evaluated at compile time, such as literals, constant variables, enumerators or arithmetic on those (so <span class="token">case 1L:</span> is an error). Each value may only appear once, there may be at most one default label, and a switch statement must contain at least one label. When a match is found, the statements following the matching case label are executed. When a break statement is encountered, execution resumes after the switch statement. If no exact value is matched, the statements following the default label are executed. If no exact match is found and there is no default label, then none of the statements contained within the switch statement are executed and execution resumes after the switch statement.</p>
 
 <p>Unlike C, execution cannot fall through from one group of statements to the next. Each group must end with a jump statement: a <span class="token">break</span>, a <span class="token">return</span>, or a <span class="token">continue</span> if the switch statement is inside a loop. A statement that always jumps, such as an if statement whose two branches both end with a jump statement, is also acceptable. To execute the same statements for several values, place several labels before them.</p>
 
@@ -1368,7 +1408,7 @@ b is: 6</pre>
 
 <p>If a continue or break statement appears within nested loops, its effect applies only to the innermost loop. It is an error to use a continue statement outside the body of a loop or to use a break statement outside the body of a loop or a switch statement.</p>
 
-<p>Since execution never proceeds past a jump statement to the statement that follows it in the same block, any such statement could never be executed. Bond reports unreachable code like this as an error.</p>
+<p>Since execution never proceeds past a jump statement to the statement that follows it in the same block, any such statement could never be executed. Bond reports unreachable code like this as an error. The same applies to a statement that follows an <span class="token">if</span> statement whose two branches both end with a jump statement, and to a statement that follows a <span class="token">switch</span> statement with a default label whose sections all end with a <span class="token">return</span> statement.</p>
 
 <pre class="code">for (int i = 0; i &lt; 10; ++i)
 {
@@ -1395,7 +1435,9 @@ b is: 6</pre>
 
 <p>The final part of a function definition is the body. The body is a code block enclosed in curly braces, as we saw in the <a href="#compound_statements">Compound Statements</a> section, that contains all of the statements that perform the function's work.</p>
 
-<p>A return statement consists of the return keyword followed by an expression whose value is returned to the caller. As with assigning a value to a variable, the value must be convertible to the function's return type without a loss of data. In a function that returns a value, every path of execution through the function must end with a return statement, otherwise the compiler reports an error. A function whose return type is <span class="token">void</span> can use a return statement with no expression (<span class="token">return;</span>) to exit early, or simply reach the end of its body.</p>
+<p>A return statement consists of the return keyword followed by an expression whose value is returned to the caller. As with assigning a value to a variable, the value must be convertible to the function's return type without a loss of data. In a function that returns a value, every path of execution through the function must end with a return statement, otherwise the compiler reports an error. A function whose return type is <span class="token">void</span> can use a return statement with no expression (<span class="token">return;</span>) to exit early, or simply reach the end of its body. It is an error for a return statement in a <span class="token">void</span> function to have an expression, and for a return statement in a function that returns a value not to have one.</p>
+
+<p>The following examples show function definitions with different numbers of parameters and return paths.</p>
 
 <pre class="code">// A trivial example of a function with no parameters.
 double GetThreePointNine()
@@ -1424,6 +1466,38 @@ double Max(double x, double y)
     }
     return y;
 }</pre>
+
+<p>The compiler determines whether every path ends with a return statement without evaluating any conditions, so its analysis is conservative. A statement is considered to always return in the following cases:</p>
+
+<ul>
+<li>A return statement.</li>
+<li>A compound statement that contains a statement that always returns.</li>
+<li>An <span class="token">if</span> statement that has an <span class="token">else</span> clause, where both branches always return.</li>
+<li>A <span class="token">switch</span> statement that has a default label, where every section always returns and no <span class="token">break</span> statement exits the switch.</li>
+<li>A <span class="token">do</span>-<span class="token">while</span> loop whose body always returns, where no <span class="token">break</span> statement exits the loop, and no <span class="token">continue</span> statement skips to the condition unless the condition is the constant <span class="token">true</span>.</li>
+</ul>
+
+<p>A <span class="token">while</span> or <span class="token">for</span> loop is never considered to always return, since its body may not execute, even when its condition is the constant <span class="token">true</span>. Such a function must end with a return statement after the loop.</p>
+
+<pre class="code">int FindFirstNegative(int *values, int count)
+{
+    for (int i = 0; i &lt; count; ++i)
+    {
+        if (values[i] &lt; 0)
+        {
+            return i;
+        }
+    }
+    return -1; // Required: without it, not all paths return a value.
+}
+
+int Forever()
+{
+    while (true)
+    {
+        return 1;
+    }
+} // Error: not all paths return a value.</pre>
 
 <h4 id="function_calls">Function Calls</h4>
 <p>While a function definition specifies what a function does, a function call is an expression that invokes the function to perform work. When a function is called, program execution transfers from the call site to the top of the function and continues until the bottom of the function or a return statement is reached. When finished, program execution returns to the call site and the function's return value becomes the value of the function call expression.</p>
@@ -1495,7 +1569,7 @@ void TryToModifyAFunctionArgument()
 
 <pre class="code">AnimalSound sound = Moo;</pre>
 
-<p>Since an enumerated type is represented as an <span class="token">int</span>, conversions between enumerated types and <span class="token">int</span> are implicit in both directions. As in C, no check is made that a value assigned to a variable of an enumerated type corresponds to one of its enumerators.</p>
+<p>Since an enumerated type is represented as an <span class="token">int</span>, conversions between enumerated types and <span class="token">int</span> are implicit in both directions, and so are conversions between two different enumerated types. As in C, no check is made that a value assigned to a variable of an enumerated type corresponds to one of its enumerators.</p>
 
 <pre class="code">int value = Quack;        // value is 43.
 AnimalSound other = 1;    // OK: other is Oink.</pre>
@@ -1619,7 +1693,7 @@ Bond::StdOut()-&gt;PrintStr(&quot;val is: &quot;)-&gt;PrintI(val)-&gt;PrintStr(&
 *ptr is: 32
 val is: 32</pre>
 
-<p>Pointers can point to multiple values stored contiguously in memory. An array is converted to a pointer to its first element when assigned to a pointer, as in the example below. Like with arrays, accessing the elements is done with the index operator <span class="token">[]</span>, but take care because pointers do not know how many elements they point to. Additionally, integer arithmetic can be performed on pointers. Adding an integer to or subtracting an integer from a pointer with the <span class="token">+</span>, <span class="token">-</span>, <span class="token">+=</span> and <span class="token">-=</span> operators moves it by that number of elements, and the <span class="token">++</span> and <span class="token">--</span> operators move it by one element. Subtracting two pointers gives the number of elements between them. The result of that subtraction is a <span class="token">long</span> when Bond runs with 64-bit pointers and an <span class="token">int</span> when it runs with 32-bit pointers, which is why the example below casts it to <span class="token">int</span>.</p>
+<p>Pointers can point to multiple values stored contiguously in memory. An array is converted to a pointer to its first element when assigned to a pointer, as in the example below. Like with arrays, accessing the elements is done with the index operator <span class="token">[]</span>, but take care because pointers do not know how many elements they point to. Additionally, integer arithmetic can be performed on pointers. Adding an integer to or subtracting an integer from a pointer with the <span class="token">+</span>, <span class="token">-</span>, <span class="token">+=</span> and <span class="token">-=</span> operators moves it by that number of elements, and the <span class="token">++</span> and <span class="token">--</span> operators move it by one element. Subtracting two pointers gives the number of elements between them; both must point to the same type, though either may point to <span class="token">const</span>. The result of that subtraction is a <span class="token">long</span> when Bond runs with 64-bit pointers and an <span class="token">int</span> when it runs with 32-bit pointers, which is why the example below casts it to <span class="token">int</span>.</p>
 
 <pre class="code">int[5] data = {10, 20, 30, 40, 50};
 int *ptr = data;
@@ -1690,7 +1764,7 @@ p2 = &amp;b;             // Error: the pointer itself cannot change.</pre>
 
 <p>A pointer to a non-const value can be implicitly converted to a pointer to a const value of the same type, but not the other way around, since that would allow a const value to be modified. Such a conversion requires an explicit cast.</p>
 
-<p>The type <span class="token">void *</span> is a pointer to a value of unknown type. Any pointer can be implicitly converted to a <span class="token">void *</span> and, as in C (but not C++), a <span class="token">void *</span> can be implicitly converted to any other pointer type. A <span class="token">void *</span> cannot be dereferenced, since the type of the value it points to is unknown. Other conversions between different pointer types require an explicit cast.</p>
+<p>The type <span class="token">void *</span> is a pointer to a value of unknown type. Any pointer can be implicitly converted to a <span class="token">void *</span> and, as in C (but not C++), a <span class="token">void *</span> can be implicitly converted to any other pointer type. These conversions cannot remove <span class="token">const</span>: a pointer to a <span class="token">const</span> value can only be implicitly converted to a <span class="token">const void *</span>, and a <span class="token">const void *</span> can only be implicitly converted to a pointer to a <span class="token">const</span> value. A <span class="token">void *</span> cannot be dereferenced, since the type of the value it points to is unknown. Other conversions between different pointer types require an explicit cast.</p>
 
 <p>Pointers are also useful when the amount of required memory is not known at compile time, so data structures like fixed sized arrays are not satisfactory. What follows is a complete program that interactively prompts the user for a number, dynamically allocates an array of that many integers, fills the array with user supplied data, repeats the stored data and finally deallocates the array. Note that <span class="token">Bond::Allocate</span> returns a <span class="token">void *</span>, which is implicitly converted to an <span class="token">int *</span>. After the memory is freed, the pointer is set to <a href="#null_pointer"><span class="token">null</span></a> to indicate that it no longer points to valid memory.</p>
 
@@ -1757,6 +1831,13 @@ if (ptr != null)
     int value;
     Node *next; // OK: a pointer to a Node.
     // Node child; would be an error.
+};</pre>
+
+<p>A struct also cannot depend on its own size, such as through the length of an array member, since that size cannot be determined.</p>
+
+<pre class="code">struct Table
+{
+    Table *[sizeof&lt;Table&gt;] entries; // Error: Table is recursive.
 };</pre>
 
 <p>Unlike C++, member variable declarations cannot have initializers, and member variables cannot be declared <span class="token">const</span>. Members are initialized when an instance is initialized, as described next.</p>
@@ -2162,11 +2243,11 @@ int Example()
 <p>A native function is declared with a function prototype: a return type, a name and a parameter list, followed by a semicolon instead of a body. It is an error for a function declared in a native block to have a body, and it is an error for a function declared outside of a native block not to have one.</p>
 
 <h4 id="native_structs">Native Structs</h4>
-<p>A native struct is declared like any other struct, except that its member functions are declared with prototypes rather than defined, and that its name can optionally be followed by its size and alignment in bytes between angle brackets: <span class="token">struct Name&lt;size, alignment&gt;</span>. The alignment can be omitted, in which case it is 4. The size must be at least 1 and must be a multiple of the alignment, and the alignment must be a power of 2 greater than 1. Since the compiler cannot know the layout of a type implemented in C++, it is the programmer's responsibility to ensure that the size and alignment match those of the C++ type.</p>
+<p>A native struct is declared like any other struct, except that its member functions are declared with prototypes rather than defined, and that its name can optionally be followed by its size and alignment in bytes between angle brackets: <span class="token">struct Name&lt;size, alignment&gt;</span>. The alignment can be omitted, in which case it is 4. The size and alignment must be integer literals; named constants and other expressions are not allowed. The size must be at least 1 and must be a multiple of the alignment, and the alignment must be a power of 2 (1 is allowed). Since the compiler cannot know the layout of a type implemented in C++, it is the programmer's responsibility to ensure that the size and alignment match those of the C++ type.</p>
 
-<p>A native struct declared without a size is opaque: its size is unknown to Bond, so it can only be manipulated through pointers, which are typically obtained from native functions. It cannot be used as the type of a variable, a member or a return value, and pointer arithmetic cannot be performed on pointers to it. The <span class="token">Bond::InputStream</span> and <span class="token">Bond::OutputStream</span> types of the Standard Bond Library are examples of opaque native structs.</p>
+<p>A native struct declared without a size is opaque: its size is unknown to Bond, so it can only be manipulated through pointers, which are typically obtained from native functions. It cannot be used as the type of a variable, a member, a parameter or a return value, it cannot be assigned, and pointer arithmetic cannot be performed on pointers to it. The <span class="token">Bond::InputStream</span> and <span class="token">Bond::OutputStream</span> types of the Standard Bond Library are examples of opaque native structs.</p>
 
-<p>The size of a native struct can also be specified separately from its declaration, with a declaration consisting only of the struct's name, size and alignment. This allows a library to declare an opaque struct, and an application that knows the struct's size to make it instantiable. A native struct can only be given a size once.</p>
+<p>The size of a native struct can also be specified separately from its declaration, with a declaration consisting only of the struct's name, size and optional alignment. This allows a library to declare an opaque struct, and an application that knows the struct's size to make it instantiable. Such a declaration must appear in a native block within the same namespace as the struct, and a native struct can only be given a size once.</p>
 
 <pre class="code">native
 {
@@ -2176,7 +2257,7 @@ int Example()
     };
 }
 
-// Elsewhere, possibly in another file.
+// Elsewhere, possibly in another file, but in the same namespace.
 native
 {
     struct Buffer&lt;16, 8&gt;;
@@ -2195,7 +2276,7 @@ native
 
 <pre class="code">bondc -o geo.cbo -b GEO_BINDING_COLLECTION -c geobindings.cpp -h geobindings.h -i geobindings.h geo.bond</pre>
 
-<p>The generated header declares the following functions. Bond namespaces become C++ namespaces, member functions are prefixed with the name of their struct and two underscores, and each member variable gets a getter and a setter.</p>
+<p>Along with the binding collection (<span class="token">extern const Bond::NativeBindingCollection GEO_BINDING_COLLECTION;</span>) and a C++ <span class="token">enum</span> for each enumerated type declared in the compiled files, the generated header declares the following functions. Bond namespaces become C++ namespaces, member functions are prefixed with the name of their struct and two underscores, and each member variable gets a getter and a setter.</p>
 
 <pre class="code">namespace Geo
 {

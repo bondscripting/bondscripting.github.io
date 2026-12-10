@@ -142,8 +142,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:ga08da36fe054ef1e3fbf0e8322487c66e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Frees a block of memory allocated with Allocate.  <br /></td></tr>
 <tr class="memitem:ga8c52c5a12996d27c823cd8252909d5e3" id="r_ga8c52c5a12996d27c823cd8252909d5e3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga8c52c5a12996d27c823cd8252909d5e3">Bond::FreeAligned</a> (void *ptr)</td></tr>
 <tr class="memdesc:ga8c52c5a12996d27c823cd8252909d5e3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Frees a block of memory allocated with AllocateAligned.  <br /></td></tr>
-<tr class="memitem:ga49539dd35dee1c9f8d379a34ad57d525" id="r_ga49539dd35dee1c9f8d379a34ad57d525"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga49539dd35dee1c9f8d379a34ad57d525">Bond::Memcpy</a> (void *dest, void *src, ulong size)</td></tr>
-<tr class="memdesc:ga49539dd35dee1c9f8d379a34ad57d525"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copies bytes from one block of memory to another. The blocks must not overlap.  <br /></td></tr>
+<tr class="memitem:ga56f6d2885fc851b9489fc665bbd74fa5" id="r_ga56f6d2885fc851b9489fc665bbd74fa5"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga56f6d2885fc851b9489fc665bbd74fa5">Bond::Memcpy</a> (void *dest, const void *src, ulong size)</td></tr>
+<tr class="memdesc:ga56f6d2885fc851b9489fc665bbd74fa5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copies bytes from one block of memory to another. The blocks must not overlap.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>API for scope-based and manual dynamic memory management, as well as other memory related functions. </p>
@@ -401,8 +401,8 @@ Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="ga49539dd35dee1c9f8d379a34ad57d525" name="ga49539dd35dee1c9f8d379a34ad57d525"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga49539dd35dee1c9f8d379a34ad57d525">&#9670;&#160;</a></span>Memcpy()</h2>
+<a id="ga56f6d2885fc851b9489fc665bbd74fa5" name="ga56f6d2885fc851b9489fc665bbd74fa5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga56f6d2885fc851b9489fc665bbd74fa5">&#9670;&#160;</a></span>Memcpy()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -415,7 +415,7 @@ Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>src</em></span>, </td>
+          <td class="paramtype">const void *</td>          <td class="paramname"><span class="paramname"><em>src</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>

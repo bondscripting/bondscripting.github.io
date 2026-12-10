@@ -55,7 +55,7 @@ var group__io =
       [ "SetPrecision", "struct_bond_1_1_output_stream.html#a4c87069a253ceae07aa4d28cab356bf3", null ],
       [ "SetWidth", "struct_bond_1_1_output_stream.html#a778c6a3b1837749ea2084a08e7bbed70", null ],
       [ "UnsetFlags", "struct_bond_1_1_output_stream.html#aa33ecb2e4dc74a049b6ae6d52e13e1bf", null ],
-      [ "Write", "struct_bond_1_1_output_stream.html#ad25ff1f82d203e6062d98d3ae82050f1", null ]
+      [ "Write", "struct_bond_1_1_output_stream.html#a052d3b53db225432aed88a97b74031ab", null ]
     ] ],
     [ "Bond::CreateInputStream", "group__io.html#gab785d4e797cc8f8d7f896af22cd7c4e7", null ],
     [ "Bond::CreateInputStreamCollected", "group__io.html#gae2201ca92519d5af792741e45c35c456", null ],
