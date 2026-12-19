@@ -146,12 +146,12 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a5fe6e690d9e10bd7be035af8e53d7ecd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the statement list in this block.  <br /></td></tr>
 <tr class="memitem:addf3de5d158ea6ce2f2d51ecbe8cb0f1" id="r_addf3de5d158ea6ce2f2d51ecbe8cb0f1"><td class="memItemLeft">const <a class="el" href="class_bond_1_1_list_parse_node.html">ListParseNode</a> *&#160;</td><td class="memItemRight"><a class="el" href="#addf3de5d158ea6ce2f2d51ecbe8cb0f1">GetStatementList</a> () const</td></tr>
 <tr class="memdesc:addf3de5d158ea6ce2f2d51ecbe8cb0f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the statement list in this block.  <br /></td></tr>
-<tr class="memitem:aa66544737b13bc5ea5004a5ba3e05d96" id="r_aa66544737b13bc5ea5004a5ba3e05d96"><td class="memItemLeft">virtual <a class="el" href="class_bond_1_1_using_directive.html">UsingDirective</a> *&#160;</td><td class="memItemRight"><a class="el" href="#aa66544737b13bc5ea5004a5ba3e05d96">GetUsingNamespaceList</a> () override</td></tr>
-<tr class="memdesc:aa66544737b13bc5ea5004a5ba3e05d96"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the list of namespaces opened in this scope via using-directives.  <br /></td></tr>
-<tr class="memitem:a11bed7ad69b56c7ffb7f86383f61d326" id="r_a11bed7ad69b56c7ffb7f86383f61d326"><td class="memItemLeft">virtual const <a class="el" href="class_bond_1_1_using_directive.html">UsingDirective</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a11bed7ad69b56c7ffb7f86383f61d326">GetUsingNamespaceList</a> () const override</td></tr>
-<tr class="memdesc:a11bed7ad69b56c7ffb7f86383f61d326"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the list of namespaces opened in this scope via using-directives.  <br /></td></tr>
-<tr class="memitem:a8a24b91c19692e5334698e874400afc9" id="r_a8a24b91c19692e5334698e874400afc9"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a8a24b91c19692e5334698e874400afc9">AddUsingNamespace</a> (<a class="el" href="class_bond_1_1_using_directive.html">UsingDirective</a> *usingDirective) override</td></tr>
-<tr class="memdesc:a8a24b91c19692e5334698e874400afc9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens a namespace into this scope, making its members visible to unqualified lookup.  <br /></td></tr>
+<tr class="memitem:a50cd5caff0b83a81322635fa2a9bf469" id="r_a50cd5caff0b83a81322635fa2a9bf469"><td class="memItemLeft">virtual <a class="el" href="class_bond_1_1_using_directive.html">UsingDirective</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a50cd5caff0b83a81322635fa2a9bf469">GetUsingDirectiveList</a> () override</td></tr>
+<tr class="memdesc:a50cd5caff0b83a81322635fa2a9bf469"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the list of using-directives that open namespaces in this scope.  <br /></td></tr>
+<tr class="memitem:a31428c39feac4c743f7e0a0d569f8d6c" id="r_a31428c39feac4c743f7e0a0d569f8d6c"><td class="memItemLeft">virtual const <a class="el" href="class_bond_1_1_using_directive.html">UsingDirective</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a31428c39feac4c743f7e0a0d569f8d6c">GetUsingDirectiveList</a> () const override</td></tr>
+<tr class="memdesc:a31428c39feac4c743f7e0a0d569f8d6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the list of using-directives that open namespaces in this scope.  <br /></td></tr>
+<tr class="memitem:a9d1a4760b8dfa0d418a424531e1d2369" id="r_a9d1a4760b8dfa0d418a424531e1d2369"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a9d1a4760b8dfa0d418a424531e1d2369">AddUsingDirective</a> (<a class="el" href="class_bond_1_1_using_directive.html">UsingDirective</a> *usingDirective) override</td></tr>
+<tr class="memdesc:a9d1a4760b8dfa0d418a424531e1d2369"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a using-directive to this scope, making the members of the namespace it opens visible to unqualified lookup.  <br /></td></tr>
 <tr class="inherit_header pub_methods_class_bond_1_1_symbol"><td colspan="2">Public Member Functions inherited from <a class="el" href="class_bond_1_1_symbol.html">Bond::Symbol</a></td></tr>
 <tr class="memitem:a61b5e84991bae8a60edb4af528ef29bd pub_methods_class_bond_1_1_symbol" id="r_a61b5e84991bae8a60edb4af528ef29bd"><td class="memItemLeft">virtual&#160;</td><td class="memItemRight"><a class="el" href="class_bond_1_1_symbol.html#a61b5e84991bae8a60edb4af528ef29bd">~Symbol</a> ()</td></tr>
 <tr class="memdesc:a61b5e84991bae8a60edb4af528ef29bd pub_methods_class_bond_1_1_symbol"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroys a <a class="el" href="class_bond_1_1_symbol.html" title="Base class for named entities that participate in symbol lookup.">Symbol</a> object.  <br /></td></tr>
@@ -367,8 +367,8 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="a8a24b91c19692e5334698e874400afc9" name="a8a24b91c19692e5334698e874400afc9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8a24b91c19692e5334698e874400afc9">&#9670;&#160;</a></span>AddUsingNamespace()</h2>
+<a id="a9d1a4760b8dfa0d418a424531e1d2369" name="a9d1a4760b8dfa0d418a424531e1d2369"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9d1a4760b8dfa0d418a424531e1d2369">&#9670;&#160;</a></span>AddUsingDirective()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -377,7 +377,7 @@ Additional Inherited Members</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">virtual void Bond::CompoundStatement::AddUsingNamespace </td>
+          <td class="memname">virtual void Bond::CompoundStatement::AddUsingDirective </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="class_bond_1_1_using_directive.html">UsingDirective</a> *</td>          <td class="paramname"><span class="paramname"><em>usingDirective</em></span></td><td>)</td>
           <td></td>
@@ -390,15 +390,15 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Opens a namespace into this scope, making its members visible to unqualified lookup. </p>
+<p>Adds a using-directive to this scope, making the members of the namespace it opens visible to unqualified lookup. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">usingDirective</td><td>Using-directive node to link into this scope's opened-namespace list. </td></tr>
+    <tr><td class="paramname">usingDirective</td><td>Using-directive node to link into this scope's using-directive list. </td></tr>
   </table>
   </dd>
 </dl>
 
-<p>Reimplemented from <a class="el" href="class_bond_1_1_symbol.html#a809a02e0b4bfe5cdfab6189eb777521d">Bond::Symbol</a>.</p>
+<p>Reimplemented from <a class="el" href="class_bond_1_1_symbol.html#a5b0ffa920faad5bcc7d4ef0005719521">Bond::Symbol</a>.</p>
 
 </div>
 </div>
@@ -485,8 +485,8 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="a11bed7ad69b56c7ffb7f86383f61d326" name="a11bed7ad69b56c7ffb7f86383f61d326"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a11bed7ad69b56c7ffb7f86383f61d326">&#9670;&#160;</a></span>GetUsingNamespaceList() <span class="overload">[1/2]</span></h2>
+<a id="a31428c39feac4c743f7e0a0d569f8d6c" name="a31428c39feac4c743f7e0a0d569f8d6c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a31428c39feac4c743f7e0a0d569f8d6c">&#9670;&#160;</a></span>GetUsingDirectiveList() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -495,7 +495,7 @@ Additional Inherited Members</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">virtual const <a class="el" href="class_bond_1_1_using_directive.html">UsingDirective</a> * Bond::CompoundStatement::GetUsingNamespaceList </td>
+          <td class="memname">virtual const <a class="el" href="class_bond_1_1_using_directive.html">UsingDirective</a> * Bond::CompoundStatement::GetUsingDirectiveList </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -508,15 +508,15 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Returns the list of namespaces opened in this scope via using-directives. </p>
-<dl class="section return"><dt>Returns</dt><dd>The head of the list, or null if this symbol does not establish local scope. </dd></dl>
+<p>Returns the list of using-directives that open namespaces in this scope. </p>
+<dl class="section return"><dt>Returns</dt><dd>The head of the list, or null if there are none or this symbol does not establish local scope. </dd></dl>
 
-<p>Reimplemented from <a class="el" href="class_bond_1_1_symbol.html#a93a05d162ce8f2344395a9f0e2100bfe">Bond::Symbol</a>.</p>
+<p>Reimplemented from <a class="el" href="class_bond_1_1_symbol.html#a1094fb72b01fb6d5af3c03b4ce4e4fb5">Bond::Symbol</a>.</p>
 
 </div>
 </div>
-<a id="aa66544737b13bc5ea5004a5ba3e05d96" name="aa66544737b13bc5ea5004a5ba3e05d96"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa66544737b13bc5ea5004a5ba3e05d96">&#9670;&#160;</a></span>GetUsingNamespaceList() <span class="overload">[2/2]</span></h2>
+<a id="a50cd5caff0b83a81322635fa2a9bf469" name="a50cd5caff0b83a81322635fa2a9bf469"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a50cd5caff0b83a81322635fa2a9bf469">&#9670;&#160;</a></span>GetUsingDirectiveList() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -525,7 +525,7 @@ Additional Inherited Members</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">virtual <a class="el" href="class_bond_1_1_using_directive.html">UsingDirective</a> * Bond::CompoundStatement::GetUsingNamespaceList </td>
+          <td class="memname">virtual <a class="el" href="class_bond_1_1_using_directive.html">UsingDirective</a> * Bond::CompoundStatement::GetUsingDirectiveList </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -538,10 +538,10 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Returns the list of namespaces opened in this scope via using-directives. </p>
-<dl class="section return"><dt>Returns</dt><dd>The head of the list, or null if this symbol does not establish local scope. </dd></dl>
+<p>Returns the list of using-directives that open namespaces in this scope. </p>
+<dl class="section return"><dt>Returns</dt><dd>The head of the list, or null if there are none or this symbol does not establish local scope. </dd></dl>
 
-<p>Reimplemented from <a class="el" href="class_bond_1_1_symbol.html#ab75b02d79d72d38a28294114fecb4861">Bond::Symbol</a>.</p>
+<p>Reimplemented from <a class="el" href="class_bond_1_1_symbol.html#a80ec583fc30915a01f7dcb27751caa5f">Bond::Symbol</a>.</p>
 
 </div>
 </div>

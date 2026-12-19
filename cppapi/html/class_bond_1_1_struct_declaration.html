@@ -190,10 +190,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a05bc9683df6f58da43adca3a5eb4f67a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the list of member variables.  <br /></td></tr>
 <tr class="memitem:a2a7ec871092f32208fd77a14969d2790" id="r_a2a7ec871092f32208fd77a14969d2790"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a2a7ec871092f32208fd77a14969d2790">SetMemberVariableList</a> (<a class="el" href="class_bond_1_1_declarative_statement.html">DeclarativeStatement</a> *memberVariableList)</td></tr>
 <tr class="memdesc:a2a7ec871092f32208fd77a14969d2790"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the list of member variables.  <br /></td></tr>
-<tr class="memitem:abf355730aab70133c15ce1d6e82c67da" id="r_abf355730aab70133c15ce1d6e82c67da"><td class="memItemLeft">const <a class="el" href="#aa638df5018dfd96782f5a3e904b6caa5">StructDeclaration</a> *&#160;</td><td class="memItemRight"><a class="el" href="#abf355730aab70133c15ce1d6e82c67da">GetSizeSpecifier</a> () const</td></tr>
-<tr class="memdesc:abf355730aab70133c15ce1d6e82c67da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the struct used to determine this struct's size.  <br /></td></tr>
-<tr class="memitem:a633124a7ab5e1d1a4d5ebe4224b6905d" id="r_a633124a7ab5e1d1a4d5ebe4224b6905d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a633124a7ab5e1d1a4d5ebe4224b6905d">SetSizeSpecifier</a> (const <a class="el" href="#aa638df5018dfd96782f5a3e904b6caa5">StructDeclaration</a> *sizeSpecifier)</td></tr>
-<tr class="memdesc:a633124a7ab5e1d1a4d5ebe4224b6905d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the struct used to determine this struct's size.  <br /></td></tr>
+<tr class="memitem:ac5ee3a52e59294f091464f51464277c4" id="r_ac5ee3a52e59294f091464f51464277c4"><td class="memItemLeft">const <a class="el" href="#aa638df5018dfd96782f5a3e904b6caa5">StructDeclaration</a> *&#160;</td><td class="memItemRight"><a class="el" href="#ac5ee3a52e59294f091464f51464277c4">GetSizeDeclaration</a> () const</td></tr>
+<tr class="memdesc:ac5ee3a52e59294f091464f51464277c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the declaration that specifies this struct's size and alignment, which is either this declaration or a native struct stub.  <br /></td></tr>
+<tr class="memitem:ac7913da9208f80c9782adaf40e8a7bba" id="r_ac7913da9208f80c9782adaf40e8a7bba"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac7913da9208f80c9782adaf40e8a7bba">SetSizeDeclaration</a> (const <a class="el" href="#aa638df5018dfd96782f5a3e904b6caa5">StructDeclaration</a> *sizeDeclaration)</td></tr>
+<tr class="memdesc:ac7913da9208f80c9782adaf40e8a7bba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the declaration that specifies this struct's size and alignment.  <br /></td></tr>
 <tr class="memitem:ad6fa3e3fdfb4e748c84b1353fd69416e" id="r_ad6fa3e3fdfb4e748c84b1353fd69416e"><td class="memItemLeft"><a class="el" href="#ade52f0c0c2550f7543004729888a908f">Variant</a>&#160;</td><td class="memItemRight"><a class="el" href="#ad6fa3e3fdfb4e748c84b1353fd69416e">GetVariant</a> () const</td></tr>
 <tr class="memdesc:ad6fa3e3fdfb4e748c84b1353fd69416e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns this struct declaration's variant.  <br /></td></tr>
 <tr class="memitem:a1eac4c0e7b614f182117cc98c61fbce7" id="r_a1eac4c0e7b614f182117cc98c61fbce7"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a1eac4c0e7b614f182117cc98c61fbce7">IsNative</a> () const</td></tr>
@@ -251,12 +251,12 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a302c1cf73569ec9078fc5020d23de7b8 pub_methods_class_bond_1_1_symbol"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the symbol that lookups through this symbol should ultimately resolve to.  <br /></td></tr>
 <tr class="memitem:a97e4b3ea132c50bee82774de2c325ceb pub_methods_class_bond_1_1_symbol" id="r_a97e4b3ea132c50bee82774de2c325ceb"><td class="memItemLeft">virtual const <a class="el" href="class_bond_1_1_symbol.html#a16d85fe8a9094681f443028b875ec022">Symbol</a> *&#160;</td><td class="memItemRight"><a class="el" href="class_bond_1_1_symbol.html#a97e4b3ea132c50bee82774de2c325ceb">Resolve</a> () const</td></tr>
 <tr class="memdesc:a97e4b3ea132c50bee82774de2c325ceb pub_methods_class_bond_1_1_symbol"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the symbol that lookups through this symbol should ultimately resolve to.  <br /></td></tr>
-<tr class="memitem:ab75b02d79d72d38a28294114fecb4861 pub_methods_class_bond_1_1_symbol" id="r_ab75b02d79d72d38a28294114fecb4861"><td class="memItemLeft">virtual <a class="el" href="class_bond_1_1_using_directive.html">UsingDirective</a> *&#160;</td><td class="memItemRight"><a class="el" href="class_bond_1_1_symbol.html#ab75b02d79d72d38a28294114fecb4861">GetUsingNamespaceList</a> ()</td></tr>
-<tr class="memdesc:ab75b02d79d72d38a28294114fecb4861 pub_methods_class_bond_1_1_symbol"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the list of namespaces opened in this scope via using-directives.  <br /></td></tr>
-<tr class="memitem:a93a05d162ce8f2344395a9f0e2100bfe pub_methods_class_bond_1_1_symbol" id="r_a93a05d162ce8f2344395a9f0e2100bfe"><td class="memItemLeft">virtual const <a class="el" href="class_bond_1_1_using_directive.html">UsingDirective</a> *&#160;</td><td class="memItemRight"><a class="el" href="class_bond_1_1_symbol.html#a93a05d162ce8f2344395a9f0e2100bfe">GetUsingNamespaceList</a> () const</td></tr>
-<tr class="memdesc:a93a05d162ce8f2344395a9f0e2100bfe pub_methods_class_bond_1_1_symbol"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the list of namespaces opened in this scope via using-directives.  <br /></td></tr>
-<tr class="memitem:a809a02e0b4bfe5cdfab6189eb777521d pub_methods_class_bond_1_1_symbol" id="r_a809a02e0b4bfe5cdfab6189eb777521d"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="class_bond_1_1_symbol.html#a809a02e0b4bfe5cdfab6189eb777521d">AddUsingNamespace</a> (<a class="el" href="class_bond_1_1_using_directive.html">UsingDirective</a> *usingDirective)</td></tr>
-<tr class="memdesc:a809a02e0b4bfe5cdfab6189eb777521d pub_methods_class_bond_1_1_symbol"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens a namespace into this scope, making its members visible to unqualified lookup.  <br /></td></tr>
+<tr class="memitem:a80ec583fc30915a01f7dcb27751caa5f pub_methods_class_bond_1_1_symbol" id="r_a80ec583fc30915a01f7dcb27751caa5f"><td class="memItemLeft">virtual <a class="el" href="class_bond_1_1_using_directive.html">UsingDirective</a> *&#160;</td><td class="memItemRight"><a class="el" href="class_bond_1_1_symbol.html#a80ec583fc30915a01f7dcb27751caa5f">GetUsingDirectiveList</a> ()</td></tr>
+<tr class="memdesc:a80ec583fc30915a01f7dcb27751caa5f pub_methods_class_bond_1_1_symbol"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the list of using-directives that open namespaces in this scope.  <br /></td></tr>
+<tr class="memitem:a1094fb72b01fb6d5af3c03b4ce4e4fb5 pub_methods_class_bond_1_1_symbol" id="r_a1094fb72b01fb6d5af3c03b4ce4e4fb5"><td class="memItemLeft">virtual const <a class="el" href="class_bond_1_1_using_directive.html">UsingDirective</a> *&#160;</td><td class="memItemRight"><a class="el" href="class_bond_1_1_symbol.html#a1094fb72b01fb6d5af3c03b4ce4e4fb5">GetUsingDirectiveList</a> () const</td></tr>
+<tr class="memdesc:a1094fb72b01fb6d5af3c03b4ce4e4fb5 pub_methods_class_bond_1_1_symbol"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the list of using-directives that open namespaces in this scope.  <br /></td></tr>
+<tr class="memitem:a5b0ffa920faad5bcc7d4ef0005719521 pub_methods_class_bond_1_1_symbol" id="r_a5b0ffa920faad5bcc7d4ef0005719521"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="class_bond_1_1_symbol.html#a5b0ffa920faad5bcc7d4ef0005719521">AddUsingDirective</a> (<a class="el" href="class_bond_1_1_using_directive.html">UsingDirective</a> *usingDirective)</td></tr>
+<tr class="memdesc:a5b0ffa920faad5bcc7d4ef0005719521 pub_methods_class_bond_1_1_symbol"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a using-directive to this scope, making the members of the namespace it opens visible to unqualified lookup.  <br /></td></tr>
 <tr class="inherit_header pub_methods_class_bond_1_1_list_parse_node"><td colspan="2">Public Member Functions inherited from <a class="el" href="class_bond_1_1_list_parse_node.html">Bond::ListParseNode</a></td></tr>
 <tr class="memitem:ad34e3a955708dfa0ff6be03639492619 pub_methods_class_bond_1_1_list_parse_node" id="r_ad34e3a955708dfa0ff6be03639492619"><td class="memItemLeft">virtual&#160;</td><td class="memItemRight"><a class="el" href="class_bond_1_1_list_parse_node.html#ad34e3a955708dfa0ff6be03639492619">~ListParseNode</a> ()</td></tr>
 <tr class="memdesc:ad34e3a955708dfa0ff6be03639492619 pub_methods_class_bond_1_1_list_parse_node"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroys a <a class="el" href="class_bond_1_1_list_parse_node.html" title="Base class for parse nodes that can be linked into singly linked lists.">ListParseNode</a> object.  <br /></td></tr>
@@ -300,7 +300,7 @@ Additional Inherited Members</h2></td></tr>
 </td></tr>
 <tr><td class="fieldname"><a id="ade52f0c0c2550f7543004729888a908fa3bde1b8b1acca9e158dd6c5a00f01664" name="ade52f0c0c2550f7543004729888a908fa3bde1b8b1acca9e158dd6c5a00f01664"></a>VARIANT_NATIVE&#160;</td><td class="fielddoc"><p>Struct mapped to a native type. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ade52f0c0c2550f7543004729888a908facc25c429edce0264ae82a5756eb65db8" name="ade52f0c0c2550f7543004729888a908facc25c429edce0264ae82a5756eb65db8"></a>VARIANT_NATIVE_STUB&#160;</td><td class="fielddoc"><p>Stub for a native struct declaration. </p>
+<tr><td class="fieldname"><a id="ade52f0c0c2550f7543004729888a908facc25c429edce0264ae82a5756eb65db8" name="ade52f0c0c2550f7543004729888a908facc25c429edce0264ae82a5756eb65db8"></a>VARIANT_NATIVE_STUB&#160;</td><td class="fielddoc"><p>Stub that declares only the size and alignment of a native struct, e.g. <span class="tt">struct S&lt;8, 4&gt;;</span>. </p>
 </td></tr>
 </table>
 
@@ -740,8 +740,8 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="abf355730aab70133c15ce1d6e82c67da" name="abf355730aab70133c15ce1d6e82c67da"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abf355730aab70133c15ce1d6e82c67da">&#9670;&#160;</a></span>GetSizeSpecifier()</h2>
+<a id="ac5ee3a52e59294f091464f51464277c4" name="ac5ee3a52e59294f091464f51464277c4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac5ee3a52e59294f091464f51464277c4">&#9670;&#160;</a></span>GetSizeDeclaration()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -750,7 +750,7 @@ Additional Inherited Members</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">const <a class="el" href="#aa638df5018dfd96782f5a3e904b6caa5">StructDeclaration</a> * Bond::StructDeclaration::GetSizeSpecifier </td>
+          <td class="memname">const <a class="el" href="#aa638df5018dfd96782f5a3e904b6caa5">StructDeclaration</a> * Bond::StructDeclaration::GetSizeDeclaration </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -763,7 +763,8 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Returns the struct used to determine this struct's size. </p>
+<p>Returns the declaration that specifies this struct's size and alignment, which is either this declaration or a native struct stub. </p>
+<dl class="section return"><dt>Returns</dt><dd>The declaration, or null if neither this declaration nor a stub specifies a size. </dd></dl>
 
 </div>
 </div>
@@ -1119,8 +1120,8 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="a633124a7ab5e1d1a4d5ebe4224b6905d" name="a633124a7ab5e1d1a4d5ebe4224b6905d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a633124a7ab5e1d1a4d5ebe4224b6905d">&#9670;&#160;</a></span>SetSizeSpecifier()</h2>
+<a id="ac7913da9208f80c9782adaf40e8a7bba" name="ac7913da9208f80c9782adaf40e8a7bba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac7913da9208f80c9782adaf40e8a7bba">&#9670;&#160;</a></span>SetSizeDeclaration()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1129,9 +1130,9 @@ Additional Inherited Members</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void Bond::StructDeclaration::SetSizeSpecifier </td>
+          <td class="memname">void Bond::StructDeclaration::SetSizeDeclaration </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="#aa638df5018dfd96782f5a3e904b6caa5">StructDeclaration</a> *</td>          <td class="paramname"><span class="paramname"><em>sizeSpecifier</em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="#aa638df5018dfd96782f5a3e904b6caa5">StructDeclaration</a> *</td>          <td class="paramname"><span class="paramname"><em>sizeDeclaration</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -1142,10 +1143,10 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Sets the struct used to determine this struct's size. </p>
+<p>Sets the declaration that specifies this struct's size and alignment. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">sizeSpecifier</td><td>Struct whose size metadata should be used. </td></tr>
+    <tr><td class="paramname">sizeDeclaration</td><td>A native struct stub whose size and alignment apply to this struct. </td></tr>
   </table>
   </dd>
 </dl>

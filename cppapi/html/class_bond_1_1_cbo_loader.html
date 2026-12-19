@@ -127,8 +127,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a5cef6d058b44d685b41f935e77d0f676"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a <a class="el" href="class_bond_1_1_cbo_loader.html" title="Loads CBO modules and resolves their native function bindings.">CboLoader</a> with separate allocators for temporary and persistent data.  <br /></td></tr>
 <tr class="memitem:aaf65970814102a8425de97ee6bab72bf" id="r_aaf65970814102a8425de97ee6bab72bf"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aaf65970814102a8425de97ee6bab72bf">CboLoader</a> (const CboLoader &amp;other)=delete</td></tr>
 <tr class="memitem:a9da05f8b6a830c3eaa3e7424b359e12a" id="r_a9da05f8b6a830c3eaa3e7424b359e12a"><td class="memItemLeft"><a class="el" href="#a657ef1b9635916bdfb0b90c996aa1bc1">CboLoader</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a9da05f8b6a830c3eaa3e7424b359e12a">operator=</a> (const <a class="el" href="#a657ef1b9635916bdfb0b90c996aa1bc1">CboLoader</a> &amp;other)=delete</td></tr>
-<tr class="memitem:a3d4828d0535e3c49e2e7996b29f0af04" id="r_a3d4828d0535e3c49e2e7996b29f0af04"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a3d4828d0535e3c49e2e7996b29f0af04">AddNativeBinding</a> (const <a class="el" href="struct_bond_1_1_native_binding_collection.html">NativeBindingCollection</a> &amp;nativeBinding)</td></tr>
-<tr class="memdesc:a3d4828d0535e3c49e2e7996b29f0af04"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a collection of native function bindings used to resolve native declarations.  <br /></td></tr>
+<tr class="memitem:a6ac295571d99b92feedeb5312324e450" id="r_a6ac295571d99b92feedeb5312324e450"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a6ac295571d99b92feedeb5312324e450">AddNativeBindingCollection</a> (const <a class="el" href="struct_bond_1_1_native_binding_collection.html">NativeBindingCollection</a> &amp;collection)</td></tr>
+<tr class="memdesc:a6ac295571d99b92feedeb5312324e450"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a collection of native function bindings used to resolve native declarations.  <br /></td></tr>
 <tr class="memitem:a26d8b49e93d04fe8eb7c2846a42bf282" id="r_a26d8b49e93d04fe8eb7c2846a42bf282"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a26d8b49e93d04fe8eb7c2846a42bf282">AddCboFile</a> (const void *byteCode, size_t length)</td></tr>
 <tr class="memdesc:a26d8b49e93d04fe8eb7c2846a42bf282"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds an in-memory CBO file.  <br /></td></tr>
 <tr class="memitem:ae8b9bb8278c43edcbb4aec60cf3d53d7" id="r_ae8b9bb8278c43edcbb4aec60cf3d53d7"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae8b9bb8278c43edcbb4aec60cf3d53d7">AddCboFile</a> (<a class="el" href="class_bond_1_1_input_stream.html">InputStream</a> &amp;cboStream)</td></tr>
@@ -308,8 +308,8 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="a3d4828d0535e3c49e2e7996b29f0af04" name="a3d4828d0535e3c49e2e7996b29f0af04"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3d4828d0535e3c49e2e7996b29f0af04">&#9670;&#160;</a></span>AddNativeBinding()</h2>
+<a id="a6ac295571d99b92feedeb5312324e450" name="a6ac295571d99b92feedeb5312324e450"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6ac295571d99b92feedeb5312324e450">&#9670;&#160;</a></span>AddNativeBindingCollection()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -318,9 +318,9 @@ Public Member Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void Bond::CboLoader::AddNativeBinding </td>
+          <td class="memname">void Bond::CboLoader::AddNativeBindingCollection </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="struct_bond_1_1_native_binding_collection.html">NativeBindingCollection</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>nativeBinding</em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="struct_bond_1_1_native_binding_collection.html">NativeBindingCollection</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>collection</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -334,7 +334,7 @@ Public Member Functions</h2></td></tr>
 <p>Adds a collection of native function bindings used to resolve native declarations. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">nativeBinding</td><td>Native binding collection to search when binding native functions. The collection is not copied and must remain valid until <a class="el" href="#a7ebce48d9271823d7b4180238050c946" title="Loads all added CBO files and returns the merged code segment.">Load()</a> returns. </td></tr>
+    <tr><td class="paramname">collection</td><td>Native binding collection to search when binding native functions. The collection is not copied and must remain valid until <a class="el" href="#a7ebce48d9271823d7b4180238050c946" title="Loads all added CBO files and returns the merged code segment.">Load()</a> returns. </td></tr>
   </table>
   </dd>
 </dl>

@@ -17,7 +17,7 @@ var class_bond_1_1_stdio_output_stream =
     [ "IsEof", "class_bond_1_1_stdio_output_stream.html#ad1a0fab08739bec4af117a654330e1ab", null ],
     [ "operator=", "class_bond_1_1_stdio_output_stream.html#a8bb8580c8b43c0f1101c82b540eb2cb1", null ],
     [ "operator=", "class_bond_1_1_stdio_output_stream.html#a41250b1ae8235ac3b228f0a2a2ff847b", null ],
-    [ "SetPosition", "class_bond_1_1_stdio_output_stream.html#ae60681dc6a7cb4a96a70eb3566cd6dc8", null ],
+    [ "SetPosition", "class_bond_1_1_stdio_output_stream.html#abe98da39ed31ad0cc46b5d0fa71e9b68", null ],
     [ "SetPositionFromEnd", "class_bond_1_1_stdio_output_stream.html#a75cd7b84f24c93dfa651a34f244af7f5", null ],
     [ "VPrint", "class_bond_1_1_stdio_output_stream.html#ac073a6ff9709aca5f019f523120ff5ed", null ],
     [ "Write", "class_bond_1_1_stdio_output_stream.html#af26e823f6f65914c27ecdd18ae7bf05e", null ],

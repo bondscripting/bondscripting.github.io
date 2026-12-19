@@ -18,12 +18,12 @@ var class_bond_1_1_type_and_value =
     [ "IsResolved", "class_bond_1_1_type_and_value.html#a88f55e34e194169019058d157c343b21", null ],
     [ "IsTypeDefined", "class_bond_1_1_type_and_value.html#aedf19c573fab253bb6bd655f2086280f", null ],
     [ "IsValueDefined", "class_bond_1_1_type_and_value.html#ab2eccb917213d5377536d0be583be11a", null ],
-    [ "Resolve", "class_bond_1_1_type_and_value.html#aa1d5b5efe2a9a4a245d676f55e814a6d", null ],
     [ "SetBoolValue", "class_bond_1_1_type_and_value.html#a659c5f69cd9bc4ca23a683647a4232ac", null ],
     [ "SetDoubleValue", "class_bond_1_1_type_and_value.html#aa4e2bd8149ab655d9d6d5dc9576a1e57", null ],
     [ "SetFloatValue", "class_bond_1_1_type_and_value.html#a0ce5d652a0f76ace989793295560eacf", null ],
     [ "SetIntValue", "class_bond_1_1_type_and_value.html#a3c72e5ee72a91331a258b59a6e602b5d", null ],
     [ "SetLongValue", "class_bond_1_1_type_and_value.html#a8cfa268fdb5268739c6042b44c2793e2", null ],
+    [ "SetResolved", "class_bond_1_1_type_and_value.html#abe22bcd87f32509d10ff996bc45f7d82", null ],
     [ "SetUIntValue", "class_bond_1_1_type_and_value.html#a3ad61143933ea8c8796085df478e54ad", null ],
     [ "SetULongValue", "class_bond_1_1_type_and_value.html#a47f9379a7d4045afd3016edb8f99612a", null ],
     [ "SetValue", "class_bond_1_1_type_and_value.html#ae1a320342ca73e26da869612ee117fdf", null ]

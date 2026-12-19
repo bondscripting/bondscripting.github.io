@@ -10,6 +10,6 @@ var class_bond_1_1_stream =
     [ "GetPosition", "class_bond_1_1_stream.html#a9c5b7b959d9bbae2697481e9e160d6af", null ],
     [ "HasError", "class_bond_1_1_stream.html#a7dd39d528d8d3dae47635e10da8cfb77", null ],
     [ "IsEof", "class_bond_1_1_stream.html#ac8fcd71aa49b1ad2370a435c435c6344", null ],
-    [ "SetPosition", "class_bond_1_1_stream.html#abc8c5408aaae3ffe731bc6e4f4414d36", null ],
+    [ "SetPosition", "class_bond_1_1_stream.html#a7a5f678b808a618fe911b3dd39ebc7de", null ],
     [ "SetPositionFromEnd", "class_bond_1_1_stream.html#ac8b7ccb707a2e8ea06f12f8fbcfa2748", null ]
 ];

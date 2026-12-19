@@ -28,8 +28,8 @@ var searchData=
   ['non_5fnative_5ffunction_5fdeclaration_25',['NON_NATIVE_FUNCTION_DECLARATION',['../class_bond_1_1_compiler_error.html#a430955157112716ca7099c81e8eaff4cafcdeb318e9d635167dc384733644ef66',1,'Bond::CompilerError']]],
   ['non_5fstruct_5fmember_5frequest_26',['NON_STRUCT_MEMBER_REQUEST',['../class_bond_1_1_compiler_error.html#a430955157112716ca7099c81e8eaff4ca59d46c5c7cd4f3d1a3ccf481f57a4f60',1,'Bond::CompilerError']]],
   ['none_27',['NONE',['../class_bond_1_1_compiler_error.html#a430955157112716ca7099c81e8eaff4caadcdef2fb9afeb920e2944552e71324c',1,'Bond::CompilerError']]],
-  ['normalizepath_28',['NormalizePath',['../group__io.html#gaaf703843801b253138e8e6b865719467',1,'Bond']]],
-  ['not_5fall_5fpaths_5freturn_5fa_5fvalue_29',['NOT_ALL_PATHS_RETURN_A_VALUE',['../class_bond_1_1_compiler_error.html#a430955157112716ca7099c81e8eaff4ca126971287f99b9b144cae4957b9dd05e',1,'Bond::CompilerError']]],
+  ['not_5fall_5fpaths_5freturn_5fa_5fvalue_28',['NOT_ALL_PATHS_RETURN_A_VALUE',['../class_bond_1_1_compiler_error.html#a430955157112716ca7099c81e8eaff4ca126971287f99b9b144cae4957b9dd05e',1,'Bond::CompilerError']]],
+  ['num_5fopcodes_29',['NUM_OPCODES',['../group__types.html#gga557394428c2bb1199d13db3825d0c0f6a502b22b8ff9f455f052b795432d92ee3',1,'Bond']]],
   ['num_5ftoken_5ftypes_30',['NUM_TOKEN_TYPES',['../class_bond_1_1_token.html#a6d09a1144b5a79476ae9c8056728362fabe0c98394f7da8cef0eced9d1d226a93',1,'Bond::Token']]],
   ['numeric_5ftype_5fspecifiers_5ftypeset_31',['NUMERIC_TYPE_SPECIFIERS_TYPESET',['../group__compiler.html#gad3e0a091ac58c188f023222e1007e87a',1,'Bond']]]
 ];

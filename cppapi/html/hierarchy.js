@@ -20,7 +20,7 @@ var hierarchy =
     [ "Bond::CommandLineArgs", "class_bond_1_1_command_line_args.html", null ],
     [ "Bond::CompilerError", "class_bond_1_1_compiler_error.html", null ],
     [ "Bond::CompilerErrorBuffer", "class_bond_1_1_compiler_error_buffer.html", null ],
-    [ "Bond::ConstantTable", "struct_bond_1_1_constant_table.html", null ],
+    [ "Bond::ConstantTables", "struct_bond_1_1_constant_tables.html", null ],
     [ "Bond::AutoStack&lt; ValueType &gt;::ConstIterator", "class_bond_1_1_auto_stack_1_1_const_iterator.html", null ],
     [ "Bond::DataEntry", "struct_bond_1_1_data_entry.html", null ],
     [ "Bond::DataView", "class_bond_1_1_data_view.html", null ],
@@ -29,7 +29,7 @@ var hierarchy =
     [ "Bond::Disassembler", "class_bond_1_1_disassembler.html", null ],
     [ "Bond::AutoStack&lt; ValueType &gt;::Element", "class_bond_1_1_auto_stack_1_1_element.html", null ],
     [ "Bond::AutoStack&lt; StackFrame &gt;::Element", null, [
-      [ "Bond::InvocationStackFrame", "class_bond_1_1_invocation_stack_frame.html", null ]
+      [ "Bond::Invocation", "class_bond_1_1_invocation.html", null ]
     ] ],
     [ "Bond::Exception", "class_bond_1_1_exception.html", null ],
     [ "Bond::ExtEntry", "struct_bond_1_1_ext_entry.html", null ],

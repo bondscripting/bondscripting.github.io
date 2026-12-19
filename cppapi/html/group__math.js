@@ -6,7 +6,7 @@ var group__math =
     [ "Bond::AlignPointerUp", "group__math.html#gada613550b1b4b255164ea24ef94d5860", null ],
     [ "Bond::AlignUp", "group__math.html#gada6206d756878282c53486dd7290e411", null ],
     [ "Bond::AlignUpDelta", "group__math.html#gabc245a942c6631bc678335379834d4a8", null ],
-    [ "Bond::IsInRange", "group__math.html#ga1d40e1aa5701e0f398bc406d365d0191", null ],
+    [ "Bond::IsExactlyRepresentable", "group__math.html#gab6b032a7e811ff28cba4c7a5e43e8350", null ],
     [ "Bond::IsPowerOfTwo", "group__math.html#ga328441458ae62f1b2efe295742e36d2f", null ],
     [ "Bond::RoundUpToPowerOfTwo32", "group__math.html#ga9f3d113d264251653f831227998c8a6f", null ]
 ];

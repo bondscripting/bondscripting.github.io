@@ -143,9 +143,9 @@ Functions</h2></td></tr>
 <tr class="memitem:gaba3411e60d2c6c4b73482285caa4a10c" id="r_gaba3411e60d2c6c4b73482285caa4a10c"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:gaba3411e60d2c6c4b73482285caa4a10c template"><td class="memItemLeft">T&#160;</td><td class="memItemRight"><a class="el" href="#gaba3411e60d2c6c4b73482285caa4a10c">Bond::Abs</a> (T value)</td></tr>
 <tr class="memdesc:gaba3411e60d2c6c4b73482285caa4a10c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the absolute value of a number.  <br /></td></tr>
-<tr class="memitem:ga1d40e1aa5701e0f398bc406d365d0191" id="r_ga1d40e1aa5701e0f398bc406d365d0191"><td class="memTemplParams" colspan="2">template&lt;typename RangeType, typename ValueType&gt; </td></tr>
-<tr class="memitem:ga1d40e1aa5701e0f398bc406d365d0191 template"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ga1d40e1aa5701e0f398bc406d365d0191">Bond::IsInRange</a> (ValueType value)</td></tr>
-<tr class="memdesc:ga1d40e1aa5701e0f398bc406d365d0191"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether value is exactly representable by RangeType, i.e. whether converting it to RangeType and back is lossless. NaN and infinity are never representable.  <br /></td></tr>
+<tr class="memitem:gab6b032a7e811ff28cba4c7a5e43e8350" id="r_gab6b032a7e811ff28cba4c7a5e43e8350"><td class="memTemplParams" colspan="2">template&lt;typename RangeType, typename ValueType&gt; </td></tr>
+<tr class="memitem:gab6b032a7e811ff28cba4c7a5e43e8350 template"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#gab6b032a7e811ff28cba4c7a5e43e8350">Bond::IsExactlyRepresentable</a> (ValueType value)</td></tr>
+<tr class="memdesc:gab6b032a7e811ff28cba4c7a5e43e8350"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether value is exactly representable by RangeType, i.e. whether converting it to RangeType and back is lossless. NaN and infinity are never representable.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Useful math functions. </p>
@@ -386,8 +386,8 @@ template&lt;typename T&gt; </div>
 
 </div>
 </div>
-<a id="ga1d40e1aa5701e0f398bc406d365d0191" name="ga1d40e1aa5701e0f398bc406d365d0191"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga1d40e1aa5701e0f398bc406d365d0191">&#9670;&#160;</a></span>IsInRange()</h2>
+<a id="gab6b032a7e811ff28cba4c7a5e43e8350" name="gab6b032a7e811ff28cba4c7a5e43e8350"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab6b032a7e811ff28cba4c7a5e43e8350">&#9670;&#160;</a></span>IsExactlyRepresentable()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -395,7 +395,7 @@ template&lt;typename T&gt; </div>
 template&lt;typename RangeType, typename ValueType&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">bool Bond::IsInRange </td>
+          <td class="memname">bool Bond::IsExactlyRepresentable </td>
           <td>(</td>
           <td class="paramtype">ValueType</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
           <td></td>

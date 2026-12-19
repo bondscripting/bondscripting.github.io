@@ -145,12 +145,12 @@ Public Member Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-friends" class="groupheader"><a id="friends" name="friends"></a>
 Friends</h2></td></tr>
 <tr class="memitem:ac692204ff14b03296e5ff3cfc4a3b3d6" id="r_ac692204ff14b03296e5ff3cfc4a3b3d6"><td class="memItemLeft">class&#160;</td><td class="memItemRight"><a class="el" href="#ac692204ff14b03296e5ff3cfc4a3b3d6">VM</a></td></tr>
-<tr class="memitem:a48430cf6c88398807b1688016b492e88" id="r_a48430cf6c88398807b1688016b492e88"><td class="memItemLeft">class&#160;</td><td class="memItemRight"><a class="el" href="#a48430cf6c88398807b1688016b492e88">InvocationStackFrame</a></td></tr>
+<tr class="memitem:a89b27441a420a7bfb98445620511bd04" id="r_a89b27441a420a7bfb98445620511bd04"><td class="memItemLeft">class&#160;</td><td class="memItemRight"><a class="el" href="#a89b27441a420a7bfb98445620511bd04">Invocation</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The activation record of a function invoked by a <a class="el" href="class_bond_1_1_v_m.html" title="A virtual machine that executes the Bond bytecode in a CodeSegment.">VM</a>. </p>
-<p>A <a class="el" href="class_bond_1_1_stack_frame.html" title="The activation record of a function invoked by a VM.">StackFrame</a> gives access to the arguments and return value of a function call. Native functions receive the <a class="el" href="class_bond_1_1_stack_frame.html" title="The activation record of a function invoked by a VM.">StackFrame</a> of their own invocation, through which they read their arguments with <a class="el" href="#a807a4f78cab0cc55d3cd89feded825b6" title="Returns a reference to an argument of the invoked function.">GetArg()</a> and set their return value with <a class="el" href="#af8ce7c98c04f724dc6ea9b783b89306d" title="Sets the return value of the invoked function.">SetReturnValue()</a>. <a class="el" href="group__vm.html#gaa26b04bb3d53922d0775e28b6a2fdb73" title="The call stack of a VM.">StackFrames</a> are created and destroyed by the <a class="el" href="class_bond_1_1_v_m.html" title="A virtual machine that executes the Bond bytecode in a CodeSegment.">VM</a> and by <a class="el" href="class_bond_1_1_invocation_stack_frame.html" title="Sets up and invokes a call to a Bond function from native code.">InvocationStackFrame</a>; they are not constructed directly by applications.</p>
-<dl class="section see"><dt>See also</dt><dd><a class="el" href="class_bond_1_1_invocation_stack_frame.html" title="Sets up and invokes a call to a Bond function from native code.">InvocationStackFrame</a>, <a class="el" href="group__api.html#ga7bf93af8c357376bdb44bab75cd31b6c" title="A C++ function that implements a function declared native in Bond.">NativeFunction</a>, <a class="el" href="class_bond_1_1_v_m.html" title="A virtual machine that executes the Bond bytecode in a CodeSegment.">VM</a> </dd></dl>
+<p>A <a class="el" href="class_bond_1_1_stack_frame.html" title="The activation record of a function invoked by a VM.">StackFrame</a> gives access to the arguments and return value of a function call. Native functions receive the <a class="el" href="class_bond_1_1_stack_frame.html" title="The activation record of a function invoked by a VM.">StackFrame</a> of their own invocation, through which they read their arguments with <a class="el" href="#a807a4f78cab0cc55d3cd89feded825b6" title="Returns a reference to an argument of the invoked function.">GetArg()</a> and set their return value with <a class="el" href="#af8ce7c98c04f724dc6ea9b783b89306d" title="Sets the return value of the invoked function.">SetReturnValue()</a>. <a class="el" href="group__vm.html#gaa26b04bb3d53922d0775e28b6a2fdb73" title="The call stack of a VM.">StackFrames</a> are created and destroyed by the <a class="el" href="class_bond_1_1_v_m.html" title="A virtual machine that executes the Bond bytecode in a CodeSegment.">VM</a> and by <a class="el" href="class_bond_1_1_invocation.html" title="Sets up and invokes a call to a Bond function from native code.">Invocation</a>; they are not constructed directly by applications.</p>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="class_bond_1_1_invocation.html" title="Sets up and invokes a call to a Bond function from native code.">Invocation</a>, <a class="el" href="group__api.html#ga7bf93af8c357376bdb44bab75cd31b6c" title="A C++ function that implements a function declared native in Bond.">NativeFunction</a>, <a class="el" href="class_bond_1_1_v_m.html" title="A virtual machine that executes the Bond bytecode in a CodeSegment.">VM</a> </dd></dl>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="aecab98b70d6f86548395afa390322a26" name="aecab98b70d6f86548395afa390322a26"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aecab98b70d6f86548395afa390322a26">&#9670;&#160;</a></span>StackFrame() <span class="overload">[1/3]</span></h2>
@@ -468,8 +468,8 @@ template&lt;typename ReturnType&gt; </div>
 </div>
 </div>
 <a name="doc-related-members" id="doc-related-members"></a><h2 id="header-doc-related-members" class="groupheader">Friends And Related Symbol Documentation</h2>
-<a id="a48430cf6c88398807b1688016b492e88" name="a48430cf6c88398807b1688016b492e88"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a48430cf6c88398807b1688016b492e88">&#9670;&#160;</a></span>InvocationStackFrame</h2>
+<a id="a89b27441a420a7bfb98445620511bd04" name="a89b27441a420a7bfb98445620511bd04"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a89b27441a420a7bfb98445620511bd04">&#9670;&#160;</a></span>Invocation</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -478,7 +478,7 @@ template&lt;typename ReturnType&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">friend class InvocationStackFrame</td>
+          <td class="memname">friend class Invocation</td>
         </tr>
       </table>
   </td>

@@ -123,34 +123,36 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_bond_1_1
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a3bed94f0932de8ca94cdd6b3787d2ebc" id="r_a3bed94f0932de8ca94cdd6b3787d2ebc"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a3bed94f0932de8ca94cdd6b3787d2ebc">CodeSegment</a> (const <a class="el" href="struct_bond_1_1_function.html">Function</a> *functionTable, size_t functionCount, const <a class="el" href="struct_bond_1_1_function.html">Function</a> *staticInitializerTable, size_t staticInitializerCount, const <a class="el" href="struct_bond_1_1_data_entry.html">DataEntry</a> *dataTable, size_t dataCount)</td></tr>
 <tr class="memdesc:a3bed94f0932de8ca94cdd6b3787d2ebc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a <a class="el" href="class_bond_1_1_code_segment.html" title="Collection of functions, static initializers and data loaded from CBO files.">CodeSegment</a> object from prebuilt tables.  <br /></td></tr>
-<tr class="memitem:a712f05ce4bb8c0132fcdbe28812f86c6" id="r_a712f05ce4bb8c0132fcdbe28812f86c6"><td class="memItemLeft">const <a class="el" href="struct_bond_1_1_function.html">Function</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a712f05ce4bb8c0132fcdbe28812f86c6">GetFunction</a> (const <a class="el" href="class_bond_1_1_qualified_name.html">QualifiedName</a> &amp;qualifiedName) const</td></tr>
-<tr class="memdesc:a712f05ce4bb8c0132fcdbe28812f86c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds a function by qualified name.  <br /></td></tr>
-<tr class="memitem:a5a00d5dc1ef5268c859c5f5228125c5a" id="r_a5a00d5dc1ef5268c859c5f5228125c5a"><td class="memItemLeft">const <a class="el" href="struct_bond_1_1_function.html">Function</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a5a00d5dc1ef5268c859c5f5228125c5a">GetFunction</a> (const char *qualifiedName) const</td></tr>
-<tr class="memdesc:a5a00d5dc1ef5268c859c5f5228125c5a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds a function by qualified name string.  <br /></td></tr>
+<tr class="memitem:a72b598af37417f4f56ddb1529633b97e" id="r_a72b598af37417f4f56ddb1529633b97e"><td class="memItemLeft">const <a class="el" href="struct_bond_1_1_function.html">Function</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a72b598af37417f4f56ddb1529633b97e">FindFunction</a> (const <a class="el" href="class_bond_1_1_qualified_name.html">QualifiedName</a> &amp;qualifiedName) const</td></tr>
+<tr class="memdesc:a72b598af37417f4f56ddb1529633b97e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds a function by qualified name.  <br /></td></tr>
+<tr class="memitem:a85ffcd70b7bae682239af92b13514d16" id="r_a85ffcd70b7bae682239af92b13514d16"><td class="memItemLeft">const <a class="el" href="struct_bond_1_1_function.html">Function</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a85ffcd70b7bae682239af92b13514d16">FindFunction</a> (const char *qualifiedName) const</td></tr>
+<tr class="memdesc:a85ffcd70b7bae682239af92b13514d16"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds a function by qualified name string.  <br /></td></tr>
 <tr class="memitem:ae549cac545b8bad8dd315fd52d5fe6ca" id="r_ae549cac545b8bad8dd315fd52d5fe6ca"><td class="memItemLeft">int32_t&#160;</td><td class="memItemRight"><a class="el" href="#ae549cac545b8bad8dd315fd52d5fe6ca">GetFunctionIndex</a> (const <a class="el" href="class_bond_1_1_qualified_name.html">QualifiedName</a> &amp;qualifiedName) const</td></tr>
 <tr class="memdesc:ae549cac545b8bad8dd315fd52d5fe6ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the index of a function by qualified name.  <br /></td></tr>
 <tr class="memitem:a778711d8adf620b0caffb7f07a39bbca" id="r_a778711d8adf620b0caffb7f07a39bbca"><td class="memItemLeft">int32_t&#160;</td><td class="memItemRight"><a class="el" href="#a778711d8adf620b0caffb7f07a39bbca">GetFunctionIndex</a> (const char *qualifiedName) const</td></tr>
 <tr class="memdesc:a778711d8adf620b0caffb7f07a39bbca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the index of a function by qualified name string.  <br /></td></tr>
 <tr class="memitem:ac32bb6d07d850a17b9237789291bd903" id="r_ac32bb6d07d850a17b9237789291bd903"><td class="memItemLeft">const <a class="el" href="struct_bond_1_1_function.html">Function</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ac32bb6d07d850a17b9237789291bd903">GetFunctionAtIndex</a> (uint32_t functionIndex) const</td></tr>
 <tr class="memdesc:ac32bb6d07d850a17b9237789291bd903"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the function at the specified index.  <br /></td></tr>
+<tr class="memitem:ad46e8fb51a15da3f73a6177d06cbea16" id="r_ad46e8fb51a15da3f73a6177d06cbea16"><td class="memItemLeft">const <a class="el" href="struct_bond_1_1_function.html">Function</a> *&#160;</td><td class="memItemRight"><a class="el" href="#ad46e8fb51a15da3f73a6177d06cbea16">GetFunctionTable</a> () const</td></tr>
+<tr class="memdesc:ad46e8fb51a15da3f73a6177d06cbea16"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the function table, sorted by name.  <br /></td></tr>
 <tr class="memitem:a7625f5c5872de7dd54cc94583ff95b45" id="r_a7625f5c5872de7dd54cc94583ff95b45"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a7625f5c5872de7dd54cc94583ff95b45">GetFunctionCount</a> () const</td></tr>
 <tr class="memdesc:a7625f5c5872de7dd54cc94583ff95b45"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the number of functions in the function table.  <br /></td></tr>
 <tr class="memitem:ac619162339d01eae29503d29175ea0d4" id="r_ac619162339d01eae29503d29175ea0d4"><td class="memItemLeft">const <a class="el" href="struct_bond_1_1_function.html">Function</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ac619162339d01eae29503d29175ea0d4">GetStaticInitializerAtIndex</a> (uint32_t initializerIndex) const</td></tr>
 <tr class="memdesc:ac619162339d01eae29503d29175ea0d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the static initializer at the specified index.  <br /></td></tr>
 <tr class="memitem:a638419702e8142119de7ece0bf88b3c5" id="r_a638419702e8142119de7ece0bf88b3c5"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a638419702e8142119de7ece0bf88b3c5">GetStaticInitializerCount</a> () const</td></tr>
 <tr class="memdesc:a638419702e8142119de7ece0bf88b3c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the number of static initializers.  <br /></td></tr>
-<tr class="memitem:ae284d23307e9069c3ede9cf608d6c948" id="r_ae284d23307e9069c3ede9cf608d6c948"><td class="memItemLeft">const <a class="el" href="struct_bond_1_1_data_entry.html">DataEntry</a> *&#160;</td><td class="memItemRight"><a class="el" href="#ae284d23307e9069c3ede9cf608d6c948">GetDataEntry</a> (const <a class="el" href="class_bond_1_1_qualified_name.html">QualifiedName</a> &amp;qualifiedName) const</td></tr>
-<tr class="memdesc:ae284d23307e9069c3ede9cf608d6c948"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds a data entry by qualified name.  <br /></td></tr>
-<tr class="memitem:a0e332ea2c050a3b98958026b14fbc689" id="r_a0e332ea2c050a3b98958026b14fbc689"><td class="memItemLeft">const <a class="el" href="struct_bond_1_1_data_entry.html">DataEntry</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a0e332ea2c050a3b98958026b14fbc689">GetDataEntry</a> (const char *qualifiedName) const</td></tr>
-<tr class="memdesc:a0e332ea2c050a3b98958026b14fbc689"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds a data entry by qualified name string.  <br /></td></tr>
+<tr class="memitem:a639c75966122a8aa59a71f61e941debd" id="r_a639c75966122a8aa59a71f61e941debd"><td class="memItemLeft">const <a class="el" href="struct_bond_1_1_data_entry.html">DataEntry</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a639c75966122a8aa59a71f61e941debd">FindDataEntry</a> (const <a class="el" href="class_bond_1_1_qualified_name.html">QualifiedName</a> &amp;qualifiedName) const</td></tr>
+<tr class="memdesc:a639c75966122a8aa59a71f61e941debd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds a data entry by qualified name.  <br /></td></tr>
+<tr class="memitem:acb893d490872bd2d51b2bfc37c76cbce" id="r_acb893d490872bd2d51b2bfc37c76cbce"><td class="memItemLeft">const <a class="el" href="struct_bond_1_1_data_entry.html">DataEntry</a> *&#160;</td><td class="memItemRight"><a class="el" href="#acb893d490872bd2d51b2bfc37c76cbce">FindDataEntry</a> (const char *qualifiedName) const</td></tr>
+<tr class="memdesc:acb893d490872bd2d51b2bfc37c76cbce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds a data entry by qualified name string.  <br /></td></tr>
 <tr class="memitem:ac28fc99b4a111ccd6dcec20ed9281df6" id="r_ac28fc99b4a111ccd6dcec20ed9281df6"><td class="memItemLeft">int32_t&#160;</td><td class="memItemRight"><a class="el" href="#ac28fc99b4a111ccd6dcec20ed9281df6">GetDataEntryIndex</a> (const <a class="el" href="class_bond_1_1_qualified_name.html">QualifiedName</a> &amp;qualifiedName) const</td></tr>
 <tr class="memdesc:ac28fc99b4a111ccd6dcec20ed9281df6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the index of a data entry by qualified name.  <br /></td></tr>
 <tr class="memitem:a9372c35f4847ac9c95c5a3508f6cdc65" id="r_a9372c35f4847ac9c95c5a3508f6cdc65"><td class="memItemLeft">int32_t&#160;</td><td class="memItemRight"><a class="el" href="#a9372c35f4847ac9c95c5a3508f6cdc65">GetDataEntryIndex</a> (const char *qualifiedName) const</td></tr>
 <tr class="memdesc:a9372c35f4847ac9c95c5a3508f6cdc65"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the index of a data entry by qualified name string.  <br /></td></tr>
 <tr class="memitem:a9ed57a3b18248f408431546151b070ef" id="r_a9ed57a3b18248f408431546151b070ef"><td class="memItemLeft">const <a class="el" href="struct_bond_1_1_data_entry.html">DataEntry</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a9ed57a3b18248f408431546151b070ef">GetDataEntryAtIndex</a> (uint32_t dataIndex) const</td></tr>
 <tr class="memdesc:a9ed57a3b18248f408431546151b070ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the data entry at the specified index.  <br /></td></tr>
-<tr class="memitem:a9b15c0bc7f083ffa5f9d45ef25e3aca5" id="r_a9b15c0bc7f083ffa5f9d45ef25e3aca5"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a9b15c0bc7f083ffa5f9d45ef25e3aca5">GetDataCount</a> () const</td></tr>
-<tr class="memdesc:a9b15c0bc7f083ffa5f9d45ef25e3aca5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the number of data entries in the data table.  <br /></td></tr>
+<tr class="memitem:a68b62b60773a4f5039b58cd76ec5a6dd" id="r_a68b62b60773a4f5039b58cd76ec5a6dd"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a68b62b60773a4f5039b58cd76ec5a6dd">GetDataEntryCount</a> () const</td></tr>
+<tr class="memdesc:a68b62b60773a4f5039b58cd76ec5a6dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the number of data entries in the data table.  <br /></td></tr>
 <tr class="memitem:a3b12b123eae9a06ec67e766995f510fd" id="r_a3b12b123eae9a06ec67e766995f510fd"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a3b12b123eae9a06ec67e766995f510fd">CallStaticInitializers</a> (<a class="el" href="class_bond_1_1_v_m.html">VM</a> &amp;vm) const</td></tr>
 <tr class="memdesc:a3b12b123eae9a06ec67e766995f510fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calls all static initializer functions in this code segment.  <br /></td></tr>
 </table>
@@ -246,42 +248,14 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="a9b15c0bc7f083ffa5f9d45ef25e3aca5" name="a9b15c0bc7f083ffa5f9d45ef25e3aca5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9b15c0bc7f083ffa5f9d45ef25e3aca5">&#9670;&#160;</a></span>GetDataCount()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">size_t Bond::CodeSegment::GetDataCount </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Returns the number of data entries in the data table. </p>
-<dl class="section return"><dt>Returns</dt><dd>Data table size. </dd></dl>
-
-</div>
-</div>
-<a id="a0e332ea2c050a3b98958026b14fbc689" name="a0e332ea2c050a3b98958026b14fbc689"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0e332ea2c050a3b98958026b14fbc689">&#9670;&#160;</a></span>GetDataEntry() <span class="overload">[1/2]</span></h2>
+<a id="acb893d490872bd2d51b2bfc37c76cbce" name="acb893d490872bd2d51b2bfc37c76cbce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acb893d490872bd2d51b2bfc37c76cbce">&#9670;&#160;</a></span>FindDataEntry() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">const <a class="el" href="struct_bond_1_1_data_entry.html">DataEntry</a> * Bond::CodeSegment::GetDataEntry </td>
+          <td class="memname">const <a class="el" href="struct_bond_1_1_data_entry.html">DataEntry</a> * Bond::CodeSegment::FindDataEntry </td>
           <td>(</td>
           <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>qualifiedName</em></span></td><td>)</td>
           <td> const</td>
@@ -300,14 +274,14 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="ae284d23307e9069c3ede9cf608d6c948" name="ae284d23307e9069c3ede9cf608d6c948"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae284d23307e9069c3ede9cf608d6c948">&#9670;&#160;</a></span>GetDataEntry() <span class="overload">[2/2]</span></h2>
+<a id="a639c75966122a8aa59a71f61e941debd" name="a639c75966122a8aa59a71f61e941debd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a639c75966122a8aa59a71f61e941debd">&#9670;&#160;</a></span>FindDataEntry() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">const <a class="el" href="struct_bond_1_1_data_entry.html">DataEntry</a> * Bond::CodeSegment::GetDataEntry </td>
+          <td class="memname">const <a class="el" href="struct_bond_1_1_data_entry.html">DataEntry</a> * Bond::CodeSegment::FindDataEntry </td>
           <td>(</td>
           <td class="paramtype">const <a class="el" href="class_bond_1_1_qualified_name.html">QualifiedName</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>qualifiedName</em></span></td><td>)</td>
           <td> const</td>
@@ -323,6 +297,58 @@ Public Member Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Pointer to the data entry, or <code>nullptr</code> if it is not found. </dd></dl>
+
+</div>
+</div>
+<a id="a85ffcd70b7bae682239af92b13514d16" name="a85ffcd70b7bae682239af92b13514d16"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a85ffcd70b7bae682239af92b13514d16">&#9670;&#160;</a></span>FindFunction() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="struct_bond_1_1_function.html">Function</a> * Bond::CodeSegment::FindFunction </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>qualifiedName</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Finds a function by qualified name string. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">qualifiedName</td><td>Fully qualified function name with its elements separated by the '.' character, e.g. "Namespace.Function". </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Pointer to the function, or <code>nullptr</code> if it is not found. </dd></dl>
+
+</div>
+</div>
+<a id="a72b598af37417f4f56ddb1529633b97e" name="a72b598af37417f4f56ddb1529633b97e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a72b598af37417f4f56ddb1529633b97e">&#9670;&#160;</a></span>FindFunction() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="struct_bond_1_1_function.html">Function</a> * Bond::CodeSegment::FindFunction </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="class_bond_1_1_qualified_name.html">QualifiedName</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>qualifiedName</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Finds a function by qualified name. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">qualifiedName</td><td>Fully qualified function name. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Pointer to the function, or <code>nullptr</code> if it is not found. </dd></dl>
 
 </div>
 </div>
@@ -357,6 +383,34 @@ Public Member Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Reference to the data entry at <code class="param">dataIndex</code>. </dd></dl>
+
+</div>
+</div>
+<a id="a68b62b60773a4f5039b58cd76ec5a6dd" name="a68b62b60773a4f5039b58cd76ec5a6dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a68b62b60773a4f5039b58cd76ec5a6dd">&#9670;&#160;</a></span>GetDataEntryCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t Bond::CodeSegment::GetDataEntryCount </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the number of data entries in the data table. </p>
+<dl class="section return"><dt>Returns</dt><dd>Data table size. </dd></dl>
 
 </div>
 </div>
@@ -409,58 +463,6 @@ Public Member Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Data entry index, or -1 if it is not found. </dd></dl>
-
-</div>
-</div>
-<a id="a5a00d5dc1ef5268c859c5f5228125c5a" name="a5a00d5dc1ef5268c859c5f5228125c5a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5a00d5dc1ef5268c859c5f5228125c5a">&#9670;&#160;</a></span>GetFunction() <span class="overload">[1/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">const <a class="el" href="struct_bond_1_1_function.html">Function</a> * Bond::CodeSegment::GetFunction </td>
-          <td>(</td>
-          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>qualifiedName</em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Finds a function by qualified name string. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">qualifiedName</td><td>Fully qualified function name with its elements separated by the '.' character, e.g. "Namespace.Function". </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Pointer to the function, or <code>nullptr</code> if it is not found. </dd></dl>
-
-</div>
-</div>
-<a id="a712f05ce4bb8c0132fcdbe28812f86c6" name="a712f05ce4bb8c0132fcdbe28812f86c6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a712f05ce4bb8c0132fcdbe28812f86c6">&#9670;&#160;</a></span>GetFunction() <span class="overload">[2/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">const <a class="el" href="struct_bond_1_1_function.html">Function</a> * Bond::CodeSegment::GetFunction </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="class_bond_1_1_qualified_name.html">QualifiedName</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>qualifiedName</em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Finds a function by qualified name. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">qualifiedName</td><td>Fully qualified function name. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Pointer to the function, or <code>nullptr</code> if it is not found. </dd></dl>
 
 </div>
 </div>
@@ -575,6 +577,34 @@ Public Member Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="struct_bond_1_1_function.html" title="Metadata and executable code or native binding of a function loaded from a CBO.">Function</a> index, or -1 if it is not found. </dd></dl>
+
+</div>
+</div>
+<a id="ad46e8fb51a15da3f73a6177d06cbea16" name="ad46e8fb51a15da3f73a6177d06cbea16"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad46e8fb51a15da3f73a6177d06cbea16">&#9670;&#160;</a></span>GetFunctionTable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="struct_bond_1_1_function.html">Function</a> * Bond::CodeSegment::GetFunctionTable </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the function table, sorted by name. </p>
+<dl class="section return"><dt>Returns</dt><dd>Pointer to the first of <a class="el" href="#a7625f5c5872de7dd54cc94583ff95b45" title="Returns the number of functions in the function table.">GetFunctionCount()</a> functions. </dd></dl>
 
 </div>
 </div>

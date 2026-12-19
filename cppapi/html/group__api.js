@@ -9,12 +9,12 @@ var group__api =
       [ "mFunctionBindings", "struct_bond_1_1_native_binding_collection.html#aeff58a93646319fa438eaa7329cd8eac", null ]
     ] ],
     [ "Bond::NativeFunction", "group__api.html#ga7bf93af8c357376bdb44bab75cd31b6c", null ],
-    [ "Bond::LoadAllLibs", "group__api.html#ga6b037c4c072f157a79ed47d16f087911", null ],
-    [ "Bond::LoadLibDebug", "group__api.html#ga22d31949d874931bb6a1c1628410e036", null ],
-    [ "Bond::LoadLibIo", "group__api.html#gac145736f24ab130fbb5e73b7bc94b054", null ],
-    [ "Bond::LoadLibMath", "group__api.html#ga6989dc07fd0a5aa635143f44a4c5567e", null ],
-    [ "Bond::LoadLibMemory", "group__api.html#ga304a9df42e15571ccab1e8a1a02a5e7f", null ],
-    [ "Bond::LoadLibString", "group__api.html#ga29950757c38d67ca17c759b6eb068fe6", null ],
-    [ "Bond::LoadLibType", "group__api.html#ga86d4c87d3a96f65468cd6b8894ef6327", null ],
+    [ "Bond::AddAllLibs", "group__api.html#gadb8c37a7700a827e816c7bc3572403e6", null ],
+    [ "Bond::AddLibDebug", "group__api.html#gae3148f4c5001572bc6a929ba5384c972", null ],
+    [ "Bond::AddLibIo", "group__api.html#ga43c51f0475d41b11b16573a171a2f176", null ],
+    [ "Bond::AddLibMath", "group__api.html#ga9320952e0bf6fcb7ddf912933a147e6c", null ],
+    [ "Bond::AddLibMemory", "group__api.html#ga490f4318cdabf33e48dae80e530f99b5", null ],
+    [ "Bond::AddLibString", "group__api.html#ga283d34b9e1cf57bd3d5c91efec491303", null ],
+    [ "Bond::AddLibType", "group__api.html#ga66fbb4691c2afdd96aa95282ec4c1e1d", null ],
     [ "Bond::INCLUDE_FILE_INDEX", "group__api.html#gabf4b65f4535300a682cc72e75d12cda8", null ]
 ];

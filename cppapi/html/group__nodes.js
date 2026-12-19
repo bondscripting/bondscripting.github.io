@@ -32,7 +32,7 @@ var group__nodes =
       ] ],
       [ "~Symbol", "class_bond_1_1_symbol.html#a61b5e84991bae8a60edb4af528ef29bd", null ],
       [ "Symbol", "class_bond_1_1_symbol.html#a16d85fe8a9094681f443028b875ec022", null ],
-      [ "AddUsingNamespace", "class_bond_1_1_symbol.html#a809a02e0b4bfe5cdfab6189eb777521d", null ],
+      [ "AddUsingDirective", "class_bond_1_1_symbol.html#a5b0ffa920faad5bcc7d4ef0005719521", null ],
       [ "FindSymbol", "class_bond_1_1_symbol.html#aa1133aedf14d151b31966c0b1cf9a388", null ],
       [ "FindSymbol", "class_bond_1_1_symbol.html#a49c92d40779b10dbe4ba6632b979a1c0", null ],
       [ "FindSymbol", "class_bond_1_1_symbol.html#a5c0bb5af1db43740d91cf84fb8797243", null ],
@@ -48,8 +48,8 @@ var group__nodes =
       [ "GetSymbolType", "class_bond_1_1_symbol.html#a94935a4c6ffd49963bad4272b0fd2227", null ],
       [ "GetTypeAndValue", "class_bond_1_1_symbol.html#a1e4559ba7355b311371497af9a796687", null ],
       [ "GetTypeAndValue", "class_bond_1_1_symbol.html#a946c598f9c5f5a3e88b04f58b7bfb4a4", null ],
-      [ "GetUsingNamespaceList", "class_bond_1_1_symbol.html#ab75b02d79d72d38a28294114fecb4861", null ],
-      [ "GetUsingNamespaceList", "class_bond_1_1_symbol.html#a93a05d162ce8f2344395a9f0e2100bfe", null ],
+      [ "GetUsingDirectiveList", "class_bond_1_1_symbol.html#a80ec583fc30915a01f7dcb27751caa5f", null ],
+      [ "GetUsingDirectiveList", "class_bond_1_1_symbol.html#a1094fb72b01fb6d5af3c03b4ce4e4fb5", null ],
       [ "InsertSymbol", "class_bond_1_1_symbol.html#a6d19ac252374cf7047511864f5e0cabf", null ],
       [ "IsAnonymous", "class_bond_1_1_symbol.html#a75e4c9dff783454b2f3f36c09979559b", null ],
       [ "IsResolved", "class_bond_1_1_symbol.html#a78296d8395bc00e5f5d6ba9eaa341bfe", null ],
@@ -62,28 +62,29 @@ var group__nodes =
     [ "Bond::TypeDescriptor", "class_bond_1_1_type_descriptor.html", [
       [ "TypeDescriptor", "class_bond_1_1_type_descriptor.html#a3bdfb5c1d3e589b2946da61e857fce89", null ],
       [ "TypeDescriptor", "class_bond_1_1_type_descriptor.html#aea4e22cefd6725b15a16aed4158c01c6", null ],
-      [ "TypeDescriptor", "class_bond_1_1_type_descriptor.html#adb8b1468041e73e0f2f5bc0e4ef0a2dd", null ],
+      [ "TypeDescriptor", "class_bond_1_1_type_descriptor.html#a84235da3203ada8f265235086ae77a93", null ],
       [ "~TypeDescriptor", "class_bond_1_1_type_descriptor.html#a872edd063cdb5591a719d6f786e595ba", null ],
       [ "Accept", "class_bond_1_1_type_descriptor.html#a5e3f1cac1ccc9026b89b611c4a9cc558", null ],
       [ "Accept", "class_bond_1_1_type_descriptor.html#a2e054b84ade164750fec37f5936776d2", null ],
       [ "ClearConst", "class_bond_1_1_type_descriptor.html#a6d0be5a697748a46348f9d96c9e988e7", null ],
       [ "ClearLValue", "class_bond_1_1_type_descriptor.html#ae9f284887a8a4757de9b6360b3ebb29d", null ],
       [ "ConvertToArray", "class_bond_1_1_type_descriptor.html#afaedf3a2cd7d3ac7e4ed43e260f5251a", null ],
-      [ "ConvertToPointerIntrinsic", "class_bond_1_1_type_descriptor.html#a20d4b5a27c7552217cc7153591d0ee6f", null ],
+      [ "DecayToPointer", "class_bond_1_1_type_descriptor.html#a2b265e9cfb35f9566144cb78cd6f1563", null ],
       [ "GetAlignment", "class_bond_1_1_type_descriptor.html#aeca478ece6c7ad089db39eb35759fed1", null ],
       [ "GetArrayElementType", "class_bond_1_1_type_descriptor.html#a45d985a1de4950355925dfe239619528", null ],
       [ "GetContextToken", "class_bond_1_1_type_descriptor.html#ab23aa24c6384768efc2e0673cfdbf7f1", null ],
       [ "GetDereferencedType", "class_bond_1_1_type_descriptor.html#a0e8c795ab7a54634cf6f51ec740ea301", null ],
+      [ "GetInnerType", "class_bond_1_1_type_descriptor.html#adf9efecce1f0d5c3f055e1d43e04eb28", null ],
+      [ "GetInnerType", "class_bond_1_1_type_descriptor.html#a381c958f61177becdba1e28b028598fd", null ],
       [ "GetLengthExpressionList", "class_bond_1_1_type_descriptor.html#a59333fd98dc226f6333659658c82c5e1", null ],
       [ "GetLengthExpressionList", "class_bond_1_1_type_descriptor.html#a2c397e069eee323ff88ea29987e89cae", null ],
-      [ "GetParent", "class_bond_1_1_type_descriptor.html#ae3bc28b5e286e2a74b9e5ca93de351bf", null ],
-      [ "GetParent", "class_bond_1_1_type_descriptor.html#a25e38291cf27f610be868ad452c29c2e", null ],
       [ "GetPrimitiveType", "class_bond_1_1_type_descriptor.html#ac8cc9f4d94688abaf56aa79c17a07d80", null ],
       [ "GetSignatureType", "class_bond_1_1_type_descriptor.html#a639115a6977be40c993c8d200d2ae1a6", null ],
       [ "GetSize", "class_bond_1_1_type_descriptor.html#a87277062506d7d66efdf307ab8221463", null ],
       [ "GetStackSize", "class_bond_1_1_type_descriptor.html#a55d1b0e27ebedcd2a79d5913bd479f27", null ],
       [ "GetTypeSpecifier", "class_bond_1_1_type_descriptor.html#a229ba2b6a3d3aca75f133286722cdab2", null ],
       [ "GetTypeSpecifier", "class_bond_1_1_type_descriptor.html#ab36403bd2eebad963d85c927e1138bca", null ],
+      [ "GetUndecayedArrayType", "class_bond_1_1_type_descriptor.html#ae7eaebf920f416932e9f0a6780b53dcb", null ],
       [ "HasUndefinedTypeName", "class_bond_1_1_type_descriptor.html#a3bc034e52f4043fd682bce31377f9433", null ],
       [ "IsAddressable", "class_bond_1_1_type_descriptor.html#a3363e8aadd4f72be0dbe1fa64d4d3e9d", null ],
       [ "IsArrayType", "class_bond_1_1_type_descriptor.html#ad93545044ddc0083311edd10d0a6b867", null ],
@@ -91,6 +92,7 @@ var group__nodes =
       [ "IsBooleanType", "class_bond_1_1_type_descriptor.html#aa9203e930cc8bf7fee023eda76f03bfa", null ],
       [ "IsCharType", "class_bond_1_1_type_descriptor.html#a1fd00f36942a60f7461bb30f1e360193", null ],
       [ "IsConst", "class_bond_1_1_type_descriptor.html#ae857661f6e79032bf8ebc2c130ddb740", null ],
+      [ "IsDecayedArrayType", "class_bond_1_1_type_descriptor.html#a64cb392f15c229a97789da8ae3e8cf7f", null ],
       [ "IsDefined", "class_bond_1_1_type_descriptor.html#ab98ec08d31854b4a2f01763c6e04f577", null ],
       [ "IsImplicitlyConvertiblePointerType", "class_bond_1_1_type_descriptor.html#ae0fc49d5c9ff6ebd612aff01acff1fc4", null ],
       [ "IsInstantiable", "class_bond_1_1_type_descriptor.html#a08193b4e15804bd27b96ac4121e5f33b", null ],
@@ -100,7 +102,7 @@ var group__nodes =
       [ "IsMost32IntegerType", "class_bond_1_1_type_descriptor.html#aee40078393e720064ba7b59f8e10e16a", null ],
       [ "IsNullType", "class_bond_1_1_type_descriptor.html#a22860c2ae56cc3e3f91755aa8038ace7", null ],
       [ "IsNumericType", "class_bond_1_1_type_descriptor.html#ae24d27d16a55d8c0eeffbeade2845277", null ],
-      [ "IsPointerIntrinsicType", "class_bond_1_1_type_descriptor.html#a3d307205c36b4f9d2a1a35e6a71439d8", null ],
+      [ "IsPointerLikeType", "class_bond_1_1_type_descriptor.html#a91c73796029065f217af4248c14365c9", null ],
       [ "IsPointerType", "class_bond_1_1_type_descriptor.html#a26ccccb0b5f61912b788547206ffdbf4", null ],
       [ "IsPrimitiveType", "class_bond_1_1_type_descriptor.html#a0d857b7fa889ede4448b6b461ee29a98", null ],
       [ "IsResolved", "class_bond_1_1_type_descriptor.html#abbcf6e910f26043447365d910d8750ee", null ],
@@ -112,7 +114,7 @@ var group__nodes =
       [ "IsVoidType", "class_bond_1_1_type_descriptor.html#aaf1df0123ffa12983dbae0f484de26f6", null ],
       [ "SetAddressable", "class_bond_1_1_type_descriptor.html#a527bf31b3699bd2dbbf2bceb453744b3", null ],
       [ "SetConst", "class_bond_1_1_type_descriptor.html#abb95547ff863f855ac7bdd9042d2666d", null ],
-      [ "SetParent", "class_bond_1_1_type_descriptor.html#a7f0808635e238b31c7ae95aaee1b97e6", null ],
+      [ "SetInnerType", "class_bond_1_1_type_descriptor.html#aa759335b003e5a41ad3c18ead3c53b58", null ],
       [ "SetUnaddressableLValue", "class_bond_1_1_type_descriptor.html#ad8085200bd418d0543f08859c70eff91", null ]
     ] ],
     [ "Bond::TypeSpecifier", "class_bond_1_1_type_specifier.html", [
@@ -209,7 +211,7 @@ var group__nodes =
       [ "SetEnumeratorList", "class_bond_1_1_enum_declaration.html#ab81f009a4d075626922afbd7075c4949", null ]
     ] ],
     [ "Bond::Enumerator", "class_bond_1_1_enumerator.html", [
-      [ "Enumerator", "class_bond_1_1_enumerator.html#aabcf71540ad2bb6090536ed49d4be2dc", null ],
+      [ "Enumerator", "class_bond_1_1_enumerator.html#a280883a079b8a7348a11326f57afecc8", null ],
       [ "~Enumerator", "class_bond_1_1_enumerator.html#a983a8d438d0265b81d2ef353055d02ed", null ],
       [ "Accept", "class_bond_1_1_enumerator.html#a288290f3ee8ec5613c5ef2231a039b06", null ],
       [ "Accept", "class_bond_1_1_enumerator.html#ad9bb95e8935a3b02c22fdf9e53a32b73", null ],
@@ -217,8 +219,8 @@ var group__nodes =
       [ "GetSymbolType", "class_bond_1_1_enumerator.html#aae8e3b3b1d99f9b5ec64c0561e13b607", null ],
       [ "GetTypeAndValue", "class_bond_1_1_enumerator.html#a69fd0ef1ef568818d398e17d30436f2e", null ],
       [ "GetTypeAndValue", "class_bond_1_1_enumerator.html#a564f5b694123e43050a0c59f8b02315e", null ],
-      [ "GetValue", "class_bond_1_1_enumerator.html#ae0d087fcc2a20ae10630b09de2c09d9c", null ],
-      [ "GetValue", "class_bond_1_1_enumerator.html#ad7134eb84fbce0df8f1b0e65482f7668", null ]
+      [ "GetValueExpression", "class_bond_1_1_enumerator.html#a45c59ef35a6ef76495c9c93643ee7c6e", null ],
+      [ "GetValueExpression", "class_bond_1_1_enumerator.html#a63871bc9c4077d1de4e7064841d8be28", null ]
     ] ],
     [ "Bond::StructDeclaration", "class_bond_1_1_struct_declaration.html", [
       [ "Variant", "class_bond_1_1_struct_declaration.html#ade52f0c0c2550f7543004729888a908f", [
@@ -240,7 +242,7 @@ var group__nodes =
       [ "GetMemberVariableList", "class_bond_1_1_struct_declaration.html#a05bc9683df6f58da43adca3a5eb4f67a", null ],
       [ "GetName", "class_bond_1_1_struct_declaration.html#a9ce2bd92d4aaf3d1d03dc091eaf3742b", null ],
       [ "GetSize", "class_bond_1_1_struct_declaration.html#a4ca795c6e72377bcd5bce3cebba109b7", null ],
-      [ "GetSizeSpecifier", "class_bond_1_1_struct_declaration.html#abf355730aab70133c15ce1d6e82c67da", null ],
+      [ "GetSizeDeclaration", "class_bond_1_1_struct_declaration.html#ac5ee3a52e59294f091464f51464277c4", null ],
       [ "GetSizeToken", "class_bond_1_1_struct_declaration.html#a776a9d14323ff875256d427e0051231f", null ],
       [ "GetSymbolType", "class_bond_1_1_struct_declaration.html#ade23da8d0ece9019c38ab0eda5a89fe6", null ],
       [ "GetThisTypeDescriptor", "class_bond_1_1_struct_declaration.html#ab603fded1276188312b9c1f1da2d7a65", null ],
@@ -253,7 +255,7 @@ var group__nodes =
       [ "SetMemberFunctionList", "class_bond_1_1_struct_declaration.html#addc8ea6f9c60789c0b5d098ffc5a3ed9", null ],
       [ "SetMemberVariableList", "class_bond_1_1_struct_declaration.html#a2a7ec871092f32208fd77a14969d2790", null ],
       [ "SetSize", "class_bond_1_1_struct_declaration.html#aecb9badfbfde937f6d584a668b6297c2", null ],
-      [ "SetSizeSpecifier", "class_bond_1_1_struct_declaration.html#a633124a7ab5e1d1a4d5ebe4224b6905d", null ]
+      [ "SetSizeDeclaration", "class_bond_1_1_struct_declaration.html#ac7913da9208f80c9782adaf40e8a7bba", null ]
     ] ],
     [ "Bond::FunctionPrototype", "class_bond_1_1_function_prototype.html", [
       [ "FunctionPrototype", "class_bond_1_1_function_prototype.html#aa3eecfb78eb0faa8f6984d764d5bf6ef", null ],
@@ -318,10 +320,10 @@ var group__nodes =
       [ "GetSymbolType", "class_bond_1_1_named_initializer.html#ad97a83ca06a7bf70e7af3f1a01a828d6", null ],
       [ "GetTypeAndValue", "class_bond_1_1_named_initializer.html#a72a2e97d22026e2e1413e2c49baf6a3d", null ],
       [ "GetTypeAndValue", "class_bond_1_1_named_initializer.html#a4a87b8beb6f4a932c85bcbf2f7b655d5", null ],
-      [ "IsElidable", "class_bond_1_1_named_initializer.html#a7686920a25eb5605db230938423a7fdb", null ],
       [ "IsNativeStructMember", "class_bond_1_1_named_initializer.html#ac859fb2731381abf940021d1dfa76b0d", null ],
-      [ "SetElidable", "class_bond_1_1_named_initializer.html#aaf487e7f991ec34a5e4de9b2457ccfd8", null ],
-      [ "SetOffset", "class_bond_1_1_named_initializer.html#aec56a046e2696e59c68040dd51992895", null ]
+      [ "IsStorageElidable", "class_bond_1_1_named_initializer.html#a72891c7da3675893580fca268ce76e79", null ],
+      [ "SetOffset", "class_bond_1_1_named_initializer.html#aec56a046e2696e59c68040dd51992895", null ],
+      [ "SetStorageElidable", "class_bond_1_1_named_initializer.html#a86288983e03062dace51c46b6a0e585e", null ]
     ] ],
     [ "Bond::Initializer", "class_bond_1_1_initializer.html", [
       [ "Initializer", "class_bond_1_1_initializer.html#ab56e9b3749a721f52b942398f58330ee", null ],
@@ -343,12 +345,12 @@ var group__nodes =
       [ "~CompoundStatement", "class_bond_1_1_compound_statement.html#acc9a58812e5a3f31724cf7db96d368e0", null ],
       [ "Accept", "class_bond_1_1_compound_statement.html#a2542e14b1d853ad93c6aba8cd189891a", null ],
       [ "Accept", "class_bond_1_1_compound_statement.html#af1dfaad0c43262a907517ccc17d4e96e", null ],
-      [ "AddUsingNamespace", "class_bond_1_1_compound_statement.html#a8a24b91c19692e5334698e874400afc9", null ],
+      [ "AddUsingDirective", "class_bond_1_1_compound_statement.html#a9d1a4760b8dfa0d418a424531e1d2369", null ],
       [ "GetStatementList", "class_bond_1_1_compound_statement.html#a5fe6e690d9e10bd7be035af8e53d7ecd", null ],
       [ "GetStatementList", "class_bond_1_1_compound_statement.html#addf3de5d158ea6ce2f2d51ecbe8cb0f1", null ],
       [ "GetSymbolType", "class_bond_1_1_compound_statement.html#aa0daa37d2d91d30c6351dc7cc0b22438", null ],
-      [ "GetUsingNamespaceList", "class_bond_1_1_compound_statement.html#a11bed7ad69b56c7ffb7f86383f61d326", null ],
-      [ "GetUsingNamespaceList", "class_bond_1_1_compound_statement.html#aa66544737b13bc5ea5004a5ba3e05d96", null ]
+      [ "GetUsingDirectiveList", "class_bond_1_1_compound_statement.html#a31428c39feac4c743f7e0a0d569f8d6c", null ],
+      [ "GetUsingDirectiveList", "class_bond_1_1_compound_statement.html#a50cd5caff0b83a81322635fa2a9bf469", null ]
     ] ],
     [ "Bond::IfStatement", "class_bond_1_1_if_statement.html", [
       [ "IfStatement", "class_bond_1_1_if_statement.html#a2470b9bb05f31c1913b9facdd10eee7f", null ],
@@ -391,15 +393,15 @@ var group__nodes =
       [ "~SwitchSection", "class_bond_1_1_switch_section.html#adf393c7d02178bcb0bb23013124d3f57", null ],
       [ "Accept", "class_bond_1_1_switch_section.html#a0442729b0e499fe0b68e72fac180f4ee", null ],
       [ "Accept", "class_bond_1_1_switch_section.html#a136e1a43af408f0dd0e2889a16c6cfbf", null ],
-      [ "AddUsingNamespace", "class_bond_1_1_switch_section.html#a926c5cc11e0b33f10f3c920a0fe5daea", null ],
+      [ "AddUsingDirective", "class_bond_1_1_switch_section.html#a21d691be5174cfacceed15c282f82b62", null ],
       [ "GetJumpTargetId", "class_bond_1_1_switch_section.html#ac317934744691ca35fb2e091eb937d97", null ],
       [ "GetLabelList", "class_bond_1_1_switch_section.html#ad0010ec698047dc0ef310e0ca068465f", null ],
       [ "GetLabelList", "class_bond_1_1_switch_section.html#a4f3aee76e239e9c14249cb66518a7ff5", null ],
       [ "GetStatementList", "class_bond_1_1_switch_section.html#a3b4e30d0aa2a1a244143883b81fb1079", null ],
       [ "GetStatementList", "class_bond_1_1_switch_section.html#a4d5fa301febf056f9c1afdb33e7cf9b3", null ],
       [ "GetSymbolType", "class_bond_1_1_switch_section.html#a1a7c52045b6f14029380233dae22b84f", null ],
-      [ "GetUsingNamespaceList", "class_bond_1_1_switch_section.html#a5b212013adfc96c4bbb2a9b33ae6f4e0", null ],
-      [ "GetUsingNamespaceList", "class_bond_1_1_switch_section.html#a08389d0b158f52ec3ac3deb221920d7e", null ],
+      [ "GetUsingDirectiveList", "class_bond_1_1_switch_section.html#a62e52ab1549e7248397f5e7d991a314f", null ],
+      [ "GetUsingDirectiveList", "class_bond_1_1_switch_section.html#a2c6b14f65facbe7a866b42c7a199c43a", null ],
       [ "SetJumpTargetId", "class_bond_1_1_switch_section.html#a75e227ad52b76db8fa392e23f2956c77", null ]
     ] ],
     [ "Bond::ResolvedSwitchLabel", "class_bond_1_1_resolved_switch_label.html", [
@@ -411,7 +413,7 @@ var group__nodes =
       [ "GetMatch", "class_bond_1_1_resolved_switch_label.html#a3a594a5a7d74798e1fe0203323840fac", null ],
       [ "IsDefault", "class_bond_1_1_resolved_switch_label.html#a30f3d4564ae8c1be8e808ec31073f067", null ],
       [ "operator==", "class_bond_1_1_resolved_switch_label.html#a5beff8e168c45949155aa53302d733ac", null ],
-      [ "SetIsDefault", "class_bond_1_1_resolved_switch_label.html#ab8624ff6d9672bf99b7e69ed5e9b672c", null ],
+      [ "SetDefault", "class_bond_1_1_resolved_switch_label.html#aad98761d88af524069dfdfe011a1f9eb", null ],
       [ "SetJumpTargetId", "class_bond_1_1_resolved_switch_label.html#a56db11841ae5e9ccb8a20a206e5b3e79", null ],
       [ "SetMatch", "class_bond_1_1_resolved_switch_label.html#ae309d946a4740141c7c46d4b88b316a6", null ]
     ] ],
@@ -443,24 +445,24 @@ var group__nodes =
       [ "IsDoLoop", "class_bond_1_1_while_statement.html#a6d1f8859f97ee3634be386e4097c54a1", null ]
     ] ],
     [ "Bond::ForStatement", "class_bond_1_1_for_statement.html", [
-      [ "ForStatement", "class_bond_1_1_for_statement.html#a84a367a3153427cda0e0e7be0ed735c4", null ],
+      [ "ForStatement", "class_bond_1_1_for_statement.html#a585f7f2277b03bfd317643db8bcccf12", null ],
       [ "~ForStatement", "class_bond_1_1_for_statement.html#a1fcd1fbe90d995436030a4236fcf4b78", null ],
       [ "Accept", "class_bond_1_1_for_statement.html#a6c3fd4af79d480319bf621483fd767be", null ],
       [ "Accept", "class_bond_1_1_for_statement.html#a8c0f535e2ac237ff7cdecce040c6a8a5", null ],
-      [ "AddUsingNamespace", "class_bond_1_1_for_statement.html#ac03dfdb6726ce8253f102b9df7c15ddc", null ],
+      [ "AddUsingDirective", "class_bond_1_1_for_statement.html#a4c54969f0c3f041270780b37e25981c7", null ],
       [ "GetBody", "class_bond_1_1_for_statement.html#af9b450f23ce16e6b2854ba3298ca24b8", null ],
       [ "GetBody", "class_bond_1_1_for_statement.html#a608da201dc4830936dbb7c99db2d1a5b", null ],
       [ "GetCondition", "class_bond_1_1_for_statement.html#a6a90373b7482ad43eb4147eebac9a4fe", null ],
       [ "GetCondition", "class_bond_1_1_for_statement.html#a90c709ef4e45d2c013b06505faece090", null ],
       [ "GetContextToken", "class_bond_1_1_for_statement.html#a42b09a31f973e0219b54c664489e2bc2", null ],
-      [ "GetCountingExpression", "class_bond_1_1_for_statement.html#af254353ca66866cfd1b63bf65045059e", null ],
-      [ "GetCountingExpression", "class_bond_1_1_for_statement.html#a20921bb89116f7761454c57a88bca721", null ],
       [ "GetInitializer", "class_bond_1_1_for_statement.html#ac3efe691d28924a53a0fb6fcfa76f392", null ],
       [ "GetInitializer", "class_bond_1_1_for_statement.html#aa566243e67e5dbb75679e8d83455cdef", null ],
+      [ "GetIterationExpression", "class_bond_1_1_for_statement.html#a87c1c72c70e8205c3a7341a46a6f4af3", null ],
+      [ "GetIterationExpression", "class_bond_1_1_for_statement.html#adbc2217ec59ad9a55d35219fa9f10d13", null ],
       [ "GetKeyword", "class_bond_1_1_for_statement.html#a4d5b2254f4358b758ef9dedf4d65056b", null ],
       [ "GetSymbolType", "class_bond_1_1_for_statement.html#a87d51de270ecc4437439d6fd3aca14d8", null ],
-      [ "GetUsingNamespaceList", "class_bond_1_1_for_statement.html#ad223cf2e9bea2125737b2b8e4ecc9fbb", null ],
-      [ "GetUsingNamespaceList", "class_bond_1_1_for_statement.html#adfd0df675587c452a8c4b7413be88d4e", null ]
+      [ "GetUsingDirectiveList", "class_bond_1_1_for_statement.html#a5170dea63208edce94d1d737a536c7c1", null ],
+      [ "GetUsingDirectiveList", "class_bond_1_1_for_statement.html#ae287fb92a8a3fa0ca0b980ebc783a7ac", null ]
     ] ],
     [ "Bond::JumpStatement", "class_bond_1_1_jump_statement.html", [
       [ "JumpStatement", "class_bond_1_1_jump_statement.html#a29d047f257c2e58c3a4cf5ac183cce6a", null ],

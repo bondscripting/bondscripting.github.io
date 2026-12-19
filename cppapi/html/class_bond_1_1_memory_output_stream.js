@@ -8,7 +8,7 @@ var class_bond_1_1_memory_output_stream =
     [ "GetPosition", "class_bond_1_1_memory_output_stream.html#a6fb6f9dcdaae38d74c17d30793094579", null ],
     [ "HasError", "class_bond_1_1_memory_output_stream.html#aa8ab2c941ebe5da84716faaefeecaae8", null ],
     [ "IsEof", "class_bond_1_1_memory_output_stream.html#a0206616c5dc6d0fd1841fe3fedec94a2", null ],
-    [ "SetPosition", "class_bond_1_1_memory_output_stream.html#a52a5be0ac186b4c575d32aa26e9568c3", null ],
+    [ "SetPosition", "class_bond_1_1_memory_output_stream.html#a881a407c691ca25cfdb9d3ba0cf07125", null ],
     [ "SetPositionFromEnd", "class_bond_1_1_memory_output_stream.html#acb63c6e8adaa0b2474bf019b5e973483", null ],
     [ "VPrint", "class_bond_1_1_memory_output_stream.html#a267440fa535ab521f73d5590998e163b", null ],
     [ "Write", "class_bond_1_1_memory_output_stream.html#ad6a887ac62a938a409bcf2788bc8d3e8", null ],

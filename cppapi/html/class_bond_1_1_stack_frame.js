@@ -10,6 +10,6 @@ var class_bond_1_1_stack_frame =
     [ "GetVM", "class_bond_1_1_stack_frame.html#a938a905815455ee0de0f7d7ccd292294", null ],
     [ "operator=", "class_bond_1_1_stack_frame.html#a21a69e1495c4c86a956d7ffb8a98d4eb", null ],
     [ "SetReturnValue", "class_bond_1_1_stack_frame.html#af8ce7c98c04f724dc6ea9b783b89306d", null ],
-    [ "InvocationStackFrame", "class_bond_1_1_stack_frame.html#a48430cf6c88398807b1688016b492e88", null ],
+    [ "Invocation", "class_bond_1_1_stack_frame.html#a89b27441a420a7bfb98445620511bd04", null ],
     [ "VM", "class_bond_1_1_stack_frame.html#ac692204ff14b03296e5ff3cfc4a3b3d6", null ]
 ];

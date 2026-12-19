@@ -148,10 +148,10 @@ Functions</h2></td></tr>
 <tr class="memdesc:ga24b449c82ebb83b89b3dd486b705fb84"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decodes pointer size information from CBO flags.  <br /></td></tr>
 <tr class="memitem:gaf1b3e1c6f78fbf6062f96995f18ec866" id="r_gaf1b3e1c6f78fbf6062f96995f18ec866"><td class="memItemLeft">uint16_t&#160;</td><td class="memItemRight"><a class="el" href="#gaf1b3e1c6f78fbf6062f96995f18ec866">Bond::EncodePointerSize</a> (uint16_t flags, <a class="el" href="group__types.html#gad6df57f21c24017711bb3ccd316fb4b6">PointerSize</a> pointerSize)</td></tr>
 <tr class="memdesc:gaf1b3e1c6f78fbf6062f96995f18ec866"><td class="mdescLeft">&#160;</td><td class="mdescRight">Encodes pointer size information into CBO flags.  <br /></td></tr>
-<tr class="memitem:gab01e21ae8de8808db4145f0a50c6caae" id="r_gab01e21ae8de8808db4145f0a50c6caae"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#gab01e21ae8de8808db4145f0a50c6caae">Bond::IsCBOFormatLoadable</a> (uint32_t majorVersion, uint32_t minorVersion)</td></tr>
-<tr class="memdesc:gab01e21ae8de8808db4145f0a50c6caae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Determines whether a CBO format version can be loaded.  <br /></td></tr>
-<tr class="memitem:gae32e8641d70ac83b719260758886f3cb" id="r_gae32e8641d70ac83b719260758886f3cb"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#gae32e8641d70ac83b719260758886f3cb">Bond::IsCBOFormatSupported</a> (uint32_t majorVersion, uint32_t minorVersion)</td></tr>
-<tr class="memdesc:gae32e8641d70ac83b719260758886f3cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Determines whether a CBO format version is fully supported.  <br /></td></tr>
+<tr class="memitem:gaef4635f4065b37a1cd45dac77db54666" id="r_gaef4635f4065b37a1cd45dac77db54666"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#gaef4635f4065b37a1cd45dac77db54666">Bond::IsCboFormatLoadable</a> (uint32_t majorVersion, uint32_t minorVersion)</td></tr>
+<tr class="memdesc:gaef4635f4065b37a1cd45dac77db54666"><td class="mdescLeft">&#160;</td><td class="mdescRight">Determines whether a CBO format version can be loaded.  <br /></td></tr>
+<tr class="memitem:gaf3cf7ec32b994592a2a35b1c7a816b18" id="r_gaf3cf7ec32b994592a2a35b1c7a816b18"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#gaf3cf7ec32b994592a2a35b1c7a816b18">Bond::IsCboFormatSupported</a> (uint32_t majorVersion, uint32_t minorVersion)</td></tr>
+<tr class="memdesc:gaf3cf7ec32b994592a2a35b1c7a816b18"><td class="mdescLeft">&#160;</td><td class="mdescRight">Determines whether a CBO format version is fully supported.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
@@ -325,8 +325,8 @@ Variables</h2></td></tr>
 
 </div>
 </div>
-<a id="gab01e21ae8de8808db4145f0a50c6caae" name="gab01e21ae8de8808db4145f0a50c6caae"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gab01e21ae8de8808db4145f0a50c6caae">&#9670;&#160;</a></span>IsCBOFormatLoadable()</h2>
+<a id="gaef4635f4065b37a1cd45dac77db54666" name="gaef4635f4065b37a1cd45dac77db54666"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaef4635f4065b37a1cd45dac77db54666">&#9670;&#160;</a></span>IsCboFormatLoadable()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -335,7 +335,7 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">bool Bond::IsCBOFormatLoadable </td>
+          <td class="memname">bool Bond::IsCboFormatLoadable </td>
           <td>(</td>
           <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>majorVersion</em></span>, </td>
         </tr>
@@ -364,8 +364,8 @@ Variables</h2></td></tr>
 
 </div>
 </div>
-<a id="gae32e8641d70ac83b719260758886f3cb" name="gae32e8641d70ac83b719260758886f3cb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gae32e8641d70ac83b719260758886f3cb">&#9670;&#160;</a></span>IsCBOFormatSupported()</h2>
+<a id="gaf3cf7ec32b994592a2a35b1c7a816b18" name="gaf3cf7ec32b994592a2a35b1c7a816b18"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf3cf7ec32b994592a2a35b1c7a816b18">&#9670;&#160;</a></span>IsCboFormatSupported()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -374,7 +374,7 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">bool Bond::IsCBOFormatSupported </td>
+          <td class="memname">bool Bond::IsCboFormatSupported </td>
           <td>(</td>
           <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>majorVersion</em></span>, </td>
         </tr>

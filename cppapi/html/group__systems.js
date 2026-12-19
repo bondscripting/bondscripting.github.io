@@ -80,7 +80,7 @@ var group__systems =
       [ "AllocateAligned", "class_bond_1_1_default_allocator.html#a32281af782a1063647f84c9d7ff86b72", null ],
       [ "Free", "class_bond_1_1_default_allocator.html#a76c6205b27523ee05eb5a3824d1d9e01", null ],
       [ "FreeAligned", "class_bond_1_1_default_allocator.html#aff539565827a26b13ab7e7ed5923941a", null ],
-      [ "GetNumAllocations", "class_bond_1_1_default_allocator.html#a6cda81cd2c8b211351092c572690438b", null ]
+      [ "GetNumOutstandingAllocations", "class_bond_1_1_default_allocator.html#ad4ded2cb685012db0aadb1edc3fb5765", null ]
     ] ],
     [ "Bond::Exception", "class_bond_1_1_exception.html", [
       [ "Exception", "class_bond_1_1_exception.html#ae294ac00bbe8151e0667626215d7bb52", null ],

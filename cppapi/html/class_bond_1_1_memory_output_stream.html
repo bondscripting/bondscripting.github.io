@@ -145,8 +145,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a6fb6f9dcdaae38d74c17d30793094579"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the current position within the stream.  <br /></td></tr>
 <tr class="memitem:a327ef6db13fa6380c3787dd4839ca52f" id="r_a327ef6db13fa6380c3787dd4839ca52f"><td class="memItemLeft">virtual <a class="el" href="class_bond_1_1_stream.html#a489b6b37c5ef8c0101dbee13bb83acd7">pos_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a327ef6db13fa6380c3787dd4839ca52f">GetEndPosition</a> () const override</td></tr>
 <tr class="memdesc:a327ef6db13fa6380c3787dd4839ca52f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the highest position that has been written to or moved to.  <br /></td></tr>
-<tr class="memitem:a52a5be0ac186b4c575d32aa26e9568c3" id="r_a52a5be0ac186b4c575d32aa26e9568c3"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a52a5be0ac186b4c575d32aa26e9568c3">SetPosition</a> (<a class="el" href="class_bond_1_1_stream.html#a6314350315fb68539f436be332b8419d">off_t</a> offset) override</td></tr>
-<tr class="memdesc:a52a5be0ac186b4c575d32aa26e9568c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the current position within the stream, clamped to the range [0, size].  <br /></td></tr>
+<tr class="memitem:a881a407c691ca25cfdb9d3ba0cf07125" id="r_a881a407c691ca25cfdb9d3ba0cf07125"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a881a407c691ca25cfdb9d3ba0cf07125">SetPosition</a> (<a class="el" href="class_bond_1_1_stream.html#a489b6b37c5ef8c0101dbee13bb83acd7">pos_t</a> position) override</td></tr>
+<tr class="memdesc:a881a407c691ca25cfdb9d3ba0cf07125"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the current position within the stream, clamped to the range [0, size].  <br /></td></tr>
 <tr class="memitem:acb63c6e8adaa0b2474bf019b5e973483" id="r_acb63c6e8adaa0b2474bf019b5e973483"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#acb63c6e8adaa0b2474bf019b5e973483">SetPositionFromEnd</a> (<a class="el" href="class_bond_1_1_stream.html#a6314350315fb68539f436be332b8419d">off_t</a> offset) override</td></tr>
 <tr class="memdesc:acb63c6e8adaa0b2474bf019b5e973483"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the current position relative to the end of the stream.  <br /></td></tr>
 <tr class="memitem:abfd06c7b2d832f4d56dc1730b7ac614f" id="r_abfd06c7b2d832f4d56dc1730b7ac614f"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#abfd06c7b2d832f4d56dc1730b7ac614f">AddOffset</a> (<a class="el" href="class_bond_1_1_stream.html#a6314350315fb68539f436be332b8419d">off_t</a> offset) override</td></tr>
@@ -426,8 +426,8 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="a52a5be0ac186b4c575d32aa26e9568c3" name="a52a5be0ac186b4c575d32aa26e9568c3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a52a5be0ac186b4c575d32aa26e9568c3">&#9670;&#160;</a></span>SetPosition()</h2>
+<a id="a881a407c691ca25cfdb9d3ba0cf07125" name="a881a407c691ca25cfdb9d3ba0cf07125"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a881a407c691ca25cfdb9d3ba0cf07125">&#9670;&#160;</a></span>SetPosition()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -438,7 +438,7 @@ Additional Inherited Members</h2></td></tr>
         <tr>
           <td class="memname">virtual void Bond::MemoryOutputStream::SetPosition </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="class_bond_1_1_stream.html#a6314350315fb68539f436be332b8419d">off_t</a></td>          <td class="paramname"><span class="paramname"><em>offset</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="class_bond_1_1_stream.html#a489b6b37c5ef8c0101dbee13bb83acd7">pos_t</a></td>          <td class="paramname"><span class="paramname"><em>position</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -452,12 +452,12 @@ Additional Inherited Members</h2></td></tr>
 <p>Sets the current position within the stream, clamped to the range [0, size]. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">offset</td><td>The absolute position to which the stream should be moved. </td></tr>
+    <tr><td class="paramname">position</td><td>The absolute position to which the stream should be moved. </td></tr>
   </table>
   </dd>
 </dl>
 
-<p>Implements <a class="el" href="class_bond_1_1_stream.html#abc8c5408aaae3ffe731bc6e4f4414d36">Bond::Stream</a>.</p>
+<p>Implements <a class="el" href="class_bond_1_1_stream.html#a7a5f678b808a618fe911b3dd39ebc7de">Bond::Stream</a>.</p>
 
 </div>
 </div>

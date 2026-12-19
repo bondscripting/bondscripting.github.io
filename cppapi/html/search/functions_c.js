@@ -11,6 +11,5 @@ var searchData=
   ['nextafterd_8',['NextafterD',['../namespace_bond.html#a681dad5651c5aa9ddb9808baf14c70b2',1,'Bond']]],
   ['nextafterf_9',['NextafterF',['../namespace_bond.html#a9dc5db7658c912332c2b999882cc8180',1,'Bond']]],
   ['nextif_10',['NextIf',['../class_bond_1_1_token_stream.html#a201fa787fccac5d3428eaf5607bbb0ab',1,'Bond::TokenStream::NextIf(Token::TokenType type)'],['../class_bond_1_1_token_stream.html#a6a3138db3d370fd7ea2ae7e9921a4c6a',1,'Bond::TokenStream::NextIf(const TokenTypeSet &amp;typeSet)']]],
-  ['nextnode_11',['NextNode',['../group__compiler.html#gafd2c7eff4d650e31f0504fad156abb2a',1,'Bond']]],
-  ['normalizepath_12',['NormalizePath',['../group__io.html#gaaf703843801b253138e8e6b865719467',1,'Bond']]]
+  ['nextnode_11',['NextNode',['../group__compiler.html#gafd2c7eff4d650e31f0504fad156abb2a',1,'Bond']]]
 ];

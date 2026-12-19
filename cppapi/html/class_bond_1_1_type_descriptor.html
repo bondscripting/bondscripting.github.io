@@ -134,8 +134,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a3bdfb5c1d3e589b2946da61e857fce89"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs an undefined type descriptor.  <br /></td></tr>
 <tr class="memitem:aea4e22cefd6725b15a16aed4158c01c6" id="r_aea4e22cefd6725b15a16aed4158c01c6"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aea4e22cefd6725b15a16aed4158c01c6">TypeDescriptor</a> (const <a class="el" href="class_bond_1_1_type_specifier.html">TypeSpecifier</a> *specifier, bool isConst)</td></tr>
 <tr class="memdesc:aea4e22cefd6725b15a16aed4158c01c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a value type descriptor from a type specifier.  <br /></td></tr>
-<tr class="memitem:adb8b1468041e73e0f2f5bc0e4ef0a2dd" id="r_adb8b1468041e73e0f2f5bc0e4ef0a2dd"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#adb8b1468041e73e0f2f5bc0e4ef0a2dd">TypeDescriptor</a> (TypeDescriptor *parent, bool isConst)</td></tr>
-<tr class="memdesc:adb8b1468041e73e0f2f5bc0e4ef0a2dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a pointer type descriptor from a parent type.  <br /></td></tr>
+<tr class="memitem:a84235da3203ada8f265235086ae77a93" id="r_a84235da3203ada8f265235086ae77a93"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a84235da3203ada8f265235086ae77a93">TypeDescriptor</a> (TypeDescriptor *pointeeType, bool isConst)</td></tr>
+<tr class="memdesc:a84235da3203ada8f265235086ae77a93"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a pointer type descriptor from its pointee type.  <br /></td></tr>
 <tr class="memitem:a872edd063cdb5591a719d6f786e595ba" id="r_a872edd063cdb5591a719d6f786e595ba"><td class="memItemLeft">virtual&#160;</td><td class="memItemRight"><a class="el" href="#a872edd063cdb5591a719d6f786e595ba">~TypeDescriptor</a> ()</td></tr>
 <tr class="memdesc:a872edd063cdb5591a719d6f786e595ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroys a <a class="el" href="class_bond_1_1_type_descriptor.html" title="Describes a resolved or partially resolved Bond type.">TypeDescriptor</a> object.  <br /></td></tr>
 <tr class="memitem:a2e054b84ade164750fec37f5936776d2" id="r_a2e054b84ade164750fec37f5936776d2"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a2e054b84ade164750fec37f5936776d2">Accept</a> (<a class="el" href="class_bond_1_1_parse_node_visitor.html">ParseNodeVisitor</a> &amp;visitor) override</td></tr>
@@ -148,24 +148,28 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a229ba2b6a3d3aca75f133286722cdab2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the base type specifier for value types.  <br /></td></tr>
 <tr class="memitem:ab36403bd2eebad963d85c927e1138bca" id="r_ab36403bd2eebad963d85c927e1138bca"><td class="memItemLeft">const <a class="el" href="class_bond_1_1_type_specifier.html">TypeSpecifier</a> *&#160;</td><td class="memItemRight"><a class="el" href="#ab36403bd2eebad963d85c927e1138bca">GetTypeSpecifier</a> () const</td></tr>
 <tr class="memdesc:ab36403bd2eebad963d85c927e1138bca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the base type specifier for value types.  <br /></td></tr>
-<tr class="memitem:ae3bc28b5e286e2a74b9e5ca93de351bf" id="r_ae3bc28b5e286e2a74b9e5ca93de351bf"><td class="memItemLeft"><a class="el" href="#a3bdfb5c1d3e589b2946da61e857fce89">TypeDescriptor</a> *&#160;</td><td class="memItemRight"><a class="el" href="#ae3bc28b5e286e2a74b9e5ca93de351bf">GetParent</a> ()</td></tr>
-<tr class="memdesc:ae3bc28b5e286e2a74b9e5ca93de351bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the parent type for pointers and arrays.  <br /></td></tr>
-<tr class="memitem:a25e38291cf27f610be868ad452c29c2e" id="r_a25e38291cf27f610be868ad452c29c2e"><td class="memItemLeft">const <a class="el" href="#a3bdfb5c1d3e589b2946da61e857fce89">TypeDescriptor</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a25e38291cf27f610be868ad452c29c2e">GetParent</a> () const</td></tr>
-<tr class="memdesc:a25e38291cf27f610be868ad452c29c2e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the parent type for pointers and arrays.  <br /></td></tr>
-<tr class="memitem:a7f0808635e238b31c7ae95aaee1b97e6" id="r_a7f0808635e238b31c7ae95aaee1b97e6"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7f0808635e238b31c7ae95aaee1b97e6">SetParent</a> (<a class="el" href="#a3bdfb5c1d3e589b2946da61e857fce89">TypeDescriptor</a> *parent)</td></tr>
-<tr class="memdesc:a7f0808635e238b31c7ae95aaee1b97e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the parent type for pointers and arrays.  <br /></td></tr>
+<tr class="memitem:adf9efecce1f0d5c3f055e1d43e04eb28" id="r_adf9efecce1f0d5c3f055e1d43e04eb28"><td class="memItemLeft"><a class="el" href="#a3bdfb5c1d3e589b2946da61e857fce89">TypeDescriptor</a> *&#160;</td><td class="memItemRight"><a class="el" href="#adf9efecce1f0d5c3f055e1d43e04eb28">GetInnerType</a> ()</td></tr>
+<tr class="memdesc:adf9efecce1f0d5c3f055e1d43e04eb28"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the pointee type of a pointer or the element type of an array, unless it is stored in this descriptor's flags.  <br /></td></tr>
+<tr class="memitem:a381c958f61177becdba1e28b028598fd" id="r_a381c958f61177becdba1e28b028598fd"><td class="memItemLeft">const <a class="el" href="#a3bdfb5c1d3e589b2946da61e857fce89">TypeDescriptor</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a381c958f61177becdba1e28b028598fd">GetInnerType</a> () const</td></tr>
+<tr class="memdesc:a381c958f61177becdba1e28b028598fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the pointee type of a pointer or the element type of an array, unless it is stored in this descriptor's flags.  <br /></td></tr>
+<tr class="memitem:aa759335b003e5a41ad3c18ead3c53b58" id="r_aa759335b003e5a41ad3c18ead3c53b58"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa759335b003e5a41ad3c18ead3c53b58">SetInnerType</a> (<a class="el" href="#a3bdfb5c1d3e589b2946da61e857fce89">TypeDescriptor</a> *innerType)</td></tr>
+<tr class="memdesc:aa759335b003e5a41ad3c18ead3c53b58"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the pointee type of a pointer or the element type of an array.  <br /></td></tr>
 <tr class="memitem:a59333fd98dc226f6333659658c82c5e1" id="r_a59333fd98dc226f6333659658c82c5e1"><td class="memItemLeft"><a class="el" href="class_bond_1_1_expression.html">Expression</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a59333fd98dc226f6333659658c82c5e1">GetLengthExpressionList</a> ()</td></tr>
 <tr class="memdesc:a59333fd98dc226f6333659658c82c5e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns array length expressions for array types.  <br /></td></tr>
 <tr class="memitem:a2c397e069eee323ff88ea29987e89cae" id="r_a2c397e069eee323ff88ea29987e89cae"><td class="memItemLeft">const <a class="el" href="class_bond_1_1_expression.html">Expression</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a2c397e069eee323ff88ea29987e89cae">GetLengthExpressionList</a> () const</td></tr>
 <tr class="memdesc:a2c397e069eee323ff88ea29987e89cae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns array length expressions for array types.  <br /></td></tr>
 <tr class="memitem:afaedf3a2cd7d3ac7e4ed43e260f5251a" id="r_afaedf3a2cd7d3ac7e4ed43e260f5251a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#afaedf3a2cd7d3ac7e4ed43e260f5251a">ConvertToArray</a> (<a class="el" href="class_bond_1_1_expression.html">Expression</a> *expressionList)</td></tr>
 <tr class="memdesc:afaedf3a2cd7d3ac7e4ed43e260f5251a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts this descriptor to an array type.  <br /></td></tr>
-<tr class="memitem:a20d4b5a27c7552217cc7153591d0ee6f" id="r_a20d4b5a27c7552217cc7153591d0ee6f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a20d4b5a27c7552217cc7153591d0ee6f">ConvertToPointerIntrinsic</a> ()</td></tr>
-<tr class="memdesc:a20d4b5a27c7552217cc7153591d0ee6f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts this descriptor to the intrinsic pointer type.  <br /></td></tr>
+<tr class="memitem:a2b265e9cfb35f9566144cb78cd6f1563" id="r_a2b265e9cfb35f9566144cb78cd6f1563"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a2b265e9cfb35f9566144cb78cd6f1563">DecayToPointer</a> ()</td></tr>
+<tr class="memdesc:a2b265e9cfb35f9566144cb78cd6f1563"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts an array type to a const pointer to its element type, as the parser does for array parameters. Has no effect on other types.  <br /></td></tr>
 <tr class="memitem:a0e8c795ab7a54634cf6f51ec740ea301" id="r_a0e8c795ab7a54634cf6f51ec740ea301"><td class="memItemLeft"><a class="el" href="#a3bdfb5c1d3e589b2946da61e857fce89">TypeDescriptor</a>&#160;</td><td class="memItemRight"><a class="el" href="#a0e8c795ab7a54634cf6f51ec740ea301">GetDereferencedType</a> () const</td></tr>
 <tr class="memdesc:a0e8c795ab7a54634cf6f51ec740ea301"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a descriptor for the dereferenced type.  <br /></td></tr>
 <tr class="memitem:a45d985a1de4950355925dfe239619528" id="r_a45d985a1de4950355925dfe239619528"><td class="memItemLeft"><a class="el" href="#a3bdfb5c1d3e589b2946da61e857fce89">TypeDescriptor</a>&#160;</td><td class="memItemRight"><a class="el" href="#a45d985a1de4950355925dfe239619528">GetArrayElementType</a> () const</td></tr>
 <tr class="memdesc:a45d985a1de4950355925dfe239619528"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a descriptor for one array element.  <br /></td></tr>
+<tr class="memitem:a64cb392f15c229a97789da8ae3e8cf7f" id="r_a64cb392f15c229a97789da8ae3e8cf7f"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a64cb392f15c229a97789da8ae3e8cf7f">IsDecayedArrayType</a> () const</td></tr>
+<tr class="memdesc:a64cb392f15c229a97789da8ae3e8cf7f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if this descriptor is an array type that was converted to a pointer type by <a class="el" href="#a2b265e9cfb35f9566144cb78cd6f1563" title="Converts an array type to a const pointer to its element type, as the parser does for array parameter...">DecayToPointer()</a>.  <br /></td></tr>
+<tr class="memitem:ae7eaebf920f416932e9f0a6780b53dcb" id="r_ae7eaebf920f416932e9f0a6780b53dcb"><td class="memItemLeft"><a class="el" href="#a3bdfb5c1d3e589b2946da61e857fce89">TypeDescriptor</a>&#160;</td><td class="memItemRight"><a class="el" href="#ae7eaebf920f416932e9f0a6780b53dcb">GetUndecayedArrayType</a> () const</td></tr>
+<tr class="memdesc:ae7eaebf920f416932e9f0a6780b53dcb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the array type from which a decayed array type was converted, including all of its length expressions. Valid only if <a class="el" href="#a64cb392f15c229a97789da8ae3e8cf7f" title="Returns true if this descriptor is an array type that was converted to a pointer type by DecayToPoint...">IsDecayedArrayType()</a> returns true.  <br /></td></tr>
 <tr class="memitem:ab98ec08d31854b4a2f01763c6e04f577" id="r_ab98ec08d31854b4a2f01763c6e04f577"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ab98ec08d31854b4a2f01763c6e04f577">IsDefined</a> () const</td></tr>
 <tr class="memdesc:ab98ec08d31854b4a2f01763c6e04f577"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if this descriptor has a defined storage category.  <br /></td></tr>
 <tr class="memitem:abbcf6e910f26043447365d910d8750ee" id="r_abbcf6e910f26043447365d910d8750ee"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#abbcf6e910f26043447365d910d8750ee">IsResolved</a> () const</td></tr>
@@ -195,7 +199,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a778079c4f3291a1c916f0bd228a5fab4" id="r_a778079c4f3291a1c916f0bd228a5fab4"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a778079c4f3291a1c916f0bd228a5fab4">IsAssignable</a> () const</td></tr>
 <tr class="memdesc:a778079c4f3291a1c916f0bd228a5fab4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if assignment into this type is allowed.  <br /></td></tr>
 <tr class="memitem:a55d1b0e27ebedcd2a79d5913bd479f27" id="r_a55d1b0e27ebedcd2a79d5913bd479f27"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a55d1b0e27ebedcd2a79d5913bd479f27">GetStackSize</a> (<a class="el" href="group__types.html#gad6df57f21c24017711bb3ccd316fb4b6">PointerSize</a> pointerSize) const</td></tr>
-<tr class="memdesc:a55d1b0e27ebedcd2a79d5913bd479f27"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the stack storage size of this type, which is its size rounded up to a multiple of BOND_SLOT_SIZE, or BOND_SLOT_SIZE for pointer types.  <br /></td></tr>
+<tr class="memdesc:a55d1b0e27ebedcd2a79d5913bd479f27"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the stack storage size of this type, which is its size rounded up to a multiple of BOND_SLOT_SIZE, or BOND_SLOT_SIZE for pointer, array and null types.  <br /></td></tr>
 <tr class="memitem:a87277062506d7d66efdf307ab8221463" id="r_a87277062506d7d66efdf307ab8221463"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a87277062506d7d66efdf307ab8221463">GetSize</a> (<a class="el" href="group__types.html#gad6df57f21c24017711bb3ccd316fb4b6">PointerSize</a> pointerSize) const</td></tr>
 <tr class="memdesc:a87277062506d7d66efdf307ab8221463"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the object size of this type.  <br /></td></tr>
 <tr class="memitem:aeca478ece6c7ad089db39eb35759fed1" id="r_aeca478ece6c7ad089db39eb35759fed1"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#aeca478ece6c7ad089db39eb35759fed1">GetAlignment</a> (<a class="el" href="group__types.html#gad6df57f21c24017711bb3ccd316fb4b6">PointerSize</a> pointerSize) const</td></tr>
@@ -224,10 +228,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:ad93545044ddc0083311edd10d0a6b867"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if this descriptor is an array type.  <br /></td></tr>
 <tr class="memitem:a22860c2ae56cc3e3f91755aa8038ace7" id="r_a22860c2ae56cc3e3f91755aa8038ace7"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a22860c2ae56cc3e3f91755aa8038ace7">IsNullType</a> () const</td></tr>
 <tr class="memdesc:a22860c2ae56cc3e3f91755aa8038ace7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if this descriptor is the null type.  <br /></td></tr>
-<tr class="memitem:a3d307205c36b4f9d2a1a35e6a71439d8" id="r_a3d307205c36b4f9d2a1a35e6a71439d8"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a3d307205c36b4f9d2a1a35e6a71439d8">IsPointerIntrinsicType</a> () const</td></tr>
-<tr class="memdesc:a3d307205c36b4f9d2a1a35e6a71439d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if this descriptor is the intrinsic pointer type.  <br /></td></tr>
 <tr class="memitem:a26ccccb0b5f61912b788547206ffdbf4" id="r_a26ccccb0b5f61912b788547206ffdbf4"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a26ccccb0b5f61912b788547206ffdbf4">IsPointerType</a> () const</td></tr>
-<tr class="memdesc:a26ccccb0b5f61912b788547206ffdbf4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if this descriptor is any pointer-like type.  <br /></td></tr>
+<tr class="memdesc:a26ccccb0b5f61912b788547206ffdbf4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if this descriptor is a pointer type. Arrays and the null type are not pointer types; see <a class="el" href="#a91c73796029065f217af4248c14365c9" title="Returns true if this descriptor is a pointer, array or null type.">IsPointerLikeType()</a>.  <br /></td></tr>
+<tr class="memitem:a91c73796029065f217af4248c14365c9" id="r_a91c73796029065f217af4248c14365c9"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a91c73796029065f217af4248c14365c9">IsPointerLikeType</a> () const</td></tr>
+<tr class="memdesc:a91c73796029065f217af4248c14365c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if this descriptor is a pointer, array or null type.  <br /></td></tr>
 <tr class="memitem:ae0fc49d5c9ff6ebd612aff01acff1fc4" id="r_ae0fc49d5c9ff6ebd612aff01acff1fc4"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ae0fc49d5c9ff6ebd612aff01acff1fc4">IsImplicitlyConvertiblePointerType</a> () const</td></tr>
 <tr class="memdesc:ae0fc49d5c9ff6ebd612aff01acff1fc4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if this pointer type can be implicitly converted.  <br /></td></tr>
 <tr class="memitem:a51f873b40aabfbb9ec8519316d89385e" id="r_a51f873b40aabfbb9ec8519316d89385e"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a51f873b40aabfbb9ec8519316d89385e">IsVoidPointerType</a> () const</td></tr>
@@ -268,8 +272,8 @@ Static Public Member Functions</h2></td></tr>
 <tr class="memdesc:ad77df218dce0397d44c55ee39b492637"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a descriptor for a pointer to const void.  <br /></td></tr>
 <tr class="memitem:a0082a39272fc29cd444c9911eb291a91" id="r_a0082a39272fc29cd444c9911eb291a91"><td class="memItemLeft">static <a class="el" href="#a3bdfb5c1d3e589b2946da61e857fce89">TypeDescriptor</a>&#160;</td><td class="memItemRight"><a class="el" href="#a0082a39272fc29cd444c9911eb291a91">GetPointerType</a> (const <a class="el" href="class_bond_1_1_type_specifier.html">TypeSpecifier</a> *specifier)</td></tr>
 <tr class="memdesc:a0082a39272fc29cd444c9911eb291a91"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a descriptor for a pointer to the given type.  <br /></td></tr>
-<tr class="memitem:a3a45f0568794dd41f7dfb512dee01d15" id="r_a3a45f0568794dd41f7dfb512dee01d15"><td class="memItemLeft">static <a class="el" href="#a3bdfb5c1d3e589b2946da61e857fce89">TypeDescriptor</a>&#160;</td><td class="memItemRight"><a class="el" href="#a3a45f0568794dd41f7dfb512dee01d15">GetConstPointerType</a> (const <a class="el" href="class_bond_1_1_type_specifier.html">TypeSpecifier</a> *specifier)</td></tr>
-<tr class="memdesc:a3a45f0568794dd41f7dfb512dee01d15"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a descriptor for a pointer to the const-qualified given type. The pointer itself is not const-qualified.  <br /></td></tr>
+<tr class="memitem:ae1f8602991721e5287f854bcd8961de0" id="r_ae1f8602991721e5287f854bcd8961de0"><td class="memItemLeft">static <a class="el" href="#a3bdfb5c1d3e589b2946da61e857fce89">TypeDescriptor</a>&#160;</td><td class="memItemRight"><a class="el" href="#ae1f8602991721e5287f854bcd8961de0">GetPointerToConstType</a> (const <a class="el" href="class_bond_1_1_type_specifier.html">TypeSpecifier</a> *specifier)</td></tr>
+<tr class="memdesc:ae1f8602991721e5287f854bcd8961de0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a descriptor for a pointer to the const-qualified given type. The pointer itself is not const-qualified.  <br /></td></tr>
 <tr class="memitem:ae65b015f1372334a32a806576783beae" id="r_ae65b015f1372334a32a806576783beae"><td class="memItemLeft">static <a class="el" href="#a3bdfb5c1d3e589b2946da61e857fce89">TypeDescriptor</a>&#160;</td><td class="memItemRight"><a class="el" href="#ae65b015f1372334a32a806576783beae">GetNullType</a> ()</td></tr>
 <tr class="memdesc:ae65b015f1372334a32a806576783beae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a descriptor for the null type.  <br /></td></tr>
 </table><table class="memberdecls">
@@ -346,8 +350,8 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="adb8b1468041e73e0f2f5bc0e4ef0a2dd" name="adb8b1468041e73e0f2f5bc0e4ef0a2dd"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adb8b1468041e73e0f2f5bc0e4ef0a2dd">&#9670;&#160;</a></span>TypeDescriptor() <span class="overload">[3/3]</span></h2>
+<a id="a84235da3203ada8f265235086ae77a93" name="a84235da3203ada8f265235086ae77a93"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a84235da3203ada8f265235086ae77a93">&#9670;&#160;</a></span>TypeDescriptor() <span class="overload">[3/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -358,7 +362,7 @@ Additional Inherited Members</h2></td></tr>
         <tr>
           <td class="memname">Bond::TypeDescriptor::TypeDescriptor </td>
           <td>(</td>
-          <td class="paramtype">TypeDescriptor *</td>          <td class="paramname"><span class="paramname"><em>parent</em></span>, </td>
+          <td class="paramtype">TypeDescriptor *</td>          <td class="paramname"><span class="paramname"><em>pointeeType</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -373,10 +377,10 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Constructs a pointer type descriptor from a parent type. </p>
+<p>Constructs a pointer type descriptor from its pointee type. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">parent</td><td>Pointee type descriptor. </td></tr>
+    <tr><td class="paramname">pointeeType</td><td>Pointee type descriptor. </td></tr>
     <tr><td class="paramname">isConst</td><td>True to mark the pointer as const-qualified. </td></tr>
   </table>
   </dd>
@@ -561,14 +565,14 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="a20d4b5a27c7552217cc7153591d0ee6f" name="a20d4b5a27c7552217cc7153591d0ee6f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a20d4b5a27c7552217cc7153591d0ee6f">&#9670;&#160;</a></span>ConvertToPointerIntrinsic()</h2>
+<a id="a2b265e9cfb35f9566144cb78cd6f1563" name="a2b265e9cfb35f9566144cb78cd6f1563"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2b265e9cfb35f9566144cb78cd6f1563">&#9670;&#160;</a></span>DecayToPointer()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void Bond::TypeDescriptor::ConvertToPointerIntrinsic </td>
+          <td class="memname">void Bond::TypeDescriptor::DecayToPointer </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -576,7 +580,7 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Converts this descriptor to the intrinsic pointer type. </p>
+<p>Converts an array type to a const pointer to its element type, as the parser does for array parameters. Has no effect on other types. </p>
 
 </div>
 </div>
@@ -675,39 +679,6 @@ Additional Inherited Members</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Returns a descriptor for the char type. </p>
-
-</div>
-</div>
-<a id="a3a45f0568794dd41f7dfb512dee01d15" name="a3a45f0568794dd41f7dfb512dee01d15"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3a45f0568794dd41f7dfb512dee01d15">&#9670;&#160;</a></span>GetConstPointerType()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="#a3bdfb5c1d3e589b2946da61e857fce89">TypeDescriptor</a> Bond::TypeDescriptor::GetConstPointerType </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="class_bond_1_1_type_specifier.html">TypeSpecifier</a> *</td>          <td class="paramname"><span class="paramname"><em>specifier</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Returns a descriptor for a pointer to the const-qualified given type. The pointer itself is not const-qualified. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">specifier</td><td>Type specifier for the pointee type. </td></tr>
-  </table>
-  </dd>
-</dl>
 
 </div>
 </div>
@@ -811,6 +782,60 @@ Additional Inherited Members</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Returns a descriptor for the float type. </p>
+
+</div>
+</div>
+<a id="adf9efecce1f0d5c3f055e1d43e04eb28" name="adf9efecce1f0d5c3f055e1d43e04eb28"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adf9efecce1f0d5c3f055e1d43e04eb28">&#9670;&#160;</a></span>GetInnerType() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a3bdfb5c1d3e589b2946da61e857fce89">TypeDescriptor</a> * Bond::TypeDescriptor::GetInnerType </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the pointee type of a pointer or the element type of an array, unless it is stored in this descriptor's flags. </p>
+
+</div>
+</div>
+<a id="a381c958f61177becdba1e28b028598fd" name="a381c958f61177becdba1e28b028598fd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a381c958f61177becdba1e28b028598fd">&#9670;&#160;</a></span>GetInnerType() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="#a3bdfb5c1d3e589b2946da61e857fce89">TypeDescriptor</a> * Bond::TypeDescriptor::GetInnerType </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the pointee type of a pointer or the element type of an array, unless it is stored in this descriptor's flags. </p>
 
 </div>
 </div>
@@ -949,8 +974,8 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="ae3bc28b5e286e2a74b9e5ca93de351bf" name="ae3bc28b5e286e2a74b9e5ca93de351bf"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae3bc28b5e286e2a74b9e5ca93de351bf">&#9670;&#160;</a></span>GetParent() <span class="overload">[1/2]</span></h2>
+<a id="ae1f8602991721e5287f854bcd8961de0" name="ae1f8602991721e5287f854bcd8961de0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1f8602991721e5287f854bcd8961de0">&#9670;&#160;</a></span>GetPointerToConstType()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -959,47 +984,26 @@ Additional Inherited Members</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="#a3bdfb5c1d3e589b2946da61e857fce89">TypeDescriptor</a> * Bond::TypeDescriptor::GetParent </td>
+          <td class="memname"><a class="el" href="#a3bdfb5c1d3e589b2946da61e857fce89">TypeDescriptor</a> Bond::TypeDescriptor::GetPointerToConstType </td>
           <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="class_bond_1_1_type_specifier.html">TypeSpecifier</a> *</td>          <td class="paramname"><span class="paramname"><em>specifier</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>Returns the parent type for pointers and arrays. </p>
-
-</div>
-</div>
-<a id="a25e38291cf27f610be868ad452c29c2e" name="a25e38291cf27f610be868ad452c29c2e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a25e38291cf27f610be868ad452c29c2e">&#9670;&#160;</a></span>GetParent() <span class="overload">[2/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">const <a class="el" href="#a3bdfb5c1d3e589b2946da61e857fce89">TypeDescriptor</a> * Bond::TypeDescriptor::GetParent </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Returns the parent type for pointers and arrays. </p>
+<p>Returns a descriptor for a pointer to the const-qualified given type. The pointer itself is not const-qualified. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">specifier</td><td>Type specifier for the pointee type. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -1114,7 +1118,7 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Returns the stack storage size of this type, which is its size rounded up to a multiple of BOND_SLOT_SIZE, or BOND_SLOT_SIZE for pointer types. </p>
+<p>Returns the stack storage size of this type, which is its size rounded up to a multiple of BOND_SLOT_SIZE, or BOND_SLOT_SIZE for pointer, array and null types. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">pointerSize</td><td>Target pointer size. </td></tr>
@@ -1256,6 +1260,25 @@ Additional Inherited Members</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Returns a descriptor for the ulong type. </p>
+
+</div>
+</div>
+<a id="ae7eaebf920f416932e9f0a6780b53dcb" name="ae7eaebf920f416932e9f0a6780b53dcb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae7eaebf920f416932e9f0a6780b53dcb">&#9670;&#160;</a></span>GetUndecayedArrayType()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a3bdfb5c1d3e589b2946da61e857fce89">TypeDescriptor</a> Bond::TypeDescriptor::GetUndecayedArrayType </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the array type from which a decayed array type was converted, including all of its length expressions. Valid only if <a class="el" href="#a64cb392f15c229a97789da8ae3e8cf7f" title="Returns true if this descriptor is an array type that was converted to a pointer type by DecayToPoint...">IsDecayedArrayType()</a> returns true. </p>
 
 </div>
 </div>
@@ -1479,6 +1502,33 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
+<a id="a64cb392f15c229a97789da8ae3e8cf7f" name="a64cb392f15c229a97789da8ae3e8cf7f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a64cb392f15c229a97789da8ae3e8cf7f">&#9670;&#160;</a></span>IsDecayedArrayType()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Bond::TypeDescriptor::IsDecayedArrayType </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns true if this descriptor is an array type that was converted to a pointer type by <a class="el" href="#a2b265e9cfb35f9566144cb78cd6f1563" title="Converts an array type to a const pointer to its element type, as the parser does for array parameter...">DecayToPointer()</a>. </p>
+
+</div>
+</div>
 <a id="ab98ec08d31854b4a2f01763c6e04f577" name="ab98ec08d31854b4a2f01763c6e04f577"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab98ec08d31854b4a2f01763c6e04f577">&#9670;&#160;</a></span>IsDefined()</h2>
 
@@ -1682,8 +1732,8 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="a3d307205c36b4f9d2a1a35e6a71439d8" name="a3d307205c36b4f9d2a1a35e6a71439d8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3d307205c36b4f9d2a1a35e6a71439d8">&#9670;&#160;</a></span>IsPointerIntrinsicType()</h2>
+<a id="a91c73796029065f217af4248c14365c9" name="a91c73796029065f217af4248c14365c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a91c73796029065f217af4248c14365c9">&#9670;&#160;</a></span>IsPointerLikeType()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1692,7 +1742,7 @@ Additional Inherited Members</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">bool Bond::TypeDescriptor::IsPointerIntrinsicType </td>
+          <td class="memname">bool Bond::TypeDescriptor::IsPointerLikeType </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -1705,7 +1755,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Returns true if this descriptor is the intrinsic pointer type. </p>
+<p>Returns true if this descriptor is a pointer, array or null type. </p>
 
 </div>
 </div>
@@ -1732,7 +1782,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Returns true if this descriptor is any pointer-like type. </p>
+<p>Returns true if this descriptor is a pointer type. Arrays and the null type are not pointer types; see <a class="el" href="#a91c73796029065f217af4248c14365c9" title="Returns true if this descriptor is a pointer, array or null type.">IsPointerLikeType()</a>. </p>
 
 </div>
 </div>
@@ -1966,8 +2016,8 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="a7f0808635e238b31c7ae95aaee1b97e6" name="a7f0808635e238b31c7ae95aaee1b97e6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7f0808635e238b31c7ae95aaee1b97e6">&#9670;&#160;</a></span>SetParent()</h2>
+<a id="aa759335b003e5a41ad3c18ead3c53b58" name="aa759335b003e5a41ad3c18ead3c53b58"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa759335b003e5a41ad3c18ead3c53b58">&#9670;&#160;</a></span>SetInnerType()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1976,9 +2026,9 @@ Additional Inherited Members</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void Bond::TypeDescriptor::SetParent </td>
+          <td class="memname">void Bond::TypeDescriptor::SetInnerType </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="#a3bdfb5c1d3e589b2946da61e857fce89">TypeDescriptor</a> *</td>          <td class="paramname"><span class="paramname"><em>parent</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="#a3bdfb5c1d3e589b2946da61e857fce89">TypeDescriptor</a> *</td>          <td class="paramname"><span class="paramname"><em>innerType</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -1989,10 +2039,10 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Sets the parent type for pointers and arrays. </p>
+<p>Sets the pointee type of a pointer or the element type of an array. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">parent</td><td>Parent type descriptor. </td></tr>
+    <tr><td class="paramname">innerType</td><td>Pointee or element type descriptor. </td></tr>
   </table>
   </dd>
 </dl>

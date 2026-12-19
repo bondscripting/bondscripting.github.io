@@ -173,8 +173,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:afa83b95e179c2a95a26598ba557cb825"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the value as a string, which is not null terminated.  <br /></td></tr>
 <tr class="memitem:a88f55e34e194169019058d157c343b21" id="r_a88f55e34e194169019058d157c343b21"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a88f55e34e194169019058d157c343b21">IsResolved</a> () const</td></tr>
 <tr class="memdesc:a88f55e34e194169019058d157c343b21"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether the semantic analyzer has finished evaluating the type and value.  <br /></td></tr>
-<tr class="memitem:aa1d5b5efe2a9a4a245d676f55e814a6d" id="r_aa1d5b5efe2a9a4a245d676f55e814a6d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa1d5b5efe2a9a4a245d676f55e814a6d">Resolve</a> ()</td></tr>
-<tr class="memdesc:aa1d5b5efe2a9a4a245d676f55e814a6d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Marks the type and value as resolved.  <br /></td></tr>
+<tr class="memitem:abe22bcd87f32509d10ff996bc45f7d82" id="r_abe22bcd87f32509d10ff996bc45f7d82"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abe22bcd87f32509d10ff996bc45f7d82">SetResolved</a> ()</td></tr>
+<tr class="memdesc:abe22bcd87f32509d10ff996bc45f7d82"><td class="mdescLeft">&#160;</td><td class="mdescRight">Marks the type and value as resolved.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Contains the information regarding the type and value of an expression as it is evaluated by the compiler. </p>
@@ -660,33 +660,6 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="aa1d5b5efe2a9a4a245d676f55e814a6d" name="aa1d5b5efe2a9a4a245d676f55e814a6d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa1d5b5efe2a9a4a245d676f55e814a6d">&#9670;&#160;</a></span>Resolve()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void Bond::TypeAndValue::Resolve </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Marks the type and value as resolved. </p>
-
-</div>
-</div>
 <a id="a659c5f69cd9bc4ca23a683647a4232ac" name="a659c5f69cd9bc4ca23a683647a4232ac"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a659c5f69cd9bc4ca23a683647a4232ac">&#9670;&#160;</a></span>SetBoolValue()</h2>
 
@@ -819,6 +792,33 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Sets the value to a signed 64-bit integer and marks it as defined. </p>
+
+</div>
+</div>
+<a id="abe22bcd87f32509d10ff996bc45f7d82" name="abe22bcd87f32509d10ff996bc45f7d82"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abe22bcd87f32509d10ff996bc45f7d82">&#9670;&#160;</a></span>SetResolved()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Bond::TypeAndValue::SetResolved </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Marks the type and value as resolved. </p>
 
 </div>
 </div>

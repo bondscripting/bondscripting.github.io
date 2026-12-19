@@ -182,8 +182,8 @@ Typedefs</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:ga6c476056c4b9b77d7bfa12327a0f3fc7" id="r_ga6c476056c4b9b77d7bfa12327a0f3fc7"><td class="memItemLeft">BOND_API uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#ga6c476056c4b9b77d7bfa12327a0f3fc7">Bond::GetLength</a> (const <a class="el" href="class_bond_1_1_list_parse_node.html">ListParseNode</a> *list)</td></tr>
-<tr class="memdesc:ga6c476056c4b9b77d7bfa12327a0f3fc7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Counts and returns the length of a list of ListParseNodes.  <br /></td></tr>
+<tr class="memitem:ga6ce54d52cee54698f186ac89e9445382" id="r_ga6ce54d52cee54698f186ac89e9445382"><td class="memItemLeft">BOND_API uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#ga6ce54d52cee54698f186ac89e9445382">Bond::GetListLength</a> (const <a class="el" href="class_bond_1_1_list_parse_node.html">ListParseNode</a> *list)</td></tr>
+<tr class="memdesc:ga6ce54d52cee54698f186ac89e9445382"><td class="mdescLeft">&#160;</td><td class="mdescRight">Counts and returns the length of a list of ListParseNodes.  <br /></td></tr>
 <tr class="memitem:gafd2c7eff4d650e31f0504fad156abb2a" id="r_gafd2c7eff4d650e31f0504fad156abb2a"><td class="memTemplParams" colspan="2">template&lt;typename NodeType&gt; </td></tr>
 <tr class="memitem:gafd2c7eff4d650e31f0504fad156abb2a template"><td class="memItemLeft">NodeType *&#160;</td><td class="memItemRight"><a class="el" href="#gafd2c7eff4d650e31f0504fad156abb2a">Bond::NextNode</a> (NodeType *list)</td></tr>
 <tr class="memdesc:gafd2c7eff4d650e31f0504fad156abb2a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the node that follows the given one in a list of ListParseNodes, cast to the same type, or null if it is the last node.  <br /></td></tr>
@@ -193,15 +193,17 @@ Functions</h2></td></tr>
 <tr class="memitem:ga5637b5c6671204f41a5714f7a5a438be" id="r_ga5637b5c6671204f41a5714f7a5a438be"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:ga5637b5c6671204f41a5714f7a5a438be template"><td class="memItemLeft">const T *&#160;</td><td class="memItemRight"><a class="el" href="#ga5637b5c6671204f41a5714f7a5a438be">Bond::CastNode</a> (const <a class="el" href="class_bond_1_1_parse_node.html">ParseNode</a> *node)</td></tr>
 <tr class="memdesc:ga5637b5c6671204f41a5714f7a5a438be"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the given <a class="el" href="class_bond_1_1_parse_node.html" title="Base class for all parse tree nodes.">ParseNode</a> cast to the concrete type T, or null if its concrete type is not exactly T. The type is determined with a visitor rather than RTTI.  <br /></td></tr>
-<tr class="memitem:ga81794b45fe74e0f670f3a4f05e8f9903" id="r_ga81794b45fe74e0f670f3a4f05e8f9903"><td class="memTemplParams" colspan="2">template&lt;typename NodeType, typename Comparator&gt; </td></tr>
-<tr class="memitem:ga81794b45fe74e0f670f3a4f05e8f9903 template"><td class="memItemLeft">NodeType *&#160;</td><td class="memItemRight"><a class="el" href="#ga81794b45fe74e0f670f3a4f05e8f9903">Bond::InsertNode</a> (NodeType *head, NodeType *node, Comparator compare)</td></tr>
-<tr class="memdesc:ga81794b45fe74e0f670f3a4f05e8f9903"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserts a node into a sorted list of ListParseNodes, after any nodes that compare equal to it.  <br /></td></tr>
+<tr class="memitem:ga3b76b62ea94a28ea384b2f8d70633e8f" id="r_ga3b76b62ea94a28ea384b2f8d70633e8f"><td class="memTemplParams" colspan="2">template&lt;typename NodeType, typename Comparator&gt; </td></tr>
+<tr class="memitem:ga3b76b62ea94a28ea384b2f8d70633e8f template"><td class="memItemLeft">NodeType *&#160;</td><td class="memItemRight"><a class="el" href="#ga3b76b62ea94a28ea384b2f8d70633e8f">Bond::InsertNodeSorted</a> (NodeType *head, NodeType *node, Comparator compare)</td></tr>
+<tr class="memdesc:ga3b76b62ea94a28ea384b2f8d70633e8f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserts a node into a sorted list of ListParseNodes, after any nodes that compare equal to it.  <br /></td></tr>
+<tr class="memitem:ga918a6cb0472383c886dc36584af0126d" id="r_ga918a6cb0472383c886dc36584af0126d"><td class="memItemLeft">BOND_API bool&#160;</td><td class="memItemRight"><a class="el" href="#ga918a6cb0472383c886dc36584af0126d">Bond::AreCompatiblePointerTypes</a> (const <a class="el" href="class_bond_1_1_type_descriptor.html">TypeDescriptor</a> &amp;typeA, const <a class="el" href="class_bond_1_1_type_descriptor.html">TypeDescriptor</a> &amp;typeB)</td></tr>
+<tr class="memdesc:ga918a6cb0472383c886dc36584af0126d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether two pointer types can be combined by a comparison, a subtraction or the ternary operator, i.e. whether either is null or a void pointer, or whether they point to the same type, ignoring whether the pointees themselves are const.  <br /></td></tr>
 <tr class="memitem:gab917d95c03deeee8843aa1bd1286ef3a" id="r_gab917d95c03deeee8843aa1bd1286ef3a"><td class="memItemLeft">BOND_API bool&#160;</td><td class="memItemRight"><a class="el" href="#gab917d95c03deeee8843aa1bd1286ef3a">Bond::AreComparableTypes</a> (const <a class="el" href="class_bond_1_1_type_descriptor.html">TypeDescriptor</a> &amp;typeA, const <a class="el" href="class_bond_1_1_type_descriptor.html">TypeDescriptor</a> &amp;typeB)</td></tr>
-<tr class="memdesc:gab917d95c03deeee8843aa1bd1286ef3a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether values of the given types can be compared, i.e. whether both are pointers, both are numeric or both are bool.  <br /></td></tr>
+<tr class="memdesc:gab917d95c03deeee8843aa1bd1286ef3a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether values of the given types can be compared, i.e. whether both are compatible pointers, both are numeric or both are bool.  <br /></td></tr>
 <tr class="memitem:ga2205ea1829bea00333032dac335bd002" id="r_ga2205ea1829bea00333032dac335bd002"><td class="memItemLeft">BOND_API bool&#160;</td><td class="memItemRight"><a class="el" href="#ga2205ea1829bea00333032dac335bd002">Bond::AreConvertibleTypes</a> (const <a class="el" href="class_bond_1_1_type_descriptor.html">TypeDescriptor</a> &amp;fromType, const <a class="el" href="class_bond_1_1_type_descriptor.html">TypeDescriptor</a> &amp;toType)</td></tr>
-<tr class="memdesc:ga2205ea1829bea00333032dac335bd002"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether a value of one type can be converted to another, i.e. whether the types are comparable or are the same struct or enum type.  <br /></td></tr>
-<tr class="memitem:ga9ec5d1b3e6c1aced2f271513bfb986e8" id="r_ga9ec5d1b3e6c1aced2f271513bfb986e8"><td class="memItemLeft">BOND_API bool&#160;</td><td class="memItemRight"><a class="el" href="#ga9ec5d1b3e6c1aced2f271513bfb986e8">Bond::AreSameTypes</a> (const <a class="el" href="class_bond_1_1_type_descriptor.html">TypeDescriptor</a> &amp;fromType, const <a class="el" href="class_bond_1_1_type_descriptor.html">TypeDescriptor</a> &amp;toType)</td></tr>
-<tr class="memdesc:ga9ec5d1b3e6c1aced2f271513bfb986e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether two types are the same, recursing through pointers and arrays, where array lengths must also match. The comparison is not symmetric with respect to const: it fails if fromType is const and toType is not, at any level of indirection, but succeeds if only toType is const.  <br /></td></tr>
+<tr class="memdesc:ga2205ea1829bea00333032dac335bd002"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether a value of one type can be converted to another, i.e. whether both are pointers of any type, the types are comparable or they are the same struct or enum type.  <br /></td></tr>
+<tr class="memitem:ga856b406ef03c3f8c4b98de5b390f28d8" id="r_ga856b406ef03c3f8c4b98de5b390f28d8"><td class="memItemLeft">BOND_API bool&#160;</td><td class="memItemRight"><a class="el" href="#ga856b406ef03c3f8c4b98de5b390f28d8">Bond::IsSameTypeAllowingAddedConst</a> (const <a class="el" href="class_bond_1_1_type_descriptor.html">TypeDescriptor</a> &amp;fromType, const <a class="el" href="class_bond_1_1_type_descriptor.html">TypeDescriptor</a> &amp;toType)</td></tr>
+<tr class="memdesc:ga856b406ef03c3f8c4b98de5b390f28d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether two types are the same, recursing through pointers and arrays, where array lengths must also match. The comparison is not symmetric with respect to const: it fails if fromType is const and toType is not, at any level of indirection, but succeeds if only toType is const.  <br /></td></tr>
 <tr class="memitem:gae64962b892e1c157cea1806147a89451" id="r_gae64962b892e1c157cea1806147a89451"><td class="memItemLeft">BOND_API bool&#160;</td><td class="memItemRight"><a class="el" href="#gae64962b892e1c157cea1806147a89451">Bond::AreAssignableTypes</a> (const <a class="el" href="class_bond_1_1_type_descriptor.html">TypeDescriptor</a> &amp;fromType, const <a class="el" href="class_bond_1_1_type_descriptor.html">TypeDescriptor</a> &amp;toType)</td></tr>
 <tr class="memdesc:gae64962b892e1c157cea1806147a89451"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether a value of one type can be assigned to an object of another type.  <br /></td></tr>
 <tr class="memitem:ga9b77a93d5d65bb07fe3fd6e98500e524" id="r_ga9b77a93d5d65bb07fe3fd6e98500e524"><td class="memItemLeft">BOND_API bool&#160;</td><td class="memItemRight"><a class="el" href="#ga9b77a93d5d65bb07fe3fd6e98500e524">Bond::IsLossyConversion</a> (const <a class="el" href="class_bond_1_1_type_and_value.html">TypeAndValue</a> &amp;fromTav, const <a class="el" href="class_bond_1_1_type_descriptor.html">TypeDescriptor</a> &amp;toType)</td></tr>
@@ -263,8 +265,8 @@ Variables</h2></td></tr>
 <tr class="memdesc:gad3e0a091ac58c188f023222e1007e87a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of all keywords representing <a class="el" href="namespace_bond.html">Bond</a> numeric types, namely: <span class="tt">KEY_CHAR</span>, <span class="tt">KEY_UCHAR</span>, <span class="tt">KEY_SHORT</span>, <span class="tt">KEY_USHORT</span>, <span class="tt">KEY_INT</span>, <span class="tt">KEY_UINT</span>, <span class="tt">KEY_LONG</span>, <span class="tt">KEY_ULONG</span>, <span class="tt">KEY_FLOAT</span> and <span class="tt">KEY_DOUBLE</span>.  <br /></td></tr>
 <tr class="memitem:gac034afb363ebf64842c8740e7bce37d0" id="r_gac034afb363ebf64842c8740e7bce37d0"><td class="memItemLeft">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a>&#160;</td><td class="memItemRight"><a class="el" href="#gac034afb363ebf64842c8740e7bce37d0">Bond::VOID_TYPE_SPECIFIERS_TYPESET</a></td></tr>
 <tr class="memdesc:gac034afb363ebf64842c8740e7bce37d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> containing only <span class="tt">KEY_VOID</span>.  <br /></td></tr>
-<tr class="memitem:ga8fabb19815206436eba3c8a1f95608be" id="r_ga8fabb19815206436eba3c8a1f95608be"><td class="memItemLeft">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga8fabb19815206436eba3c8a1f95608be">Bond::TYPE_DESCRIPTORS_TYPESET</a></td></tr>
-<tr class="memdesc:ga8fabb19815206436eba3c8a1f95608be"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of all punctuation token types used to begin a new level of indirection in type descriptors, namely: <span class="tt">OP_STAR</span> and <span class="tt">OBRACKET</span>.  <br /></td></tr>
+<tr class="memitem:ga12f3e4e5de360b6a4920b2677d1774a4" id="r_ga12f3e4e5de360b6a4920b2677d1774a4"><td class="memItemLeft">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga12f3e4e5de360b6a4920b2677d1774a4">Bond::INDIRECTION_TYPESET</a></td></tr>
+<tr class="memdesc:ga12f3e4e5de360b6a4920b2677d1774a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of the punctuation that adds a level of indirection to a type descriptor, making it a pointer or an array, namely: <span class="tt">OP_STAR</span> and <span class="tt">OBRACKET</span>.  <br /></td></tr>
 <tr class="memitem:ga99a01fb17c3441d39cdae99a0ef0276e" id="r_ga99a01fb17c3441d39cdae99a0ef0276e"><td class="memItemLeft">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga99a01fb17c3441d39cdae99a0ef0276e">Bond::MOST32_INTEGER_CONSTANTS_TYPESET</a></td></tr>
 <tr class="memdesc:ga99a01fb17c3441d39cdae99a0ef0276e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of all integral literal constants having at most 32 bits, namely: CONST_CHAR, CONST_INT and CONST_UINT.  <br /></td></tr>
 <tr class="memitem:gafdef1c33258c16da8c92be1f445354f2" id="r_gafdef1c33258c16da8c92be1f445354f2"><td class="memItemLeft">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a>&#160;</td><td class="memItemRight"><a class="el" href="#gafdef1c33258c16da8c92be1f445354f2">Bond::SIGNED_INTEGER_CONSTANTS_TYPESET</a></td></tr>
@@ -274,19 +276,19 @@ Variables</h2></td></tr>
 <tr class="memitem:gafa580a619501826a027aaef1ea17229d" id="r_gafa580a619501826a027aaef1ea17229d"><td class="memItemLeft">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a>&#160;</td><td class="memItemRight"><a class="el" href="#gafa580a619501826a027aaef1ea17229d">Bond::SWITCH_LABELS_TYPESET</a></td></tr>
 <tr class="memdesc:gafa580a619501826a027aaef1ea17229d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of all keywords used for defining case labels in <a class="el" href="namespace_bond.html">Bond</a> switch statements, namely: <span class="tt">KEY_CASE</span> and <span class="tt">KEY_DEFAULT</span>.  <br /></td></tr>
 <tr class="memitem:gac10a4cce4200818c5c010f9db19d5259" id="r_gac10a4cce4200818c5c010f9db19d5259"><td class="memItemLeft">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a>&#160;</td><td class="memItemRight"><a class="el" href="#gac10a4cce4200818c5c010f9db19d5259">Bond::ASSIGNMENT_OPERATORS_TYPESET</a></td></tr>
-<tr class="memdesc:gac10a4cce4200818c5c010f9db19d5259"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of all <a class="el" href="namespace_bond.html">Bond</a> assignment operators, namely: <span class="tt">ASSIGN</span>, <span class="tt">ASSIGN_LEFT</span>, <span class="tt">ASSIGN_RIGHT</span>, <span class="tt">ASSIGN_PLUS</span>, <span class="tt">ASSIGN_MINUS</span>, <span class="tt">ASSIGN_MULT</span>, <span class="tt">ASSIGN_DIV</span>, <span class="tt">ASSIGN_MOD</span>, <span class="tt">ASSIGN_AND</span>, <span class="tt">ASSIGN_OR</span> and <span class="tt">ASSIGN_XOR</span>.  <br /></td></tr>
+<tr class="memdesc:gac10a4cce4200818c5c010f9db19d5259"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of all <a class="el" href="namespace_bond.html">Bond</a> assignment operators, namely: <span class="tt">ASSIGN</span>, <span class="tt">ASSIGN_SHIFT_LEFT</span>, <span class="tt">ASSIGN_SHIFT_RIGHT</span>, <span class="tt">ASSIGN_PLUS</span>, <span class="tt">ASSIGN_MINUS</span>, <span class="tt">ASSIGN_MULT</span>, <span class="tt">ASSIGN_DIV</span>, <span class="tt">ASSIGN_MOD</span>, <span class="tt">ASSIGN_BIT_AND</span>, <span class="tt">ASSIGN_BIT_OR</span> and <span class="tt">ASSIGN_BIT_XOR</span>.  <br /></td></tr>
 <tr class="memitem:gad541e511d832505eef7bedaba30f73fb" id="r_gad541e511d832505eef7bedaba30f73fb"><td class="memItemLeft">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a>&#160;</td><td class="memItemRight"><a class="el" href="#gad541e511d832505eef7bedaba30f73fb">Bond::EQUALITY_OPERATORS_TYPESET</a></td></tr>
 <tr class="memdesc:gad541e511d832505eef7bedaba30f73fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of all <a class="el" href="namespace_bond.html">Bond</a> equality operators, namely: <span class="tt">OP_EQUAL</span>, <span class="tt">OP_NOT_EQUAL</span>.  <br /></td></tr>
 <tr class="memitem:gaf85c1f66f0962ddf998316bb5015f97a" id="r_gaf85c1f66f0962ddf998316bb5015f97a"><td class="memItemLeft">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a>&#160;</td><td class="memItemRight"><a class="el" href="#gaf85c1f66f0962ddf998316bb5015f97a">Bond::RELATIONAL_OPERATORS_TYPESET</a></td></tr>
 <tr class="memdesc:gaf85c1f66f0962ddf998316bb5015f97a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of all <a class="el" href="namespace_bond.html">Bond</a> relational operators, namely: <span class="tt">OP_LT</span>, <span class="tt">OP_LTE</span>, <span class="tt">OP_GT</span> and <span class="tt">OP_GTE</span>.  <br /></td></tr>
 <tr class="memitem:ga835cb2cfeb98049c0a3724b48fee7b9a" id="r_ga835cb2cfeb98049c0a3724b48fee7b9a"><td class="memItemLeft">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga835cb2cfeb98049c0a3724b48fee7b9a">Bond::SHIFT_OPERATORS_TYPESET</a></td></tr>
-<tr class="memdesc:ga835cb2cfeb98049c0a3724b48fee7b9a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of all <a class="el" href="namespace_bond.html">Bond</a> shift operators, namely: <span class="tt">OP_LEFT</span> and <span class="tt">OP_RIGHT</span>.  <br /></td></tr>
+<tr class="memdesc:ga835cb2cfeb98049c0a3724b48fee7b9a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of all <a class="el" href="namespace_bond.html">Bond</a> shift operators, namely: <span class="tt">OP_SHIFT_LEFT</span> and <span class="tt">OP_SHIFT_RIGHT</span>.  <br /></td></tr>
 <tr class="memitem:gaa58715111f4ea9fc057bb7889dc2fa47" id="r_gaa58715111f4ea9fc057bb7889dc2fa47"><td class="memItemLeft">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a>&#160;</td><td class="memItemRight"><a class="el" href="#gaa58715111f4ea9fc057bb7889dc2fa47">Bond::ADDITIVE_OPERATORS_TYPESET</a></td></tr>
 <tr class="memdesc:gaa58715111f4ea9fc057bb7889dc2fa47"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of all <a class="el" href="namespace_bond.html">Bond</a> additive arithmetic operators, namely: <span class="tt">OP_PLUS</span> and <span class="tt">OP_MINUS</span>.  <br /></td></tr>
 <tr class="memitem:ga4757669ab8afd01d451ede6106483af9" id="r_ga4757669ab8afd01d451ede6106483af9"><td class="memItemLeft">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga4757669ab8afd01d451ede6106483af9">Bond::MULTIPLICATIVE_OPERATORS_TYPESET</a></td></tr>
 <tr class="memdesc:ga4757669ab8afd01d451ede6106483af9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of all <a class="el" href="namespace_bond.html">Bond</a> multiplicative arithmetic operators, namely: <span class="tt">OP_STAR</span>, <span class="tt">OP_DIV</span> and <span class="tt">OP_MOD</span>.  <br /></td></tr>
 <tr class="memitem:ga495a3c34417b5a408726b8fcf5806f14" id="r_ga495a3c34417b5a408726b8fcf5806f14"><td class="memItemLeft">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga495a3c34417b5a408726b8fcf5806f14">Bond::UNARY_OPERATORS_TYPESET</a></td></tr>
-<tr class="memdesc:ga495a3c34417b5a408726b8fcf5806f14"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of all <a class="el" href="namespace_bond.html">Bond</a> prefix unary operators, namely: <span class="tt">OP_PLUS</span>, <span class="tt">OP_MINUS</span>, <span class="tt">OP_STAR</span>, <span class="tt">OP_INC</span>, <span class="tt">OP_DEC</span>, <span class="tt">OP_NOT</span>, <span class="tt">OP_AMP</span> and <span class="tt">OP_BIT_NOT</span>.  <br /></td></tr>
+<tr class="memdesc:ga495a3c34417b5a408726b8fcf5806f14"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of all <a class="el" href="namespace_bond.html">Bond</a> prefix unary operators, namely: <span class="tt">OP_PLUS</span>, <span class="tt">OP_MINUS</span>, <span class="tt">OP_STAR</span>, <span class="tt">OP_INC</span>, <span class="tt">OP_DEC</span>, <span class="tt">OP_LOGICAL_NOT</span>, <span class="tt">OP_AMP</span> and <span class="tt">OP_BIT_NOT</span>.  <br /></td></tr>
 <tr class="memitem:gaff1d5f33d75434910e5954597d89cd0d" id="r_gaff1d5f33d75434910e5954597d89cd0d"><td class="memItemLeft">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a>&#160;</td><td class="memItemRight"><a class="el" href="#gaff1d5f33d75434910e5954597d89cd0d">Bond::POSTFIX_OPERATORS_TYPESET</a></td></tr>
 <tr class="memdesc:gaff1d5f33d75434910e5954597d89cd0d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of all <a class="el" href="namespace_bond.html">Bond</a> postfix unary operators, namely: <span class="tt">OP_INC</span>, <span class="tt">OP_DEC</span>, <span class="tt">OP_ARROW</span>, <span class="tt">OPAREN</span>, <span class="tt">OBRACKET</span> and <span class="tt">PERIOD</span>.  <br /></td></tr>
 <tr class="memitem:ga3c03eb7776386d9458d59f2d1c4b8637" id="r_ga3c03eb7776386d9458d59f2d1c4b8637"><td class="memItemLeft">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga3c03eb7776386d9458d59f2d1c4b8637">Bond::PROPERTYOF_OPERATORS_TYPESET</a></td></tr>
@@ -295,24 +297,24 @@ Variables</h2></td></tr>
 <tr class="memdesc:gac9097ae621d189d5d7396de78b86dd75"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of all <a class="el" href="namespace_bond.html">Bond</a> constant literals, namely: <span class="tt">CONST_BOOL</span>, <span class="tt">CONST_CHAR</span>, <span class="tt">CONST_INT</span>, <span class="tt">CONST_UINT</span>, <span class="tt">CONST_LONG</span>, <span class="tt">CONST_ULONG</span>, <span class="tt">CONST_FLOAT</span>, <span class="tt">CONST_DOUBLE</span>, <span class="tt">CONST_STRING</span> and <span class="tt">CONST_NULL</span>.  <br /></td></tr>
 <tr class="memitem:ga5b591a75b4e9afb949e73d231f5e959e" id="r_ga5b591a75b4e9afb949e73d231f5e959e"><td class="memItemLeft">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga5b591a75b4e9afb949e73d231f5e959e">Bond::BLOCK_DELIMITERS_TYPESET</a></td></tr>
 <tr class="memdesc:ga5b591a75b4e9afb949e73d231f5e959e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of tokens delimiting the end of a block of <a class="el" href="namespace_bond.html">Bond</a> source, namely: <span class="tt">CBRACE</span> and <span class="tt">END</span>.  <br /></td></tr>
-<tr class="memitem:ga0c8c266f57642fc814d2da83d908d7e0" id="r_ga0c8c266f57642fc814d2da83d908d7e0"><td class="memItemLeft">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga0c8c266f57642fc814d2da83d908d7e0">Bond::DECLARATION_DELIMITERS_TYPESET</a></td></tr>
-<tr class="memdesc:ga0c8c266f57642fc814d2da83d908d7e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of tokens delimiting the end of <a class="el" href="namespace_bond.html">Bond</a> declarations, namely: <span class="tt">KEY_ENUM</span>, <span class="tt">KEY_NAMESPACE</span>, <span class="tt">KEY_NATIVE</span>, <span class="tt">KEY_STRUCT</span>, <span class="tt">CBRACE</span>, <span class="tt">SEMICOLON</span>, and <span class="tt">END</span>.  <br /></td></tr>
-<tr class="memitem:ga8b33c027b8576f8aa6b4842257fe2a34" id="r_ga8b33c027b8576f8aa6b4842257fe2a34"><td class="memItemLeft">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga8b33c027b8576f8aa6b4842257fe2a34">Bond::INCLUDE_AND_DECLARATION_DELIMITERS_TYPESET</a></td></tr>
-<tr class="memdesc:ga8b33c027b8576f8aa6b4842257fe2a34"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of tokens delimiting the end of <a class="el" href="namespace_bond.html">Bond</a> declarations and includes, namely: <span class="tt">KEY_ENUM</span>, <span class="tt">KEY_INCLUDE</span>, <span class="tt">KEY_NAMESPACE</span>, <span class="tt">KEY_NATIVE</span>, <span class="tt">KEY_STRUCT</span>, <span class="tt">CBRACE</span>, <span class="tt">SEMICOLON</span>, and <span class="tt">END</span>.  <br /></td></tr>
+<tr class="memitem:ga1e97691874e9326415ba5971687479e5" id="r_ga1e97691874e9326415ba5971687479e5"><td class="memItemLeft">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga1e97691874e9326415ba5971687479e5">Bond::DECLARATION_RECOVERY_TYPESET</a></td></tr>
+<tr class="memdesc:ga1e97691874e9326415ba5971687479e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of tokens to which the <a class="el" href="class_bond_1_1_parser.html" title="A parser for the Bond scripting language.">Parser</a> skips to recover from a syntax error in a declaration, namely: <span class="tt">KEY_ENUM</span>, <span class="tt">KEY_NAMESPACE</span>, <span class="tt">KEY_NATIVE</span>, <span class="tt">KEY_STRUCT</span>, <span class="tt">CBRACE</span>, <span class="tt">SEMICOLON</span>, and <span class="tt">END</span>.  <br /></td></tr>
+<tr class="memitem:ga0d632b22ef0c77d21a94d21380ef9203" id="r_ga0d632b22ef0c77d21a94d21380ef9203"><td class="memItemLeft">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga0d632b22ef0c77d21a94d21380ef9203">Bond::INCLUDE_AND_DECLARATION_RECOVERY_TYPESET</a></td></tr>
+<tr class="memdesc:ga0d632b22ef0c77d21a94d21380ef9203"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of tokens to which the <a class="el" href="class_bond_1_1_parser.html" title="A parser for the Bond scripting language.">Parser</a> skips to recover from a syntax error in an include directive or a declaration that may be followed by include directives, namely: <span class="tt">KEY_ENUM</span>, <span class="tt">KEY_INCLUDE</span>, <span class="tt">KEY_NAMESPACE</span>, <span class="tt">KEY_NATIVE</span>, <span class="tt">KEY_STRUCT</span>, <span class="tt">CBRACE</span>, <span class="tt">SEMICOLON</span>, and <span class="tt">END</span>.  <br /></td></tr>
 <tr class="memitem:ga2571b2e14f2c4a0dc6237e6a90bb4442" id="r_ga2571b2e14f2c4a0dc6237e6a90bb4442"><td class="memItemLeft">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga2571b2e14f2c4a0dc6237e6a90bb4442">Bond::ENUM_DELIMITERS_TYPESET</a></td></tr>
 <tr class="memdesc:ga2571b2e14f2c4a0dc6237e6a90bb4442"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of tokens delimiting the end of <a class="el" href="namespace_bond.html">Bond</a> enum declarations, namely: <span class="tt">CBRACE</span>, <span class="tt">SEMICOLON</span>, and <span class="tt">END</span>.  <br /></td></tr>
-<tr class="memitem:ga32aba9be8d453f662809880b49129d0e" id="r_ga32aba9be8d453f662809880b49129d0e"><td class="memItemLeft">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga32aba9be8d453f662809880b49129d0e">Bond::ENUMERATOR_DELIMITERS_TYPESET</a></td></tr>
-<tr class="memdesc:ga32aba9be8d453f662809880b49129d0e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of tokens delimiting the end of <a class="el" href="namespace_bond.html">Bond</a> enumerator declarations, namely: <span class="tt">CBRACE</span>, <span class="tt">SEMICOLON</span>, and <span class="tt">COMMA</span>.  <br /></td></tr>
-<tr class="memitem:ga329d404de8f0bd492addf61522856870" id="r_ga329d404de8f0bd492addf61522856870"><td class="memItemLeft">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga329d404de8f0bd492addf61522856870">Bond::STRUCT_MEMBER_DELIMITERS_TYPESET</a></td></tr>
-<tr class="memdesc:ga329d404de8f0bd492addf61522856870"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of tokens delimiting the end of <a class="el" href="namespace_bond.html">Bond</a> struct member declarations, namely: <span class="tt">CBRACE</span> and <span class="tt">SEMICOLON</span>.  <br /></td></tr>
-<tr class="memitem:ga2e7fed3e527a119f6333645c99c58ca6" id="r_ga2e7fed3e527a119f6333645c99c58ca6"><td class="memItemLeft">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga2e7fed3e527a119f6333645c99c58ca6">Bond::INITIALIZER_DELIMITERS_TYPESET</a></td></tr>
-<tr class="memdesc:ga2e7fed3e527a119f6333645c99c58ca6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of tokens delimiting the end of <a class="el" href="namespace_bond.html">Bond</a> initializers, namely: <span class="tt">CBRACE</span>, <span class="tt">OBRACE</span> and <span class="tt">COMMA</span>.  <br /></td></tr>
+<tr class="memitem:ga7ee257faeb9bea79c84ab90428b75563" id="r_ga7ee257faeb9bea79c84ab90428b75563"><td class="memItemLeft">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga7ee257faeb9bea79c84ab90428b75563">Bond::ENUMERATOR_RECOVERY_TYPESET</a></td></tr>
+<tr class="memdesc:ga7ee257faeb9bea79c84ab90428b75563"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of tokens to which the <a class="el" href="class_bond_1_1_parser.html" title="A parser for the Bond scripting language.">Parser</a> skips to recover from a syntax error in an enumerator, namely: <span class="tt">CBRACE</span>, <span class="tt">SEMICOLON</span>, and <span class="tt">COMMA</span>.  <br /></td></tr>
+<tr class="memitem:ga6fb7060924829da0dcc2963125d30d90" id="r_ga6fb7060924829da0dcc2963125d30d90"><td class="memItemLeft">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga6fb7060924829da0dcc2963125d30d90">Bond::STRUCT_MEMBER_RECOVERY_TYPESET</a></td></tr>
+<tr class="memdesc:ga6fb7060924829da0dcc2963125d30d90"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of tokens to which the <a class="el" href="class_bond_1_1_parser.html" title="A parser for the Bond scripting language.">Parser</a> skips to recover from a syntax error in a struct member declaration, namely: <span class="tt">CBRACE</span> and <span class="tt">SEMICOLON</span>.  <br /></td></tr>
+<tr class="memitem:gaaec2e14630bdf7e7172f1074a3e92e9f" id="r_gaaec2e14630bdf7e7172f1074a3e92e9f"><td class="memItemLeft">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a>&#160;</td><td class="memItemRight"><a class="el" href="#gaaec2e14630bdf7e7172f1074a3e92e9f">Bond::INITIALIZER_RECOVERY_TYPESET</a></td></tr>
+<tr class="memdesc:gaaec2e14630bdf7e7172f1074a3e92e9f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of tokens to which the <a class="el" href="class_bond_1_1_parser.html" title="A parser for the Bond scripting language.">Parser</a> skips to recover from a syntax error in an initializer, namely: <span class="tt">CBRACE</span>, <span class="tt">OBRACE</span> and <span class="tt">COMMA</span>.  <br /></td></tr>
 <tr class="memitem:gad4ca7228f417c7c8c45bdcc5031c0328" id="r_gad4ca7228f417c7c8c45bdcc5031c0328"><td class="memItemLeft">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a>&#160;</td><td class="memItemRight"><a class="el" href="#gad4ca7228f417c7c8c45bdcc5031c0328">Bond::SWITCH_SECTION_DELIMITERS_TYPESET</a></td></tr>
 <tr class="memdesc:gad4ca7228f417c7c8c45bdcc5031c0328"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of tokens delimiting the end of <a class="el" href="namespace_bond.html">Bond</a> switch statement sections, namely: <span class="tt">KEY_CASE</span>, <span class="tt">KEY_DEFAULT</span>, <span class="tt">CBRACE</span> and <span class="tt">END</span>.  <br /></td></tr>
-<tr class="memitem:gaa2cc6a55258061709921277fa7ea4e9c" id="r_gaa2cc6a55258061709921277fa7ea4e9c"><td class="memItemLeft">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a>&#160;</td><td class="memItemRight"><a class="el" href="#gaa2cc6a55258061709921277fa7ea4e9c">Bond::STATEMENT_DELIMITERS_TYPESET</a></td></tr>
-<tr class="memdesc:gaa2cc6a55258061709921277fa7ea4e9c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of tokens delimiting the end of <a class="el" href="namespace_bond.html">Bond</a> statements, namely: <span class="tt">KEY_BREAK</span>, <span class="tt">KEY_CASE</span>, <span class="tt">KEY_CONTINUE</span>, <span class="tt">KEY_DEFAULT</span>, <span class="tt">KEY_DO</span>, <span class="tt">KEY_IF</span>, <span class="tt">KEY_FOR</span>, <span class="tt">KEY_RETURN</span>, <span class="tt">KEY_SWITCH</span>, <span class="tt">KEY_USING</span>, <span class="tt">KEY_WHILE</span>, <span class="tt">OBRACE</span>, <span class="tt">CBRACE</span> and <span class="tt">SEMICOLON</span>.  <br /></td></tr>
-<tr class="memitem:ga94f90737495d62a65bbb37819b0a24c7" id="r_ga94f90737495d62a65bbb37819b0a24c7"><td class="memItemLeft">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga94f90737495d62a65bbb37819b0a24c7">Bond::LABEL_DELIMITERS_TYPESET</a></td></tr>
-<tr class="memdesc:ga94f90737495d62a65bbb37819b0a24c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of tokens delimiting the end of <a class="el" href="namespace_bond.html">Bond</a> switch labels, namely: <span class="tt">KEY_BREAK</span>, <span class="tt">KEY_CASE</span>, <span class="tt">KEY_CONTINUE</span>, <span class="tt">KEY_DEFAULT</span>, <span class="tt">KEY_DO</span>, <span class="tt">KEY_IF</span>, <span class="tt">KEY_FOR</span>, <span class="tt">KEY_RETURN</span>, <span class="tt">KEY_SWITCH</span>, <span class="tt">KEY_USING</span>, <span class="tt">KEY_WHILE</span>, <span class="tt">OBRACE</span>, <span class="tt">CBRACE</span>, <span class="tt">SEMICOLON</span> and <span class="tt">COLON</span>.  <br /></td></tr>
+<tr class="memitem:ga057cd8af7dbde9e7b2fee81b50e74685" id="r_ga057cd8af7dbde9e7b2fee81b50e74685"><td class="memItemLeft">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga057cd8af7dbde9e7b2fee81b50e74685">Bond::STATEMENT_RECOVERY_TYPESET</a></td></tr>
+<tr class="memdesc:ga057cd8af7dbde9e7b2fee81b50e74685"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of tokens to which the <a class="el" href="class_bond_1_1_parser.html" title="A parser for the Bond scripting language.">Parser</a> skips to recover from a syntax error in a statement, namely: <span class="tt">KEY_BREAK</span>, <span class="tt">KEY_CASE</span>, <span class="tt">KEY_CONTINUE</span>, <span class="tt">KEY_DEFAULT</span>, <span class="tt">KEY_DO</span>, <span class="tt">KEY_IF</span>, <span class="tt">KEY_FOR</span>, <span class="tt">KEY_RETURN</span>, <span class="tt">KEY_SWITCH</span>, <span class="tt">KEY_USING</span>, <span class="tt">KEY_WHILE</span>, <span class="tt">OBRACE</span>, <span class="tt">CBRACE</span> and <span class="tt">SEMICOLON</span>.  <br /></td></tr>
+<tr class="memitem:ga92d9c95bd8e126a5dd8df791b8966ac3" id="r_ga92d9c95bd8e126a5dd8df791b8966ac3"><td class="memItemLeft">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga92d9c95bd8e126a5dd8df791b8966ac3">Bond::LABEL_RECOVERY_TYPESET</a></td></tr>
+<tr class="memdesc:ga92d9c95bd8e126a5dd8df791b8966ac3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of tokens to which the <a class="el" href="class_bond_1_1_parser.html" title="A parser for the Bond scripting language.">Parser</a> skips to recover from a syntax error in a switch label, namely: <span class="tt">KEY_BREAK</span>, <span class="tt">KEY_CASE</span>, <span class="tt">KEY_CONTINUE</span>, <span class="tt">KEY_DEFAULT</span>, <span class="tt">KEY_DO</span>, <span class="tt">KEY_IF</span>, <span class="tt">KEY_FOR</span>, <span class="tt">KEY_RETURN</span>, <span class="tt">KEY_SWITCH</span>, <span class="tt">KEY_USING</span>, <span class="tt">KEY_WHILE</span>, <span class="tt">OBRACE</span>, <span class="tt">CBRACE</span>, <span class="tt">SEMICOLON</span> and <span class="tt">COLON</span>.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>These classes form the parts of the <a class="el" href="namespace_bond.html">Bond</a> compiler. </p>
@@ -447,7 +449,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Returns whether a value of one type can be assigned to an object of another type. </p>
-<p>The destination type must be assignable, i.e. a non-const lvalue that is not an array. Pointers can be assigned if the source is null or a void pointer, if the destination is a void pointer, or if they point to the same type. Values can be assigned if their types are convertible. </p>
+<p>The destination type must be assignable, i.e. a non-const lvalue that is not an array. Pointers can be assigned if the source is null, if either is a void pointer and the conversion does not remove const from the pointee, or if they point to the same type. Values can be assigned if their types are convertible. </p>
 
 </div>
 </div>
@@ -470,7 +472,30 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Returns whether values of the given types can be compared, i.e. whether both are pointers, both are numeric or both are bool. </p>
+<p>Returns whether values of the given types can be compared, i.e. whether both are compatible pointers, both are numeric or both are bool. </p>
+
+</div>
+</div>
+<a id="ga918a6cb0472383c886dc36584af0126d" name="ga918a6cb0472383c886dc36584af0126d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga918a6cb0472383c886dc36584af0126d">&#9670;&#160;</a></span>AreCompatiblePointerTypes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">BOND_API bool Bond::AreCompatiblePointerTypes </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="class_bond_1_1_type_descriptor.html">TypeDescriptor</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>typeA</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="class_bond_1_1_type_descriptor.html">TypeDescriptor</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>typeB</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns whether two pointer types can be combined by a comparison, a subtraction or the ternary operator, i.e. whether either is null or a void pointer, or whether they point to the same type, ignoring whether the pointees themselves are const. </p>
 
 </div>
 </div>
@@ -493,30 +518,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Returns whether a value of one type can be converted to another, i.e. whether the types are comparable or are the same struct or enum type. </p>
-
-</div>
-</div>
-<a id="ga9ec5d1b3e6c1aced2f271513bfb986e8" name="ga9ec5d1b3e6c1aced2f271513bfb986e8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga9ec5d1b3e6c1aced2f271513bfb986e8">&#9670;&#160;</a></span>AreSameTypes()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">BOND_API bool Bond::AreSameTypes </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="class_bond_1_1_type_descriptor.html">TypeDescriptor</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>fromType</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const <a class="el" href="class_bond_1_1_type_descriptor.html">TypeDescriptor</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>toType</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Returns whether two types are the same, recursing through pointers and arrays, where array lengths must also match. The comparison is not symmetric with respect to const: it fails if fromType is const and toType is not, at any level of indirection, but succeeds if only toType is const. </p>
+<p>Returns whether a value of one type can be converted to another, i.e. whether both are pointers of any type, the types are comparable or they are the same struct or enum type. </p>
 
 </div>
 </div>
@@ -660,14 +662,14 @@ template&lt;typename T&gt; </div>
 
 </div>
 </div>
-<a id="ga6c476056c4b9b77d7bfa12327a0f3fc7" name="ga6c476056c4b9b77d7bfa12327a0f3fc7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga6c476056c4b9b77d7bfa12327a0f3fc7">&#9670;&#160;</a></span>GetLength()</h2>
+<a id="ga6ce54d52cee54698f186ac89e9445382" name="ga6ce54d52cee54698f186ac89e9445382"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6ce54d52cee54698f186ac89e9445382">&#9670;&#160;</a></span>GetListLength()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">BOND_API uint32_t Bond::GetLength </td>
+          <td class="memname">BOND_API uint32_t Bond::GetListLength </td>
           <td>(</td>
           <td class="paramtype">const <a class="el" href="class_bond_1_1_list_parse_node.html">ListParseNode</a> *</td>          <td class="paramname"><span class="paramname"><em>list</em></span></td><td>)</td>
           <td></td>
@@ -685,8 +687,8 @@ template&lt;typename T&gt; </div>
 
 </div>
 </div>
-<a id="ga81794b45fe74e0f670f3a4f05e8f9903" name="ga81794b45fe74e0f670f3a4f05e8f9903"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga81794b45fe74e0f670f3a4f05e8f9903">&#9670;&#160;</a></span>InsertNode()</h2>
+<a id="ga3b76b62ea94a28ea384b2f8d70633e8f" name="ga3b76b62ea94a28ea384b2f8d70633e8f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3b76b62ea94a28ea384b2f8d70633e8f">&#9670;&#160;</a></span>InsertNodeSorted()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -694,7 +696,7 @@ template&lt;typename T&gt; </div>
 template&lt;typename NodeType, typename Comparator&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">NodeType * Bond::InsertNode </td>
+          <td class="memname">NodeType * Bond::InsertNodeSorted </td>
           <td>(</td>
           <td class="paramtype">NodeType *</td>          <td class="paramname"><span class="paramname"><em>head</em></span>, </td>
         </tr>
@@ -770,6 +772,29 @@ template&lt;typename NodeType, typename Comparator&gt; </div>
 </div><div class="memdoc">
 
 <p>Returns whether the given <a class="el" href="class_bond_1_1_token.html" title="A token describing a syntactic unit of the Bond scripting language (e.g. keywords,...">Token</a> is a signed integer constant literal whose value is negative. </p>
+
+</div>
+</div>
+<a id="ga856b406ef03c3f8c4b98de5b390f28d8" name="ga856b406ef03c3f8c4b98de5b390f28d8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga856b406ef03c3f8c4b98de5b390f28d8">&#9670;&#160;</a></span>IsSameTypeAllowingAddedConst()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">BOND_API bool Bond::IsSameTypeAllowingAddedConst </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="class_bond_1_1_type_descriptor.html">TypeDescriptor</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>fromType</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="class_bond_1_1_type_descriptor.html">TypeDescriptor</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>toType</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns whether two types are the same, recursing through pointers and arrays, where array lengths must also match. The comparison is not symmetric with respect to const: it fails if fromType is const and toType is not, at any level of indirection, but succeeds if only toType is const. </p>
 
 </div>
 </div>
@@ -895,7 +920,7 @@ template&lt;typename NodeType&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of all <a class="el" href="namespace_bond.html">Bond</a> assignment operators, namely: <span class="tt">ASSIGN</span>, <span class="tt">ASSIGN_LEFT</span>, <span class="tt">ASSIGN_RIGHT</span>, <span class="tt">ASSIGN_PLUS</span>, <span class="tt">ASSIGN_MINUS</span>, <span class="tt">ASSIGN_MULT</span>, <span class="tt">ASSIGN_DIV</span>, <span class="tt">ASSIGN_MOD</span>, <span class="tt">ASSIGN_AND</span>, <span class="tt">ASSIGN_OR</span> and <span class="tt">ASSIGN_XOR</span>. </p>
+<p>Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of all <a class="el" href="namespace_bond.html">Bond</a> assignment operators, namely: <span class="tt">ASSIGN</span>, <span class="tt">ASSIGN_SHIFT_LEFT</span>, <span class="tt">ASSIGN_SHIFT_RIGHT</span>, <span class="tt">ASSIGN_PLUS</span>, <span class="tt">ASSIGN_MINUS</span>, <span class="tt">ASSIGN_MULT</span>, <span class="tt">ASSIGN_DIV</span>, <span class="tt">ASSIGN_MOD</span>, <span class="tt">ASSIGN_BIT_AND</span>, <span class="tt">ASSIGN_BIT_OR</span> and <span class="tt">ASSIGN_BIT_XOR</span>. </p>
 
 </div>
 </div>
@@ -1043,8 +1068,8 @@ template&lt;typename NodeType&gt; </div>
 
 </div>
 </div>
-<a id="ga0c8c266f57642fc814d2da83d908d7e0" name="ga0c8c266f57642fc814d2da83d908d7e0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga0c8c266f57642fc814d2da83d908d7e0">&#9670;&#160;</a></span>DECLARATION_DELIMITERS_TYPESET</h2>
+<a id="ga1e97691874e9326415ba5971687479e5" name="ga1e97691874e9326415ba5971687479e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1e97691874e9326415ba5971687479e5">&#9670;&#160;</a></span>DECLARATION_RECOVERY_TYPESET</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1053,7 +1078,7 @@ template&lt;typename NodeType&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a> Bond::DECLARATION_DELIMITERS_TYPESET</td>
+          <td class="memname">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a> Bond::DECLARATION_RECOVERY_TYPESET</td>
         </tr>
       </table>
   </td>
@@ -1063,7 +1088,8 @@ template&lt;typename NodeType&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of tokens delimiting the end of <a class="el" href="namespace_bond.html">Bond</a> declarations, namely: <span class="tt">KEY_ENUM</span>, <span class="tt">KEY_NAMESPACE</span>, <span class="tt">KEY_NATIVE</span>, <span class="tt">KEY_STRUCT</span>, <span class="tt">CBRACE</span>, <span class="tt">SEMICOLON</span>, and <span class="tt">END</span>. </p>
+<p>Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of tokens to which the <a class="el" href="class_bond_1_1_parser.html" title="A parser for the Bond scripting language.">Parser</a> skips to recover from a syntax error in a declaration, namely: <span class="tt">KEY_ENUM</span>, <span class="tt">KEY_NAMESPACE</span>, <span class="tt">KEY_NATIVE</span>, <span class="tt">KEY_STRUCT</span>, <span class="tt">CBRACE</span>, <span class="tt">SEMICOLON</span>, and <span class="tt">END</span>. </p>
+<p>Like the other *_RECOVERY_TYPESETs, it contains tokens that end the erroneous construct and tokens that begin the next one. </p>
 
 </div>
 </div>
@@ -1115,8 +1141,8 @@ template&lt;typename NodeType&gt; </div>
 
 </div>
 </div>
-<a id="ga32aba9be8d453f662809880b49129d0e" name="ga32aba9be8d453f662809880b49129d0e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga32aba9be8d453f662809880b49129d0e">&#9670;&#160;</a></span>ENUMERATOR_DELIMITERS_TYPESET</h2>
+<a id="ga7ee257faeb9bea79c84ab90428b75563" name="ga7ee257faeb9bea79c84ab90428b75563"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7ee257faeb9bea79c84ab90428b75563">&#9670;&#160;</a></span>ENUMERATOR_RECOVERY_TYPESET</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1125,7 +1151,7 @@ template&lt;typename NodeType&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a> Bond::ENUMERATOR_DELIMITERS_TYPESET</td>
+          <td class="memname">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a> Bond::ENUMERATOR_RECOVERY_TYPESET</td>
         </tr>
       </table>
   </td>
@@ -1135,7 +1161,7 @@ template&lt;typename NodeType&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of tokens delimiting the end of <a class="el" href="namespace_bond.html">Bond</a> enumerator declarations, namely: <span class="tt">CBRACE</span>, <span class="tt">SEMICOLON</span>, and <span class="tt">COMMA</span>. </p>
+<p>Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of tokens to which the <a class="el" href="class_bond_1_1_parser.html" title="A parser for the Bond scripting language.">Parser</a> skips to recover from a syntax error in an enumerator, namely: <span class="tt">CBRACE</span>, <span class="tt">SEMICOLON</span>, and <span class="tt">COMMA</span>. </p>
 
 </div>
 </div>
@@ -1187,8 +1213,8 @@ template&lt;typename NodeType&gt; </div>
 
 </div>
 </div>
-<a id="ga8b33c027b8576f8aa6b4842257fe2a34" name="ga8b33c027b8576f8aa6b4842257fe2a34"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga8b33c027b8576f8aa6b4842257fe2a34">&#9670;&#160;</a></span>INCLUDE_AND_DECLARATION_DELIMITERS_TYPESET</h2>
+<a id="ga0d632b22ef0c77d21a94d21380ef9203" name="ga0d632b22ef0c77d21a94d21380ef9203"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0d632b22ef0c77d21a94d21380ef9203">&#9670;&#160;</a></span>INCLUDE_AND_DECLARATION_RECOVERY_TYPESET</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1197,7 +1223,7 @@ template&lt;typename NodeType&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a> Bond::INCLUDE_AND_DECLARATION_DELIMITERS_TYPESET</td>
+          <td class="memname">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a> Bond::INCLUDE_AND_DECLARATION_RECOVERY_TYPESET</td>
         </tr>
       </table>
   </td>
@@ -1207,12 +1233,12 @@ template&lt;typename NodeType&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of tokens delimiting the end of <a class="el" href="namespace_bond.html">Bond</a> declarations and includes, namely: <span class="tt">KEY_ENUM</span>, <span class="tt">KEY_INCLUDE</span>, <span class="tt">KEY_NAMESPACE</span>, <span class="tt">KEY_NATIVE</span>, <span class="tt">KEY_STRUCT</span>, <span class="tt">CBRACE</span>, <span class="tt">SEMICOLON</span>, and <span class="tt">END</span>. </p>
+<p>Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of tokens to which the <a class="el" href="class_bond_1_1_parser.html" title="A parser for the Bond scripting language.">Parser</a> skips to recover from a syntax error in an include directive or a declaration that may be followed by include directives, namely: <span class="tt">KEY_ENUM</span>, <span class="tt">KEY_INCLUDE</span>, <span class="tt">KEY_NAMESPACE</span>, <span class="tt">KEY_NATIVE</span>, <span class="tt">KEY_STRUCT</span>, <span class="tt">CBRACE</span>, <span class="tt">SEMICOLON</span>, and <span class="tt">END</span>. </p>
 
 </div>
 </div>
-<a id="ga2e7fed3e527a119f6333645c99c58ca6" name="ga2e7fed3e527a119f6333645c99c58ca6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga2e7fed3e527a119f6333645c99c58ca6">&#9670;&#160;</a></span>INITIALIZER_DELIMITERS_TYPESET</h2>
+<a id="ga12f3e4e5de360b6a4920b2677d1774a4" name="ga12f3e4e5de360b6a4920b2677d1774a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga12f3e4e5de360b6a4920b2677d1774a4">&#9670;&#160;</a></span>INDIRECTION_TYPESET</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1221,7 +1247,7 @@ template&lt;typename NodeType&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a> Bond::INITIALIZER_DELIMITERS_TYPESET</td>
+          <td class="memname">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a> Bond::INDIRECTION_TYPESET</td>
         </tr>
       </table>
   </td>
@@ -1231,7 +1257,31 @@ template&lt;typename NodeType&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of tokens delimiting the end of <a class="el" href="namespace_bond.html">Bond</a> initializers, namely: <span class="tt">CBRACE</span>, <span class="tt">OBRACE</span> and <span class="tt">COMMA</span>. </p>
+<p>Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of the punctuation that adds a level of indirection to a type descriptor, making it a pointer or an array, namely: <span class="tt">OP_STAR</span> and <span class="tt">OBRACKET</span>. </p>
+
+</div>
+</div>
+<a id="gaaec2e14630bdf7e7172f1074a3e92e9f" name="gaaec2e14630bdf7e7172f1074a3e92e9f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaaec2e14630bdf7e7172f1074a3e92e9f">&#9670;&#160;</a></span>INITIALIZER_RECOVERY_TYPESET</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a> Bond::INITIALIZER_RECOVERY_TYPESET</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel extern">extern</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of tokens to which the <a class="el" href="class_bond_1_1_parser.html" title="A parser for the Bond scripting language.">Parser</a> skips to recover from a syntax error in an initializer, namely: <span class="tt">CBRACE</span>, <span class="tt">OBRACE</span> and <span class="tt">COMMA</span>. </p>
 
 </div>
 </div>
@@ -1307,8 +1357,8 @@ template&lt;typename NodeType&gt; </div>
 
 </div>
 </div>
-<a id="ga94f90737495d62a65bbb37819b0a24c7" name="ga94f90737495d62a65bbb37819b0a24c7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga94f90737495d62a65bbb37819b0a24c7">&#9670;&#160;</a></span>LABEL_DELIMITERS_TYPESET</h2>
+<a id="ga92d9c95bd8e126a5dd8df791b8966ac3" name="ga92d9c95bd8e126a5dd8df791b8966ac3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga92d9c95bd8e126a5dd8df791b8966ac3">&#9670;&#160;</a></span>LABEL_RECOVERY_TYPESET</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1317,7 +1367,7 @@ template&lt;typename NodeType&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a> Bond::LABEL_DELIMITERS_TYPESET</td>
+          <td class="memname">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a> Bond::LABEL_RECOVERY_TYPESET</td>
         </tr>
       </table>
   </td>
@@ -1327,7 +1377,7 @@ template&lt;typename NodeType&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of tokens delimiting the end of <a class="el" href="namespace_bond.html">Bond</a> switch labels, namely: <span class="tt">KEY_BREAK</span>, <span class="tt">KEY_CASE</span>, <span class="tt">KEY_CONTINUE</span>, <span class="tt">KEY_DEFAULT</span>, <span class="tt">KEY_DO</span>, <span class="tt">KEY_IF</span>, <span class="tt">KEY_FOR</span>, <span class="tt">KEY_RETURN</span>, <span class="tt">KEY_SWITCH</span>, <span class="tt">KEY_USING</span>, <span class="tt">KEY_WHILE</span>, <span class="tt">OBRACE</span>, <span class="tt">CBRACE</span>, <span class="tt">SEMICOLON</span> and <span class="tt">COLON</span>. </p>
+<p>Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of tokens to which the <a class="el" href="class_bond_1_1_parser.html" title="A parser for the Bond scripting language.">Parser</a> skips to recover from a syntax error in a switch label, namely: <span class="tt">KEY_BREAK</span>, <span class="tt">KEY_CASE</span>, <span class="tt">KEY_CONTINUE</span>, <span class="tt">KEY_DEFAULT</span>, <span class="tt">KEY_DO</span>, <span class="tt">KEY_IF</span>, <span class="tt">KEY_FOR</span>, <span class="tt">KEY_RETURN</span>, <span class="tt">KEY_SWITCH</span>, <span class="tt">KEY_USING</span>, <span class="tt">KEY_WHILE</span>, <span class="tt">OBRACE</span>, <span class="tt">CBRACE</span>, <span class="tt">SEMICOLON</span> and <span class="tt">COLON</span>. </p>
 
 </div>
 </div>
@@ -1615,7 +1665,7 @@ template&lt;typename NodeType&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of all <a class="el" href="namespace_bond.html">Bond</a> shift operators, namely: <span class="tt">OP_LEFT</span> and <span class="tt">OP_RIGHT</span>. </p>
+<p>Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of all <a class="el" href="namespace_bond.html">Bond</a> shift operators, namely: <span class="tt">OP_SHIFT_LEFT</span> and <span class="tt">OP_SHIFT_RIGHT</span>. </p>
 
 </div>
 </div>
@@ -1667,8 +1717,8 @@ template&lt;typename NodeType&gt; </div>
 
 </div>
 </div>
-<a id="gaa2cc6a55258061709921277fa7ea4e9c" name="gaa2cc6a55258061709921277fa7ea4e9c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gaa2cc6a55258061709921277fa7ea4e9c">&#9670;&#160;</a></span>STATEMENT_DELIMITERS_TYPESET</h2>
+<a id="ga057cd8af7dbde9e7b2fee81b50e74685" name="ga057cd8af7dbde9e7b2fee81b50e74685"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga057cd8af7dbde9e7b2fee81b50e74685">&#9670;&#160;</a></span>STATEMENT_RECOVERY_TYPESET</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1677,7 +1727,7 @@ template&lt;typename NodeType&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a> Bond::STATEMENT_DELIMITERS_TYPESET</td>
+          <td class="memname">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a> Bond::STATEMENT_RECOVERY_TYPESET</td>
         </tr>
       </table>
   </td>
@@ -1687,12 +1737,12 @@ template&lt;typename NodeType&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of tokens delimiting the end of <a class="el" href="namespace_bond.html">Bond</a> statements, namely: <span class="tt">KEY_BREAK</span>, <span class="tt">KEY_CASE</span>, <span class="tt">KEY_CONTINUE</span>, <span class="tt">KEY_DEFAULT</span>, <span class="tt">KEY_DO</span>, <span class="tt">KEY_IF</span>, <span class="tt">KEY_FOR</span>, <span class="tt">KEY_RETURN</span>, <span class="tt">KEY_SWITCH</span>, <span class="tt">KEY_USING</span>, <span class="tt">KEY_WHILE</span>, <span class="tt">OBRACE</span>, <span class="tt">CBRACE</span> and <span class="tt">SEMICOLON</span>. </p>
+<p>Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of tokens to which the <a class="el" href="class_bond_1_1_parser.html" title="A parser for the Bond scripting language.">Parser</a> skips to recover from a syntax error in a statement, namely: <span class="tt">KEY_BREAK</span>, <span class="tt">KEY_CASE</span>, <span class="tt">KEY_CONTINUE</span>, <span class="tt">KEY_DEFAULT</span>, <span class="tt">KEY_DO</span>, <span class="tt">KEY_IF</span>, <span class="tt">KEY_FOR</span>, <span class="tt">KEY_RETURN</span>, <span class="tt">KEY_SWITCH</span>, <span class="tt">KEY_USING</span>, <span class="tt">KEY_WHILE</span>, <span class="tt">OBRACE</span>, <span class="tt">CBRACE</span> and <span class="tt">SEMICOLON</span>. </p>
 
 </div>
 </div>
-<a id="ga329d404de8f0bd492addf61522856870" name="ga329d404de8f0bd492addf61522856870"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga329d404de8f0bd492addf61522856870">&#9670;&#160;</a></span>STRUCT_MEMBER_DELIMITERS_TYPESET</h2>
+<a id="ga6fb7060924829da0dcc2963125d30d90" name="ga6fb7060924829da0dcc2963125d30d90"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6fb7060924829da0dcc2963125d30d90">&#9670;&#160;</a></span>STRUCT_MEMBER_RECOVERY_TYPESET</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1701,7 +1751,7 @@ template&lt;typename NodeType&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a> Bond::STRUCT_MEMBER_DELIMITERS_TYPESET</td>
+          <td class="memname">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a> Bond::STRUCT_MEMBER_RECOVERY_TYPESET</td>
         </tr>
       </table>
   </td>
@@ -1711,7 +1761,7 @@ template&lt;typename NodeType&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of tokens delimiting the end of <a class="el" href="namespace_bond.html">Bond</a> struct member declarations, namely: <span class="tt">CBRACE</span> and <span class="tt">SEMICOLON</span>. </p>
+<p>Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of tokens to which the <a class="el" href="class_bond_1_1_parser.html" title="A parser for the Bond scripting language.">Parser</a> skips to recover from a syntax error in a struct member declaration, namely: <span class="tt">CBRACE</span> and <span class="tt">SEMICOLON</span>. </p>
 
 </div>
 </div>
@@ -1760,30 +1810,6 @@ template&lt;typename NodeType&gt; </div>
 </div><div class="memdoc">
 
 <p>Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of tokens delimiting the end of <a class="el" href="namespace_bond.html">Bond</a> switch statement sections, namely: <span class="tt">KEY_CASE</span>, <span class="tt">KEY_DEFAULT</span>, <span class="tt">CBRACE</span> and <span class="tt">END</span>. </p>
-
-</div>
-</div>
-<a id="ga8fabb19815206436eba3c8a1f95608be" name="ga8fabb19815206436eba3c8a1f95608be"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga8fabb19815206436eba3c8a1f95608be">&#9670;&#160;</a></span>TYPE_DESCRIPTORS_TYPESET</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">BOND_API const <a class="el" href="class_bond_1_1_token_type_set.html">TokenTypeSet</a> Bond::TYPE_DESCRIPTORS_TYPESET</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel extern">extern</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of all punctuation token types used to begin a new level of indirection in type descriptors, namely: <span class="tt">OP_STAR</span> and <span class="tt">OBRACKET</span>. </p>
 
 </div>
 </div>
@@ -1879,7 +1905,7 @@ template&lt;typename NodeType&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of all <a class="el" href="namespace_bond.html">Bond</a> prefix unary operators, namely: <span class="tt">OP_PLUS</span>, <span class="tt">OP_MINUS</span>, <span class="tt">OP_STAR</span>, <span class="tt">OP_INC</span>, <span class="tt">OP_DEC</span>, <span class="tt">OP_NOT</span>, <span class="tt">OP_AMP</span> and <span class="tt">OP_BIT_NOT</span>. </p>
+<p>Constant <a class="el" href="class_bond_1_1_token_type_set.html" title="Represents a collection of related TokenTypes.">TokenTypeSet</a> of all <a class="el" href="namespace_bond.html">Bond</a> prefix unary operators, namely: <span class="tt">OP_PLUS</span>, <span class="tt">OP_MINUS</span>, <span class="tt">OP_STAR</span>, <span class="tt">OP_INC</span>, <span class="tt">OP_DEC</span>, <span class="tt">OP_LOGICAL_NOT</span>, <span class="tt">OP_AMP</span> and <span class="tt">OP_BIT_NOT</span>. </p>
 
 </div>
 </div>

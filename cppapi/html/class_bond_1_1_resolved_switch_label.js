@@ -8,7 +8,7 @@ var class_bond_1_1_resolved_switch_label =
     [ "GetMatch", "class_bond_1_1_resolved_switch_label.html#a3a594a5a7d74798e1fe0203323840fac", null ],
     [ "IsDefault", "class_bond_1_1_resolved_switch_label.html#a30f3d4564ae8c1be8e808ec31073f067", null ],
     [ "operator==", "class_bond_1_1_resolved_switch_label.html#a5beff8e168c45949155aa53302d733ac", null ],
-    [ "SetIsDefault", "class_bond_1_1_resolved_switch_label.html#ab8624ff6d9672bf99b7e69ed5e9b672c", null ],
+    [ "SetDefault", "class_bond_1_1_resolved_switch_label.html#aad98761d88af524069dfdfe011a1f9eb", null ],
     [ "SetJumpTargetId", "class_bond_1_1_resolved_switch_label.html#a56db11841ae5e9ccb8a20a206e5b3e79", null ],
     [ "SetMatch", "class_bond_1_1_resolved_switch_label.html#ae309d946a4740141c7c46d4b88b316a6", null ]
 ];

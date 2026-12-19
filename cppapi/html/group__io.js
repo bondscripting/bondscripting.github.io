@@ -36,7 +36,7 @@ var group__io =
       [ "IsEof", "class_bond_1_1_memory_input_stream.html#ae53b5e22de76f135bc6e06e47b927f62", null ],
       [ "Read", "class_bond_1_1_memory_input_stream.html#af1c4095fd2ebadc8c5d36de3c70614fc", null ],
       [ "Read", "class_bond_1_1_memory_input_stream.html#a1fea24f6bd640e12ebe8d9ab717d381f", null ],
-      [ "SetPosition", "class_bond_1_1_memory_input_stream.html#a8cfffb2c091c4a061c36e5a4ad7307c5", null ],
+      [ "SetPosition", "class_bond_1_1_memory_input_stream.html#acea3bfe4065d0190169035b7b07eec69", null ],
       [ "SetPositionFromEnd", "class_bond_1_1_memory_input_stream.html#af858b6064d7a3dc6a2364db166725714", null ],
       [ "VScan", "class_bond_1_1_memory_input_stream.html#a07a6f00eecf1caa0cc242200242d7b1e", null ]
     ] ],
@@ -49,7 +49,7 @@ var group__io =
       [ "GetPosition", "class_bond_1_1_memory_output_stream.html#a6fb6f9dcdaae38d74c17d30793094579", null ],
       [ "HasError", "class_bond_1_1_memory_output_stream.html#aa8ab2c941ebe5da84716faaefeecaae8", null ],
       [ "IsEof", "class_bond_1_1_memory_output_stream.html#a0206616c5dc6d0fd1841fe3fedec94a2", null ],
-      [ "SetPosition", "class_bond_1_1_memory_output_stream.html#a52a5be0ac186b4c575d32aa26e9568c3", null ],
+      [ "SetPosition", "class_bond_1_1_memory_output_stream.html#a881a407c691ca25cfdb9d3ba0cf07125", null ],
       [ "SetPositionFromEnd", "class_bond_1_1_memory_output_stream.html#acb63c6e8adaa0b2474bf019b5e973483", null ],
       [ "VPrint", "class_bond_1_1_memory_output_stream.html#a267440fa535ab521f73d5590998e163b", null ],
       [ "Write", "class_bond_1_1_memory_output_stream.html#ad6a887ac62a938a409bcf2788bc8d3e8", null ],
@@ -125,7 +125,7 @@ var group__io =
       [ "operator=", "class_bond_1_1_stdio_input_stream.html#a8f33d12cc3fcfc3078cda25eca3565ac", null ],
       [ "Read", "class_bond_1_1_stdio_input_stream.html#a977b35c606aae8cfc5918416242a9b73", null ],
       [ "Read", "class_bond_1_1_stdio_input_stream.html#a7aaf67fa0a564948cbc80c9a91a9e652", null ],
-      [ "SetPosition", "class_bond_1_1_stdio_input_stream.html#a21ce2dd85fbd19bb2b272bab8fc89dd2", null ],
+      [ "SetPosition", "class_bond_1_1_stdio_input_stream.html#a003db8c003ec95a4d159d01bdecc3169", null ],
       [ "SetPositionFromEnd", "class_bond_1_1_stdio_input_stream.html#a55fa17cbe5681116f03dac43e5610348", null ],
       [ "VScan", "class_bond_1_1_stdio_input_stream.html#a9c4776b8bd94e1ac73a6188df3f246c8", null ]
     ] ],
@@ -147,7 +147,7 @@ var group__io =
       [ "IsEof", "class_bond_1_1_stdio_output_stream.html#ad1a0fab08739bec4af117a654330e1ab", null ],
       [ "operator=", "class_bond_1_1_stdio_output_stream.html#a8bb8580c8b43c0f1101c82b540eb2cb1", null ],
       [ "operator=", "class_bond_1_1_stdio_output_stream.html#a41250b1ae8235ac3b228f0a2a2ff847b", null ],
-      [ "SetPosition", "class_bond_1_1_stdio_output_stream.html#ae60681dc6a7cb4a96a70eb3566cd6dc8", null ],
+      [ "SetPosition", "class_bond_1_1_stdio_output_stream.html#abe98da39ed31ad0cc46b5d0fa71e9b68", null ],
       [ "SetPositionFromEnd", "class_bond_1_1_stdio_output_stream.html#a75cd7b84f24c93dfa651a34f244af7f5", null ],
       [ "VPrint", "class_bond_1_1_stdio_output_stream.html#ac073a6ff9709aca5f019f523120ff5ed", null ],
       [ "Write", "class_bond_1_1_stdio_output_stream.html#af26e823f6f65914c27ecdd18ae7bf05e", null ],
@@ -172,7 +172,7 @@ var group__io =
       [ "GetPosition", "class_bond_1_1_stream.html#a9c5b7b959d9bbae2697481e9e160d6af", null ],
       [ "HasError", "class_bond_1_1_stream.html#a7dd39d528d8d3dae47635e10da8cfb77", null ],
       [ "IsEof", "class_bond_1_1_stream.html#ac8fcd71aa49b1ad2370a435c435c6344", null ],
-      [ "SetPosition", "class_bond_1_1_stream.html#abc8c5408aaae3ffe731bc6e4f4414d36", null ],
+      [ "SetPosition", "class_bond_1_1_stream.html#a7a5f678b808a618fe911b3dd39ebc7de", null ],
       [ "SetPositionFromEnd", "class_bond_1_1_stream.html#ac8b7ccb707a2e8ea06f12f8fbcfa2748", null ]
     ] ],
     [ "Bond::StreamFactory", "class_bond_1_1_stream_factory.html", [
@@ -182,7 +182,7 @@ var group__io =
     ] ],
     [ "Bond::InputStreamHandle", "group__io.html#ga37b72a5672b81b2727ba53b4ffbe47f8", null ],
     [ "Bond::OutputStreamHandle", "group__io.html#ga68173a5e6d6425a9194cfc319b70863c", null ],
-    [ "Bond::GetDirectory", "group__io.html#ga20a789392ca5fe0fb6723a0fced899a6", null ],
+    [ "Bond::GetPathDirectory", "group__io.html#ga32eb2ab2ffa9a19386f5fbe5bdbf0c24", null ],
     [ "Bond::IsAbsolutePath", "group__io.html#gaf33e680567db7ed1721a2027c7d45c52", null ],
-    [ "Bond::NormalizePath", "group__io.html#gaaf703843801b253138e8e6b865719467", null ]
+    [ "Bond::JoinAndNormalizePath", "group__io.html#ga5614697ba5f7b1f5800d96e422e972ec", null ]
 ];

@@ -14,13 +14,13 @@ var class_bond_1_1_v_m =
     [ "GetCallerStackFrame", "class_bond_1_1_v_m.html#aee5afe8e0cd204f2ffba075d0b091de9", null ],
     [ "GetCallerStackFrame", "class_bond_1_1_v_m.html#adc3cf7eac9fa2ee4e07c107ab0fad6fc", null ],
     [ "GetCodeSegment", "class_bond_1_1_v_m.html#abe12d403ee6a0271bd058943d65b8a2c", null ],
-    [ "GetStackFrame", "class_bond_1_1_v_m.html#abd42e3a07cbbbd1513263428121eb41d", null ],
-    [ "GetStackFrame", "class_bond_1_1_v_m.html#aceaef32a3b65b8f4415237bb7436ef95", null ],
+    [ "GetCurrentStackFrame", "class_bond_1_1_v_m.html#a9a159f7d17dce6b9bf467055c355523d", null ],
+    [ "GetCurrentStackFrame", "class_bond_1_1_v_m.html#a6b6d514fe9338c34e143fe83a090cd50", null ],
     [ "GetStdErr", "class_bond_1_1_v_m.html#ab1460f71e704e329c4bbc05a4b7c5011", null ],
     [ "GetStdIn", "class_bond_1_1_v_m.html#aae9a2e77da2ca1ea624ca2659f60bde6", null ],
     [ "GetStdOut", "class_bond_1_1_v_m.html#a274a4bb0619cc8e09b974696cf6fc27b", null ],
     [ "GetStreamFactory", "class_bond_1_1_v_m.html#ad5912c9f0153d01ebf6e8adab8bc4db6", null ],
     [ "operator=", "class_bond_1_1_v_m.html#a98c07ee98e2ca498c3ef71d6a1d29645", null ],
     [ "RaiseError", "class_bond_1_1_v_m.html#a5aa338b3bb24012b7e4df3705959cf59", null ],
-    [ "InvocationStackFrame", "class_bond_1_1_v_m.html#a48430cf6c88398807b1688016b492e88", null ]
+    [ "Invocation", "class_bond_1_1_v_m.html#a89b27441a420a7bfb98445620511bd04", null ]
 ];

@@ -153,8 +153,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a9c5b7b959d9bbae2697481e9e160d6af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the current position within the stream.  <br /></td></tr>
 <tr class="memitem:a1000cdc7765b7c33a2e4ed9273fb0e8e" id="r_a1000cdc7765b7c33a2e4ed9273fb0e8e"><td class="memItemLeft">virtual <a class="el" href="#a489b6b37c5ef8c0101dbee13bb83acd7">pos_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a1000cdc7765b7c33a2e4ed9273fb0e8e">GetEndPosition</a> () const =0</td></tr>
 <tr class="memdesc:a1000cdc7765b7c33a2e4ed9273fb0e8e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the end position of the stream.  <br /></td></tr>
-<tr class="memitem:abc8c5408aaae3ffe731bc6e4f4414d36" id="r_abc8c5408aaae3ffe731bc6e4f4414d36"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#abc8c5408aaae3ffe731bc6e4f4414d36">SetPosition</a> (<a class="el" href="#a6314350315fb68539f436be332b8419d">off_t</a> offset)=0</td></tr>
-<tr class="memdesc:abc8c5408aaae3ffe731bc6e4f4414d36"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the current position within the stream.  <br /></td></tr>
+<tr class="memitem:a7a5f678b808a618fe911b3dd39ebc7de" id="r_a7a5f678b808a618fe911b3dd39ebc7de"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a7a5f678b808a618fe911b3dd39ebc7de">SetPosition</a> (<a class="el" href="#a489b6b37c5ef8c0101dbee13bb83acd7">pos_t</a> position)=0</td></tr>
+<tr class="memdesc:a7a5f678b808a618fe911b3dd39ebc7de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the current position within the stream.  <br /></td></tr>
 <tr class="memitem:ac8b7ccb707a2e8ea06f12f8fbcfa2748" id="r_ac8b7ccb707a2e8ea06f12f8fbcfa2748"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#ac8b7ccb707a2e8ea06f12f8fbcfa2748">SetPositionFromEnd</a> (<a class="el" href="#a6314350315fb68539f436be332b8419d">off_t</a> offset)=0</td></tr>
 <tr class="memdesc:ac8b7ccb707a2e8ea06f12f8fbcfa2748"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the current position relative to the end of the stream.  <br /></td></tr>
 <tr class="memitem:a792ecc29f09dd22a4136d42ca1cd31a9" id="r_a792ecc29f09dd22a4136d42ca1cd31a9"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a792ecc29f09dd22a4136d42ca1cd31a9">AddOffset</a> (<a class="el" href="#a6314350315fb68539f436be332b8419d">off_t</a> offset)=0</td></tr>
@@ -451,8 +451,8 @@ Static Public Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="abc8c5408aaae3ffe731bc6e4f4414d36" name="abc8c5408aaae3ffe731bc6e4f4414d36"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abc8c5408aaae3ffe731bc6e4f4414d36">&#9670;&#160;</a></span>SetPosition()</h2>
+<a id="a7a5f678b808a618fe911b3dd39ebc7de" name="a7a5f678b808a618fe911b3dd39ebc7de"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7a5f678b808a618fe911b3dd39ebc7de">&#9670;&#160;</a></span>SetPosition()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -463,7 +463,7 @@ Static Public Attributes</h2></td></tr>
         <tr>
           <td class="memname">virtual void Bond::Stream::SetPosition </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="#a6314350315fb68539f436be332b8419d">off_t</a></td>          <td class="paramname"><span class="paramname"><em>offset</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="#a489b6b37c5ef8c0101dbee13bb83acd7">pos_t</a></td>          <td class="paramname"><span class="paramname"><em>position</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -477,12 +477,12 @@ Static Public Attributes</h2></td></tr>
 <p>Sets the current position within the stream. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">offset</td><td>The absolute position to which the stream should be moved. </td></tr>
+    <tr><td class="paramname">position</td><td>The absolute position to which the stream should be moved. </td></tr>
   </table>
   </dd>
 </dl>
 
-<p>Implemented in <a class="el" href="class_bond_1_1_memory_input_stream.html#a8cfffb2c091c4a061c36e5a4ad7307c5">Bond::MemoryInputStream</a>, <a class="el" href="class_bond_1_1_memory_output_stream.html#a52a5be0ac186b4c575d32aa26e9568c3">Bond::MemoryOutputStream</a>, <a class="el" href="class_bond_1_1_stdio_input_stream.html#a21ce2dd85fbd19bb2b272bab8fc89dd2">Bond::StdioInputStream</a>, and <a class="el" href="class_bond_1_1_stdio_output_stream.html#ae60681dc6a7cb4a96a70eb3566cd6dc8">Bond::StdioOutputStream</a>.</p>
+<p>Implemented in <a class="el" href="class_bond_1_1_memory_input_stream.html#acea3bfe4065d0190169035b7b07eec69">Bond::MemoryInputStream</a>, <a class="el" href="class_bond_1_1_memory_output_stream.html#a881a407c691ca25cfdb9d3ba0cf07125">Bond::MemoryOutputStream</a>, <a class="el" href="class_bond_1_1_stdio_input_stream.html#a003db8c003ec95a4d159d01bdecc3169">Bond::StdioInputStream</a>, and <a class="el" href="class_bond_1_1_stdio_output_stream.html#abe98da39ed31ad0cc46b5d0fa71e9b68">Bond::StdioOutputStream</a>.</p>
 
 </div>
 </div>

@@ -132,8 +132,8 @@ Inheritance diagram for Bond::ForStatement:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a84a367a3153427cda0e0e7be0ed735c4" id="r_a84a367a3153427cda0e0e7be0ed735c4"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a84a367a3153427cda0e0e7be0ed735c4">ForStatement</a> (const <a class="el" href="class_bond_1_1_token.html">Token</a> *keyword, <a class="el" href="class_bond_1_1_parse_node.html">ParseNode</a> *initializer, <a class="el" href="class_bond_1_1_expression.html">Expression</a> *condition, <a class="el" href="class_bond_1_1_expression.html">Expression</a> *countingExpression, <a class="el" href="class_bond_1_1_parse_node.html">ParseNode</a> *body)</td></tr>
-<tr class="memdesc:a84a367a3153427cda0e0e7be0ed735c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a for statement.  <br /></td></tr>
+<tr class="memitem:a585f7f2277b03bfd317643db8bcccf12" id="r_a585f7f2277b03bfd317643db8bcccf12"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a585f7f2277b03bfd317643db8bcccf12">ForStatement</a> (const <a class="el" href="class_bond_1_1_token.html">Token</a> *keyword, <a class="el" href="class_bond_1_1_parse_node.html">ParseNode</a> *initializer, <a class="el" href="class_bond_1_1_expression.html">Expression</a> *condition, <a class="el" href="class_bond_1_1_expression.html">Expression</a> *iterationExpression, <a class="el" href="class_bond_1_1_parse_node.html">ParseNode</a> *body)</td></tr>
+<tr class="memdesc:a585f7f2277b03bfd317643db8bcccf12"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a for statement.  <br /></td></tr>
 <tr class="memitem:a1fcd1fbe90d995436030a4236fcf4b78" id="r_a1fcd1fbe90d995436030a4236fcf4b78"><td class="memItemLeft">virtual&#160;</td><td class="memItemRight"><a class="el" href="#a1fcd1fbe90d995436030a4236fcf4b78">~ForStatement</a> ()</td></tr>
 <tr class="memdesc:a1fcd1fbe90d995436030a4236fcf4b78"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroys a <a class="el" href="class_bond_1_1_for_statement.html" title="Represents a for loop and its local scope.">ForStatement</a> object.  <br /></td></tr>
 <tr class="memitem:a8c0f535e2ac237ff7cdecce040c6a8a5" id="r_a8c0f535e2ac237ff7cdecce040c6a8a5"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a8c0f535e2ac237ff7cdecce040c6a8a5">Accept</a> (<a class="el" href="class_bond_1_1_parse_node_visitor.html">ParseNodeVisitor</a> &amp;visitor) override</td></tr>
@@ -154,20 +154,20 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a6a90373b7482ad43eb4147eebac9a4fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the loop condition expression.  <br /></td></tr>
 <tr class="memitem:a90c709ef4e45d2c013b06505faece090" id="r_a90c709ef4e45d2c013b06505faece090"><td class="memItemLeft">const <a class="el" href="class_bond_1_1_expression.html">Expression</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a90c709ef4e45d2c013b06505faece090">GetCondition</a> () const</td></tr>
 <tr class="memdesc:a90c709ef4e45d2c013b06505faece090"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the loop condition expression.  <br /></td></tr>
-<tr class="memitem:af254353ca66866cfd1b63bf65045059e" id="r_af254353ca66866cfd1b63bf65045059e"><td class="memItemLeft"><a class="el" href="class_bond_1_1_expression.html">Expression</a> *&#160;</td><td class="memItemRight"><a class="el" href="#af254353ca66866cfd1b63bf65045059e">GetCountingExpression</a> ()</td></tr>
-<tr class="memdesc:af254353ca66866cfd1b63bf65045059e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the loop counting expression.  <br /></td></tr>
-<tr class="memitem:a20921bb89116f7761454c57a88bca721" id="r_a20921bb89116f7761454c57a88bca721"><td class="memItemLeft">const <a class="el" href="class_bond_1_1_expression.html">Expression</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a20921bb89116f7761454c57a88bca721">GetCountingExpression</a> () const</td></tr>
-<tr class="memdesc:a20921bb89116f7761454c57a88bca721"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the loop counting expression.  <br /></td></tr>
+<tr class="memitem:a87c1c72c70e8205c3a7341a46a6f4af3" id="r_a87c1c72c70e8205c3a7341a46a6f4af3"><td class="memItemLeft"><a class="el" href="class_bond_1_1_expression.html">Expression</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a87c1c72c70e8205c3a7341a46a6f4af3">GetIterationExpression</a> ()</td></tr>
+<tr class="memdesc:a87c1c72c70e8205c3a7341a46a6f4af3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the expression evaluated after each iteration, or null if there is none.  <br /></td></tr>
+<tr class="memitem:adbc2217ec59ad9a55d35219fa9f10d13" id="r_adbc2217ec59ad9a55d35219fa9f10d13"><td class="memItemLeft">const <a class="el" href="class_bond_1_1_expression.html">Expression</a> *&#160;</td><td class="memItemRight"><a class="el" href="#adbc2217ec59ad9a55d35219fa9f10d13">GetIterationExpression</a> () const</td></tr>
+<tr class="memdesc:adbc2217ec59ad9a55d35219fa9f10d13"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the expression evaluated after each iteration, or null if there is none.  <br /></td></tr>
 <tr class="memitem:af9b450f23ce16e6b2854ba3298ca24b8" id="r_af9b450f23ce16e6b2854ba3298ca24b8"><td class="memItemLeft"><a class="el" href="class_bond_1_1_parse_node.html">ParseNode</a> *&#160;</td><td class="memItemRight"><a class="el" href="#af9b450f23ce16e6b2854ba3298ca24b8">GetBody</a> ()</td></tr>
 <tr class="memdesc:af9b450f23ce16e6b2854ba3298ca24b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the loop body.  <br /></td></tr>
 <tr class="memitem:a608da201dc4830936dbb7c99db2d1a5b" id="r_a608da201dc4830936dbb7c99db2d1a5b"><td class="memItemLeft">const <a class="el" href="class_bond_1_1_parse_node.html">ParseNode</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a608da201dc4830936dbb7c99db2d1a5b">GetBody</a> () const</td></tr>
 <tr class="memdesc:a608da201dc4830936dbb7c99db2d1a5b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the loop body.  <br /></td></tr>
-<tr class="memitem:adfd0df675587c452a8c4b7413be88d4e" id="r_adfd0df675587c452a8c4b7413be88d4e"><td class="memItemLeft">virtual <a class="el" href="class_bond_1_1_using_directive.html">UsingDirective</a> *&#160;</td><td class="memItemRight"><a class="el" href="#adfd0df675587c452a8c4b7413be88d4e">GetUsingNamespaceList</a> () override</td></tr>
-<tr class="memdesc:adfd0df675587c452a8c4b7413be88d4e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the list of namespaces opened in this scope via using-directives.  <br /></td></tr>
-<tr class="memitem:ad223cf2e9bea2125737b2b8e4ecc9fbb" id="r_ad223cf2e9bea2125737b2b8e4ecc9fbb"><td class="memItemLeft">virtual const <a class="el" href="class_bond_1_1_using_directive.html">UsingDirective</a> *&#160;</td><td class="memItemRight"><a class="el" href="#ad223cf2e9bea2125737b2b8e4ecc9fbb">GetUsingNamespaceList</a> () const override</td></tr>
-<tr class="memdesc:ad223cf2e9bea2125737b2b8e4ecc9fbb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the list of namespaces opened in this scope via using-directives.  <br /></td></tr>
-<tr class="memitem:ac03dfdb6726ce8253f102b9df7c15ddc" id="r_ac03dfdb6726ce8253f102b9df7c15ddc"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#ac03dfdb6726ce8253f102b9df7c15ddc">AddUsingNamespace</a> (<a class="el" href="class_bond_1_1_using_directive.html">UsingDirective</a> *usingDirective) override</td></tr>
-<tr class="memdesc:ac03dfdb6726ce8253f102b9df7c15ddc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens a namespace into this scope, making its members visible to unqualified lookup.  <br /></td></tr>
+<tr class="memitem:ae287fb92a8a3fa0ca0b980ebc783a7ac" id="r_ae287fb92a8a3fa0ca0b980ebc783a7ac"><td class="memItemLeft">virtual <a class="el" href="class_bond_1_1_using_directive.html">UsingDirective</a> *&#160;</td><td class="memItemRight"><a class="el" href="#ae287fb92a8a3fa0ca0b980ebc783a7ac">GetUsingDirectiveList</a> () override</td></tr>
+<tr class="memdesc:ae287fb92a8a3fa0ca0b980ebc783a7ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the list of using-directives that open namespaces in this scope.  <br /></td></tr>
+<tr class="memitem:a5170dea63208edce94d1d737a536c7c1" id="r_a5170dea63208edce94d1d737a536c7c1"><td class="memItemLeft">virtual const <a class="el" href="class_bond_1_1_using_directive.html">UsingDirective</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a5170dea63208edce94d1d737a536c7c1">GetUsingDirectiveList</a> () const override</td></tr>
+<tr class="memdesc:a5170dea63208edce94d1d737a536c7c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the list of using-directives that open namespaces in this scope.  <br /></td></tr>
+<tr class="memitem:a4c54969f0c3f041270780b37e25981c7" id="r_a4c54969f0c3f041270780b37e25981c7"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a4c54969f0c3f041270780b37e25981c7">AddUsingDirective</a> (<a class="el" href="class_bond_1_1_using_directive.html">UsingDirective</a> *usingDirective) override</td></tr>
+<tr class="memdesc:a4c54969f0c3f041270780b37e25981c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a using-directive to this scope, making the members of the namespace it opens visible to unqualified lookup.  <br /></td></tr>
 <tr class="inherit_header pub_methods_class_bond_1_1_symbol"><td colspan="2">Public Member Functions inherited from <a class="el" href="class_bond_1_1_symbol.html">Bond::Symbol</a></td></tr>
 <tr class="memitem:a61b5e84991bae8a60edb4af528ef29bd pub_methods_class_bond_1_1_symbol" id="r_a61b5e84991bae8a60edb4af528ef29bd"><td class="memItemLeft">virtual&#160;</td><td class="memItemRight"><a class="el" href="class_bond_1_1_symbol.html#a61b5e84991bae8a60edb4af528ef29bd">~Symbol</a> ()</td></tr>
 <tr class="memdesc:a61b5e84991bae8a60edb4af528ef29bd pub_methods_class_bond_1_1_symbol"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroys a <a class="el" href="class_bond_1_1_symbol.html" title="Base class for named entities that participate in symbol lookup.">Symbol</a> object.  <br /></td></tr>
@@ -250,8 +250,8 @@ Additional Inherited Members</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Represents a for loop and its local scope. </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="a84a367a3153427cda0e0e7be0ed735c4" name="a84a367a3153427cda0e0e7be0ed735c4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a84a367a3153427cda0e0e7be0ed735c4">&#9670;&#160;</a></span>ForStatement()</h2>
+<a id="a585f7f2277b03bfd317643db8bcccf12" name="a585f7f2277b03bfd317643db8bcccf12"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a585f7f2277b03bfd317643db8bcccf12">&#9670;&#160;</a></span>ForStatement()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -277,7 +277,7 @@ Additional Inherited Members</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="class_bond_1_1_expression.html">Expression</a> *</td>          <td class="paramname"><span class="paramname"><em>countingExpression</em></span>, </td>
+          <td class="paramtype"><a class="el" href="class_bond_1_1_expression.html">Expression</a> *</td>          <td class="paramname"><span class="paramname"><em>iterationExpression</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -298,7 +298,7 @@ Additional Inherited Members</h2></td></tr>
     <tr><td class="paramname">keyword</td><td>For keyword token. </td></tr>
     <tr><td class="paramname">initializer</td><td>Optional initializer statement. </td></tr>
     <tr><td class="paramname">condition</td><td>Optional condition expression. </td></tr>
-    <tr><td class="paramname">countingExpression</td><td>Optional counting expression. </td></tr>
+    <tr><td class="paramname">iterationExpression</td><td>Optional expression evaluated after each iteration. </td></tr>
     <tr><td class="paramname">body</td><td>Loop body. </td></tr>
   </table>
   </dd>
@@ -404,8 +404,8 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="ac03dfdb6726ce8253f102b9df7c15ddc" name="ac03dfdb6726ce8253f102b9df7c15ddc"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac03dfdb6726ce8253f102b9df7c15ddc">&#9670;&#160;</a></span>AddUsingNamespace()</h2>
+<a id="a4c54969f0c3f041270780b37e25981c7" name="a4c54969f0c3f041270780b37e25981c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4c54969f0c3f041270780b37e25981c7">&#9670;&#160;</a></span>AddUsingDirective()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -414,7 +414,7 @@ Additional Inherited Members</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">virtual void Bond::ForStatement::AddUsingNamespace </td>
+          <td class="memname">virtual void Bond::ForStatement::AddUsingDirective </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="class_bond_1_1_using_directive.html">UsingDirective</a> *</td>          <td class="paramname"><span class="paramname"><em>usingDirective</em></span></td><td>)</td>
           <td></td>
@@ -427,15 +427,15 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Opens a namespace into this scope, making its members visible to unqualified lookup. </p>
+<p>Adds a using-directive to this scope, making the members of the namespace it opens visible to unqualified lookup. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">usingDirective</td><td>Using-directive node to link into this scope's opened-namespace list. </td></tr>
+    <tr><td class="paramname">usingDirective</td><td>Using-directive node to link into this scope's using-directive list. </td></tr>
   </table>
   </dd>
 </dl>
 
-<p>Reimplemented from <a class="el" href="class_bond_1_1_symbol.html#a809a02e0b4bfe5cdfab6189eb777521d">Bond::Symbol</a>.</p>
+<p>Reimplemented from <a class="el" href="class_bond_1_1_symbol.html#a5b0ffa920faad5bcc7d4ef0005719521">Bond::Symbol</a>.</p>
 
 </div>
 </div>
@@ -577,60 +577,6 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="af254353ca66866cfd1b63bf65045059e" name="af254353ca66866cfd1b63bf65045059e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af254353ca66866cfd1b63bf65045059e">&#9670;&#160;</a></span>GetCountingExpression() <span class="overload">[1/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="class_bond_1_1_expression.html">Expression</a> * Bond::ForStatement::GetCountingExpression </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Returns the loop counting expression. </p>
-
-</div>
-</div>
-<a id="a20921bb89116f7761454c57a88bca721" name="a20921bb89116f7761454c57a88bca721"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a20921bb89116f7761454c57a88bca721">&#9670;&#160;</a></span>GetCountingExpression() <span class="overload">[2/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">const <a class="el" href="class_bond_1_1_expression.html">Expression</a> * Bond::ForStatement::GetCountingExpression </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Returns the loop counting expression. </p>
-
-</div>
-</div>
 <a id="ac3efe691d28924a53a0fb6fcfa76f392" name="ac3efe691d28924a53a0fb6fcfa76f392"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac3efe691d28924a53a0fb6fcfa76f392">&#9670;&#160;</a></span>GetInitializer() <span class="overload">[1/2]</span></h2>
 
@@ -682,6 +628,60 @@ Additional Inherited Members</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Returns the loop initializer. </p>
+
+</div>
+</div>
+<a id="a87c1c72c70e8205c3a7341a46a6f4af3" name="a87c1c72c70e8205c3a7341a46a6f4af3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a87c1c72c70e8205c3a7341a46a6f4af3">&#9670;&#160;</a></span>GetIterationExpression() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="class_bond_1_1_expression.html">Expression</a> * Bond::ForStatement::GetIterationExpression </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the expression evaluated after each iteration, or null if there is none. </p>
+
+</div>
+</div>
+<a id="adbc2217ec59ad9a55d35219fa9f10d13" name="adbc2217ec59ad9a55d35219fa9f10d13"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adbc2217ec59ad9a55d35219fa9f10d13">&#9670;&#160;</a></span>GetIterationExpression() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="class_bond_1_1_expression.html">Expression</a> * Bond::ForStatement::GetIterationExpression </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the expression evaluated after each iteration, or null if there is none. </p>
 
 </div>
 </div>
@@ -741,8 +741,8 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="ad223cf2e9bea2125737b2b8e4ecc9fbb" name="ad223cf2e9bea2125737b2b8e4ecc9fbb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad223cf2e9bea2125737b2b8e4ecc9fbb">&#9670;&#160;</a></span>GetUsingNamespaceList() <span class="overload">[1/2]</span></h2>
+<a id="a5170dea63208edce94d1d737a536c7c1" name="a5170dea63208edce94d1d737a536c7c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5170dea63208edce94d1d737a536c7c1">&#9670;&#160;</a></span>GetUsingDirectiveList() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -751,7 +751,7 @@ Additional Inherited Members</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">virtual const <a class="el" href="class_bond_1_1_using_directive.html">UsingDirective</a> * Bond::ForStatement::GetUsingNamespaceList </td>
+          <td class="memname">virtual const <a class="el" href="class_bond_1_1_using_directive.html">UsingDirective</a> * Bond::ForStatement::GetUsingDirectiveList </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -764,15 +764,15 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Returns the list of namespaces opened in this scope via using-directives. </p>
-<dl class="section return"><dt>Returns</dt><dd>The head of the list, or null if this symbol does not establish local scope. </dd></dl>
+<p>Returns the list of using-directives that open namespaces in this scope. </p>
+<dl class="section return"><dt>Returns</dt><dd>The head of the list, or null if there are none or this symbol does not establish local scope. </dd></dl>
 
-<p>Reimplemented from <a class="el" href="class_bond_1_1_symbol.html#a93a05d162ce8f2344395a9f0e2100bfe">Bond::Symbol</a>.</p>
+<p>Reimplemented from <a class="el" href="class_bond_1_1_symbol.html#a1094fb72b01fb6d5af3c03b4ce4e4fb5">Bond::Symbol</a>.</p>
 
 </div>
 </div>
-<a id="adfd0df675587c452a8c4b7413be88d4e" name="adfd0df675587c452a8c4b7413be88d4e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adfd0df675587c452a8c4b7413be88d4e">&#9670;&#160;</a></span>GetUsingNamespaceList() <span class="overload">[2/2]</span></h2>
+<a id="ae287fb92a8a3fa0ca0b980ebc783a7ac" name="ae287fb92a8a3fa0ca0b980ebc783a7ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae287fb92a8a3fa0ca0b980ebc783a7ac">&#9670;&#160;</a></span>GetUsingDirectiveList() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -781,7 +781,7 @@ Additional Inherited Members</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">virtual <a class="el" href="class_bond_1_1_using_directive.html">UsingDirective</a> * Bond::ForStatement::GetUsingNamespaceList </td>
+          <td class="memname">virtual <a class="el" href="class_bond_1_1_using_directive.html">UsingDirective</a> * Bond::ForStatement::GetUsingDirectiveList </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -794,10 +794,10 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Returns the list of namespaces opened in this scope via using-directives. </p>
-<dl class="section return"><dt>Returns</dt><dd>The head of the list, or null if this symbol does not establish local scope. </dd></dl>
+<p>Returns the list of using-directives that open namespaces in this scope. </p>
+<dl class="section return"><dt>Returns</dt><dd>The head of the list, or null if there are none or this symbol does not establish local scope. </dd></dl>
 
-<p>Reimplemented from <a class="el" href="class_bond_1_1_symbol.html#ab75b02d79d72d38a28294114fecb4861">Bond::Symbol</a>.</p>
+<p>Reimplemented from <a class="el" href="class_bond_1_1_symbol.html#a80ec583fc30915a01f7dcb27751caa5f">Bond::Symbol</a>.</p>
 
 </div>
 </div>

@@ -19,7 +19,7 @@ var class_bond_1_1_struct_declaration =
     [ "GetMemberVariableList", "class_bond_1_1_struct_declaration.html#a05bc9683df6f58da43adca3a5eb4f67a", null ],
     [ "GetName", "class_bond_1_1_struct_declaration.html#a9ce2bd92d4aaf3d1d03dc091eaf3742b", null ],
     [ "GetSize", "class_bond_1_1_struct_declaration.html#a4ca795c6e72377bcd5bce3cebba109b7", null ],
-    [ "GetSizeSpecifier", "class_bond_1_1_struct_declaration.html#abf355730aab70133c15ce1d6e82c67da", null ],
+    [ "GetSizeDeclaration", "class_bond_1_1_struct_declaration.html#ac5ee3a52e59294f091464f51464277c4", null ],
     [ "GetSizeToken", "class_bond_1_1_struct_declaration.html#a776a9d14323ff875256d427e0051231f", null ],
     [ "GetSymbolType", "class_bond_1_1_struct_declaration.html#ade23da8d0ece9019c38ab0eda5a89fe6", null ],
     [ "GetThisTypeDescriptor", "class_bond_1_1_struct_declaration.html#ab603fded1276188312b9c1f1da2d7a65", null ],
@@ -32,5 +32,5 @@ var class_bond_1_1_struct_declaration =
     [ "SetMemberFunctionList", "class_bond_1_1_struct_declaration.html#addc8ea6f9c60789c0b5d098ffc5a3ed9", null ],
     [ "SetMemberVariableList", "class_bond_1_1_struct_declaration.html#a2a7ec871092f32208fd77a14969d2790", null ],
     [ "SetSize", "class_bond_1_1_struct_declaration.html#aecb9badfbfde937f6d584a668b6297c2", null ],
-    [ "SetSizeSpecifier", "class_bond_1_1_struct_declaration.html#a633124a7ab5e1d1a4d5ebe4224b6905d", null ]
+    [ "SetSizeDeclaration", "class_bond_1_1_struct_declaration.html#ac7913da9208f80c9782adaf40e8a7bba", null ]
 ];
