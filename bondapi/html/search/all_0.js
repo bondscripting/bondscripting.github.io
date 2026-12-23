@@ -10,7 +10,7 @@ var searchData=
   ['acosf_7',['AcosF',['../group__math.html#ga0d6aba26c6808ce13f72fbd69da724ba',1,'Bond']]],
   ['acoshd_8',['AcoshD',['../group__math.html#gaad2189e9e7a0405d6a2ba9f951bc2112',1,'Bond']]],
   ['acoshf_9',['AcoshF',['../group__math.html#ga0189bc4cd970f7d37e011fca3bc6e92a',1,'Bond']]],
-  ['addoffset_10',['AddOffset',['../struct_bond_1_1_input_stream.html#a4ba4921626ee4f81ebc972087d28fb87',1,'Bond::InputStream::AddOffset()'],['../struct_bond_1_1_output_stream.html#a46027ab7af4d90389b7862e7cda4ee3e',1,'Bond::OutputStream::AddOffset()']]],
+  ['addoffset_10',['AddOffset',['../struct_bond_1_1_input_stream.html#ab4edc7e1a6c6fcfe11da8b2c0df2e283',1,'Bond::InputStream::AddOffset()'],['../struct_bond_1_1_output_stream.html#ae2be19b048fb08c799025f07702b32c6',1,'Bond::OutputStream::AddOffset()']]],
   ['allocate_11',['Allocate',['../group__memory.html#ga49d97858c63abd9454f3ef8dacdcf2b8',1,'Bond']]],
   ['allocatealigned_12',['AllocateAligned',['../group__memory.html#ga4e8314acd3beb9bf5e04383819dbaae7',1,'Bond']]],
   ['allocatealignedcollected_13',['AllocateAlignedCollected',['../group__memory.html#gaa1260bf89fe5e428a91a4692ec465cfa',1,'Bond']]],
