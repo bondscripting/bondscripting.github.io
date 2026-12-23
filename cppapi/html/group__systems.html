@@ -140,6 +140,11 @@ Classes</h2></td></tr>
 <tr class="memitem:Bond_3A_3AException" id="r_Bond_3A_3AException"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_bond_1_1_exception.html">Bond::Exception</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="class_bond_1_1_exception.html" title="Exception thrown for all types of errors in the Bond Runtime Library.">Exception</a> thrown for all types of errors in the <a class="el" href="namespace_bond.html">Bond</a> Runtime Library.  <a href="class_bond_1_1_exception.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:ga8fa2c0d7d73c4f0173813f8183898f59" id="r_ga8fa2c0d7d73c4f0173813f8183898f59"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ga8fa2c0d7d73c4f0173813f8183898f59">BOND_EXCEPTION_CODE_LIST</a></td></tr>
+<tr class="memdesc:ga8fa2c0d7d73c4f0173813f8183898f59"><td class="mdescLeft">&#160;</td><td class="mdescRight">An X-macro that lists every code of a <a class="el" href="class_bond_1_1_exception.html" title="Exception thrown for all types of errors in the Bond Runtime Library.">Bond::Exception</a>.  <br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:gaceb5f648a03d7dca17c65eea8c709041" id="r_gaceb5f648a03d7dca17c65eea8c709041"><td class="memItemLeft">BOND_API uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#gaceb5f648a03d7dca17c65eea8c709041">Bond::GetLibraryConfigurationFingerprint</a> ()</td></tr>
@@ -149,7 +154,34 @@ Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>These classes implement low-level utilities. </p>
-</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+</div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
+<a id="ga8fa2c0d7d73c4f0173813f8183898f59" name="ga8fa2c0d7d73c4f0173813f8183898f59"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8fa2c0d7d73c4f0173813f8183898f59">&#9670;&#160;</a></span>BOND_EXCEPTION_CODE_LIST</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define BOND_EXCEPTION_CODE_LIST</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Value:</b><div class="fragment"><div class="line">BOND_EXCEPTION_CODE(UNSPECIFIED)        \</div>
+<div class="line">BOND_EXCEPTION_CODE(INVALID_CBO)        \</div>
+<div class="line">BOND_EXCEPTION_CODE(UNRESOLVED_SYMBOL)  \</div>
+<div class="line">BOND_EXCEPTION_CODE(DUPLICATE_SYMBOL)   \</div>
+<div class="line">BOND_EXCEPTION_CODE(STACK_OVERFLOW)     \</div>
+<div class="line">BOND_EXCEPTION_CODE(INTERRUPTED)        \</div>
+<div class="line">BOND_EXCEPTION_CODE(SCRIPT_ERROR)       \</div>
+<div class="line">BOND_EXCEPTION_CODE(API_MISUSE)         \</div>
+<div class="line">BOND_EXCEPTION_CODE(IO_ERROR)           \</div>
+</div><!-- fragment -->
+<p>An X-macro that lists every code of a <a class="el" href="class_bond_1_1_exception.html" title="Exception thrown for all types of errors in the Bond Runtime Library.">Bond::Exception</a>. </p>
+<p>To use it, define BOND_EXCEPTION_CODE(code), expand BOND_EXCEPTION_CODE_LIST and then undefine BOND_EXCEPTION_CODE. The values of the codes are stable, so new ones must be added at the end. See <a class="el" href="class_bond_1_1_exception.html#a0a1350eb1de7fd9ed209a15e501eb939" title="An enumeration identifying the kinds of errors, so that an application can tell them apart without pa...">Bond::Exception::Code</a> for their meanings. </p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="gaddfc51c9828cd26838d2fb1e667592c3" name="gaddfc51c9828cd26838d2fb1e667592c3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gaddfc51c9828cd26838d2fb1e667592c3">&#9670;&#160;</a></span>CheckLibraryConfiguration()</h2>
 

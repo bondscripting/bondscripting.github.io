@@ -121,8 +121,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_bond_1_1
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:ab59972f249c6b37e3fcc5a5aa0b6cc55" id="r_ab59972f249c6b37e3fcc5a5aa0b6cc55"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab59972f249c6b37e3fcc5a5aa0b6cc55">VM</a> (<a class="el" href="class_bond_1_1_allocator.html">Allocator</a> &amp;allocator, const <a class="el" href="class_bond_1_1_code_segment.html">CodeSegment</a> &amp;codeSegment, size_t stackSize, <a class="el" href="class_bond_1_1_input_stream.html">InputStream</a> *stdIn=nullptr, <a class="el" href="class_bond_1_1_output_stream.html">OutputStream</a> *stdOut=nullptr, <a class="el" href="class_bond_1_1_output_stream.html">OutputStream</a> *stdErr=nullptr, <a class="el" href="class_bond_1_1_stream_factory.html">StreamFactory</a> *streamFactory=nullptr)</td></tr>
-<tr class="memdesc:ab59972f249c6b37e3fcc5a5aa0b6cc55"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a <a class="el" href="class_bond_1_1_v_m.html" title="A virtual machine that executes the Bond bytecode in a CodeSegment.">VM</a> object.  <br /></td></tr>
+<tr class="memitem:aaa400805f9dbaa555e65ac44d03db577" id="r_aaa400805f9dbaa555e65ac44d03db577"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aaa400805f9dbaa555e65ac44d03db577">VM</a> (<a class="el" href="class_bond_1_1_allocator.html">Allocator</a> &amp;allocator, const <a class="el" href="class_bond_1_1_code_segment.html">CodeSegment</a> &amp;codeSegment, size_t stackSize, <a class="el" href="class_bond_1_1_input_stream.html">InputStream</a> *stdIn=nullptr, <a class="el" href="class_bond_1_1_output_stream.html">OutputStream</a> *stdOut=nullptr, <a class="el" href="class_bond_1_1_output_stream.html">OutputStream</a> *stdErr=nullptr, <a class="el" href="class_bond_1_1_stream_factory.html">StreamFactory</a> *streamFactory=nullptr, void *userData=nullptr)</td></tr>
+<tr class="memdesc:aaa400805f9dbaa555e65ac44d03db577"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a <a class="el" href="class_bond_1_1_v_m.html" title="A virtual machine that executes the Bond bytecode in a CodeSegment.">VM</a> object.  <br /></td></tr>
 <tr class="memitem:accba99893a1c4bd2e5f0238a5927899d" id="r_accba99893a1c4bd2e5f0238a5927899d"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#accba99893a1c4bd2e5f0238a5927899d">~VM</a> ()</td></tr>
 <tr class="memdesc:accba99893a1c4bd2e5f0238a5927899d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroys the <a class="el" href="class_bond_1_1_v_m.html" title="A virtual machine that executes the Bond bytecode in a CodeSegment.">VM</a> and frees its stack.  <br /></td></tr>
 <tr class="memitem:ad7a8957bdac09ef035eb1c76281302d0" id="r_ad7a8957bdac09ef035eb1c76281302d0"><td class="memItemLeft"><a class="el" href="class_bond_1_1_allocator.html">Allocator</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ad7a8957bdac09ef035eb1c76281302d0">GetAllocator</a> () const</td></tr>
@@ -145,12 +145,22 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:ab1460f71e704e329c4bbc05a4b7c5011"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the adaptor wrapping the standard error stream given to the constructor.  <br /></td></tr>
 <tr class="memitem:ad5912c9f0153d01ebf6e8adab8bc4db6" id="r_ad5912c9f0153d01ebf6e8adab8bc4db6"><td class="memItemLeft"><a class="el" href="class_bond_1_1_stream_factory.html">StreamFactory</a> *&#160;</td><td class="memItemRight"><a class="el" href="#ad5912c9f0153d01ebf6e8adab8bc4db6">GetStreamFactory</a> ()</td></tr>
 <tr class="memdesc:ad5912c9f0153d01ebf6e8adab8bc4db6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the <a class="el" href="class_bond_1_1_stream_factory.html" title="An abstract interface for creating file streams without being coupled to any particular concrete type...">StreamFactory</a> given to the constructor, or null if there is none.  <br /></td></tr>
+<tr class="memitem:a14b255b25d17a90a22c76848caf9ca77" id="r_a14b255b25d17a90a22c76848caf9ca77"><td class="memItemLeft">void *&#160;</td><td class="memItemRight"><a class="el" href="#a14b255b25d17a90a22c76848caf9ca77">GetUserData</a> () const</td></tr>
+<tr class="memdesc:a14b255b25d17a90a22c76848caf9ca77"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the application-defined pointer given to the constructor or to <a class="el" href="#a9c66e074a5c2d442e710778e68347764" title="Sets the application-defined pointer returned by GetUserData(). It is neither owned nor dereferenced ...">SetUserData()</a>, or null if there is none.  <br /></td></tr>
+<tr class="memitem:a9c66e074a5c2d442e710778e68347764" id="r_a9c66e074a5c2d442e710778e68347764"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9c66e074a5c2d442e710778e68347764">SetUserData</a> (void *userData)</td></tr>
+<tr class="memdesc:a9c66e074a5c2d442e710778e68347764"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the application-defined pointer returned by <a class="el" href="#a14b255b25d17a90a22c76848caf9ca77" title="Returns the application-defined pointer given to the constructor or to SetUserData(),...">GetUserData()</a>. It is neither owned nor dereferenced by the <a class="el" href="class_bond_1_1_v_m.html" title="A virtual machine that executes the Bond bytecode in a CodeSegment.">VM</a>.  <br /></td></tr>
+<tr class="memitem:abadc6c448d7f93a376af93abfc2d5310" id="r_abadc6c448d7f93a376af93abfc2d5310"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#abadc6c448d7f93a376af93abfc2d5310">GetNativeStackLimit</a> () const</td></tr>
+<tr class="memdesc:abadc6c448d7f93a376af93abfc2d5310"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the number of bytes of the native stack that a call into the <a class="el" href="class_bond_1_1_v_m.html" title="A virtual machine that executes the Bond bytecode in a CodeSegment.">VM</a> may use.  <br /></td></tr>
+<tr class="memitem:ab94f854675c62dc705494683ee9f080b" id="r_ab94f854675c62dc705494683ee9f080b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab94f854675c62dc705494683ee9f080b">SetNativeStackLimit</a> (size_t nativeStackLimit)</td></tr>
+<tr class="memdesc:ab94f854675c62dc705494683ee9f080b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the number of bytes of the native stack that a call into the <a class="el" href="class_bond_1_1_v_m.html" title="A virtual machine that executes the Bond bytecode in a CodeSegment.">VM</a> may use before a stack overflow is raised.  <br /></td></tr>
 <tr class="memitem:a39c45888519f0dbd65247bd3d58db8d9" id="r_a39c45888519f0dbd65247bd3d58db8d9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a39c45888519f0dbd65247bd3d58db8d9">DumpCallStack</a> (<a class="el" href="class_bond_1_1_output_stream.html">OutputStream</a> &amp;stream) const</td></tr>
 <tr class="memdesc:a39c45888519f0dbd65247bd3d58db8d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes a description of every <a class="el" href="class_bond_1_1_stack_frame.html" title="The activation record of a function invoked by a VM.">StackFrame</a> on the call stack, from the top down, to the given stream.  <br /></td></tr>
+<tr class="memitem:a5a0e6d4d5cf7ce935060d6ed2bc62ce4" id="r_a5a0e6d4d5cf7ce935060d6ed2bc62ce4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5a0e6d4d5cf7ce935060d6ed2bc62ce4">DumpCallStack</a> (<a class="el" href="class_bond_1_1_output_stream.html">OutputStream</a> &amp;stream, size_t maxLength) const</td></tr>
+<tr class="memdesc:a5a0e6d4d5cf7ce935060d6ed2bc62ce4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes a description of the <a class="el" href="group__vm.html#gaa26b04bb3d53922d0775e28b6a2fdb73" title="The call stack of a VM.">StackFrames</a> on the call stack, from the top down, to the given stream, limited to a maximum length.  <br /></td></tr>
 <tr class="memitem:ad64b81f73d5a0aaffcadc9f539b340bc" id="r_ad64b81f73d5a0aaffcadc9f539b340bc"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad64b81f73d5a0aaffcadc9f539b340bc">DumpStackFrame</a> (<a class="el" href="class_bond_1_1_output_stream.html">OutputStream</a> &amp;stream, const <a class="el" href="class_bond_1_1_stack_frame.html">StackFrame</a> &amp;frame) const</td></tr>
 <tr class="memdesc:ad64b81f73d5a0aaffcadc9f539b340bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes a description of the given <a class="el" href="class_bond_1_1_stack_frame.html" title="The activation record of a function invoked by a VM.">StackFrame</a>, consisting of the signature of its function and the values of its arguments, to the given stream. If the frame is that of a <a class="el" href="namespace_bond.html">Bond</a> function suspended in a call to another function, the description is followed by "@ pc N", where N is the bytecode offset of the call instruction as listed by bondd.  <br /></td></tr>
-<tr class="memitem:a5aa338b3bb24012b7e4df3705959cf59" id="r_a5aa338b3bb24012b7e4df3705959cf59"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5aa338b3bb24012b7e4df3705959cf59">RaiseError</a> (const char *format,...) const</td></tr>
-<tr class="memdesc:a5aa338b3bb24012b7e4df3705959cf59"><td class="mdescLeft">&#160;</td><td class="mdescRight">Throws a <a class="el" href="class_bond_1_1_exception.html" title="Exception thrown for all types of errors in the Bond Runtime Library.">Bond::Exception</a> whose message is the formatted error message followed by a dump of the call stack.  <br /></td></tr>
+<tr class="memitem:a1287e8198945bb972320506f1f67b544" id="r_a1287e8198945bb972320506f1f67b544"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1287e8198945bb972320506f1f67b544">RaiseError</a> (<a class="el" href="class_bond_1_1_exception.html#a0a1350eb1de7fd9ed209a15e501eb939">Exception::Code</a> code, const char *format,...) const</td></tr>
+<tr class="memdesc:a1287e8198945bb972320506f1f67b544"><td class="mdescLeft">&#160;</td><td class="mdescRight">Throws a <a class="el" href="class_bond_1_1_exception.html" title="Exception thrown for all types of errors in the Bond Runtime Library.">Bond::Exception</a> whose message is the formatted error message followed by a dump of the call stack. The frames in the middle of a deep call stack are omitted so that the dump fits in the message.  <br /></td></tr>
 <tr class="memitem:ab237af34df02528077249a78b5cf7c62" id="r_ab237af34df02528077249a78b5cf7c62"><td class="memTemplParams" colspan="2">template&lt;typename ReturnType, typename... Args&gt; </td></tr>
 <tr class="memitem:ab237af34df02528077249a78b5cf7c62 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab237af34df02528077249a78b5cf7c62">CallFunction</a> (const <a class="el" href="class_bond_1_1_qualified_name.html">QualifiedName</a> &amp;functionName, ReturnType *returnAddress, Args... args)</td></tr>
 <tr class="memdesc:ab237af34df02528077249a78b5cf7c62"><td class="mdescLeft">&#160;</td><td class="mdescRight">Invokes a function that returns a value with the given arguments.  <br /></td></tr>
@@ -169,7 +179,12 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a874b6d2b3f1d349a66feda9fa82cda07" id="r_a874b6d2b3f1d349a66feda9fa82cda07"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; </td></tr>
 <tr class="memitem:a874b6d2b3f1d349a66feda9fa82cda07 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a874b6d2b3f1d349a66feda9fa82cda07">CallVoidFunction</a> (const <a class="el" href="struct_bond_1_1_function.html">Function</a> &amp;function, Args... args)</td></tr>
 <tr class="memdesc:a874b6d2b3f1d349a66feda9fa82cda07"><td class="mdescLeft">&#160;</td><td class="mdescRight">Invokes a function that returns void with the given arguments.  <br /></td></tr>
-<tr class="memitem:a98c07ee98e2ca498c3ef71d6a1d29645" id="r_a98c07ee98e2ca498c3ef71d6a1d29645"><td class="memItemLeft"><a class="el" href="#ab59972f249c6b37e3fcc5a5aa0b6cc55">VM</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a98c07ee98e2ca498c3ef71d6a1d29645">operator=</a> (const <a class="el" href="#ab59972f249c6b37e3fcc5a5aa0b6cc55">VM</a> &amp;other)=delete</td></tr>
+<tr class="memitem:a98c07ee98e2ca498c3ef71d6a1d29645" id="r_a98c07ee98e2ca498c3ef71d6a1d29645"><td class="memItemLeft"><a class="el" href="#aaa400805f9dbaa555e65ac44d03db577">VM</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a98c07ee98e2ca498c3ef71d6a1d29645">operator=</a> (const <a class="el" href="#aaa400805f9dbaa555e65ac44d03db577">VM</a> &amp;other)=delete</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
+Static Public Attributes</h2></td></tr>
+<tr class="memitem:af45b113bc5a7c4dbb2ba3a7f821411b4" id="r_af45b113bc5a7c4dbb2ba3a7f821411b4"><td class="memItemLeft">static const size_t&#160;</td><td class="memItemRight"><a class="el" href="#af45b113bc5a7c4dbb2ba3a7f821411b4">DEFAULT_NATIVE_STACK_LIMIT</a> = 512 * 1024</td></tr>
+<tr class="memdesc:af45b113bc5a7c4dbb2ba3a7f821411b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">The initial value of <a class="el" href="#abadc6c448d7f93a376af93abfc2d5310" title="Returns the number of bytes of the native stack that a call into the VM may use.">GetNativeStackLimit()</a>, in bytes.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-friends" class="groupheader"><a id="friends" name="friends"></a>
 Friends</h2></td></tr>
@@ -177,12 +192,14 @@ Friends</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>A virtual machine that executes the <a class="el" href="namespace_bond.html">Bond</a> bytecode in a <a class="el" href="class_bond_1_1_code_segment.html" title="Collection of functions, static initializers and data loaded from CBO files.">CodeSegment</a>. </p>
-<p>A <a class="el" href="class_bond_1_1_v_m.html" title="A virtual machine that executes the Bond bytecode in a CodeSegment.">VM</a> owns a stack of a fixed size on which the frames of invoked functions are allocated. It executes <a class="el" href="namespace_bond.html">Bond</a> functions by interpreting their bytecode and invokes native functions through their bound <a class="el" href="group__api.html#ga7bf93af8c357376bdb44bab75cd31b6c" title="A C++ function that implements a function declared native in Bond.">NativeFunction</a>. Functions are invoked from native code with <a class="el" href="#ab237af34df02528077249a78b5cf7c62" title="Invokes a function that returns a value with the given arguments.">CallFunction()</a>, <a class="el" href="#a2a7e729838b5f3af3c2b4cdd311a1af8" title="Invokes a function that returns void with the given arguments.">CallVoidFunction()</a> or an <a class="el" href="class_bond_1_1_invocation.html" title="Sets up and invokes a call to a Bond function from native code.">Invocation</a>. Errors detected while executing code, such as a stack overflow, are reported by throwing a <a class="el" href="class_bond_1_1_exception.html" title="Exception thrown for all types of errors in the Bond Runtime Library.">Bond::Exception</a> whose message includes a dump of the call stack. See <a class="el" href="class_bond_1_1_exception.html" title="Exception thrown for all types of errors in the Bond Runtime Library.">Exception</a> for the exceptions that <a class="el" href="namespace_bond.html">Bond</a> throws and for the state of the <a class="el" href="class_bond_1_1_v_m.html" title="A virtual machine that executes the Bond bytecode in a CodeSegment.">VM</a> after one propagates out of a call.</p>
+<p>A <a class="el" href="class_bond_1_1_v_m.html" title="A virtual machine that executes the Bond bytecode in a CodeSegment.">VM</a> owns a stack of a fixed size on which the frames of invoked functions are allocated. It executes <a class="el" href="namespace_bond.html">Bond</a> functions by interpreting their bytecode and invokes native functions through their bound <a class="el" href="group__api.html#ga7bf93af8c357376bdb44bab75cd31b6c" title="A C++ function that implements a function declared native in Bond.">NativeFunction</a>. Functions are invoked from native code with <a class="el" href="#ab237af34df02528077249a78b5cf7c62" title="Invokes a function that returns a value with the given arguments.">CallFunction()</a>, <a class="el" href="#a2a7e729838b5f3af3c2b4cdd311a1af8" title="Invokes a function that returns void with the given arguments.">CallVoidFunction()</a> or an <a class="el" href="class_bond_1_1_invocation.html" title="Sets up and invokes a call to a Bond function from native code.">Invocation</a>. Errors detected while executing code, such as a stack overflow, are reported by throwing a <a class="el" href="class_bond_1_1_exception.html" title="Exception thrown for all types of errors in the Bond Runtime Library.">Bond::Exception</a> whose code identifies the kind of error and whose message includes a dump of the call stack. See <a class="el" href="class_bond_1_1_exception.html" title="Exception thrown for all types of errors in the Bond Runtime Library.">Exception</a> for the exceptions that <a class="el" href="namespace_bond.html">Bond</a> throws and for the state of the <a class="el" href="class_bond_1_1_v_m.html" title="A virtual machine that executes the Bond bytecode in a CodeSegment.">VM</a> after one propagates out of a call.</p>
+<p>Native functions find the host objects that a <a class="el" href="class_bond_1_1_v_m.html" title="A virtual machine that executes the Bond bytecode in a CodeSegment.">VM</a> runs on behalf of through <a class="el" href="#a14b255b25d17a90a22c76848caf9ca77" title="Returns the application-defined pointer given to the constructor or to SetUserData(),...">GetUserData()</a>, and the objects that a particular binding stands for through <a class="el" href="class_bond_1_1_stack_frame.html#a7dc2cdbdc7fad9b35c3a55dfc5cf3dff" title="Returns the user data of the NativeFunctionBinding bound to the function of the stack frame,...">StackFrame::GetNativeUserData()</a>.</p>
+<p>Calls between <a class="el" href="namespace_bond.html">Bond</a> functions also use the native stack of the calling thread, so deep recursion is bounded by both the size of the <a class="el" href="class_bond_1_1_v_m.html" title="A virtual machine that executes the Bond bytecode in a CodeSegment.">VM</a> stack and <a class="el" href="#ab94f854675c62dc705494683ee9f080b" title="Sets the number of bytes of the native stack that a call into the VM may use before a stack overflow ...">SetNativeStackLimit()</a>.</p>
 <p>The <a class="el" href="class_bond_1_1_v_m.html" title="A virtual machine that executes the Bond bytecode in a CodeSegment.">VM</a> does not call the static initializers of the <a class="el" href="class_bond_1_1_code_segment.html" title="Collection of functions, static initializers and data loaded from CBO files.">CodeSegment</a>; an application typically calls <a class="el" href="class_bond_1_1_code_segment.html#a3b12b123eae9a06ec67e766995f510fd" title="Calls all static initializer functions in this code segment.">CodeSegment::CallStaticInitializers()</a> before invoking its entry point.</p>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="class_bond_1_1_cbo_loader.html" title="Loads CBO modules and resolves their native function bindings.">CboLoader</a>, <a class="el" href="class_bond_1_1_code_segment.html" title="Collection of functions, static initializers and data loaded from CBO files.">CodeSegment</a>, <a class="el" href="class_bond_1_1_invocation.html" title="Sets up and invokes a call to a Bond function from native code.">Invocation</a>, <a class="el" href="class_bond_1_1_stack_frame.html" title="The activation record of a function invoked by a VM.">StackFrame</a> </dd></dl>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="ab59972f249c6b37e3fcc5a5aa0b6cc55" name="ab59972f249c6b37e3fcc5a5aa0b6cc55"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab59972f249c6b37e3fcc5a5aa0b6cc55">&#9670;&#160;</a></span>VM()</h2>
+<a id="aaa400805f9dbaa555e65ac44d03db577" name="aaa400805f9dbaa555e65ac44d03db577"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaa400805f9dbaa555e65ac44d03db577">&#9670;&#160;</a></span>VM()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -220,7 +237,12 @@ Friends</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="class_bond_1_1_stream_factory.html">StreamFactory</a> *</td>          <td class="paramname"><span class="paramname"><em>streamFactory</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="class_bond_1_1_stream_factory.html">StreamFactory</a> *</td>          <td class="paramname"><span class="paramname"><em>streamFactory</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>userData</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -235,6 +257,7 @@ Friends</h2></td></tr>
     <tr><td class="paramname">stdOut</td><td>The stream wrapped by the adaptor returned by <a class="el" href="#a274a4bb0619cc8e09b974696cf6fc27b" title="Returns the adaptor wrapping the standard output stream given to the constructor.">GetStdOut()</a>, or null. </td></tr>
     <tr><td class="paramname">stdErr</td><td>The stream wrapped by the adaptor returned by <a class="el" href="#ab1460f71e704e329c4bbc05a4b7c5011" title="Returns the adaptor wrapping the standard error stream given to the constructor.">GetStdErr()</a>, or null. </td></tr>
     <tr><td class="paramname">streamFactory</td><td>The factory used by the <a class="el" href="namespace_bond.html">Bond</a> Standard Library to open files, or null. None of the streams nor the factory are owned by the <a class="el" href="class_bond_1_1_v_m.html" title="A virtual machine that executes the Bond bytecode in a CodeSegment.">VM</a>, so they must remain valid for as long as the <a class="el" href="class_bond_1_1_v_m.html" title="A virtual machine that executes the Bond bytecode in a CodeSegment.">VM</a> uses them. </td></tr>
+    <tr><td class="paramname">userData</td><td>The initial value returned by <a class="el" href="#a14b255b25d17a90a22c76848caf9ca77" title="Returns the application-defined pointer given to the constructor or to SetUserData(),...">GetUserData()</a>. It is neither owned nor dereferenced by the <a class="el" href="class_bond_1_1_v_m.html" title="A virtual machine that executes the Bond bytecode in a CodeSegment.">VM</a>. </td></tr>
   </table>
   </dd>
 </dl>
@@ -472,7 +495,7 @@ template&lt;typename... Args&gt; </div>
 </div>
 </div>
 <a id="a39c45888519f0dbd65247bd3d58db8d9" name="a39c45888519f0dbd65247bd3d58db8d9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a39c45888519f0dbd65247bd3d58db8d9">&#9670;&#160;</a></span>DumpCallStack()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a39c45888519f0dbd65247bd3d58db8d9">&#9670;&#160;</a></span>DumpCallStack() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -490,6 +513,36 @@ template&lt;typename... Args&gt; </div>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">stream</td><td>The stream to which the call stack is written. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a5a0e6d4d5cf7ce935060d6ed2bc62ce4" name="a5a0e6d4d5cf7ce935060d6ed2bc62ce4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5a0e6d4d5cf7ce935060d6ed2bc62ce4">&#9670;&#160;</a></span>DumpCallStack() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Bond::VM::DumpCallStack </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_bond_1_1_output_stream.html">OutputStream</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>stream</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>maxLength</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Writes a description of the <a class="el" href="group__vm.html#gaa26b04bb3d53922d0775e28b6a2fdb73" title="The call stack of a VM.">StackFrames</a> on the call stack, from the top down, to the given stream, limited to a maximum length. </p>
+<p>If the description of every <a class="el" href="class_bond_1_1_stack_frame.html" title="The activation record of a function invoked by a VM.">StackFrame</a> does not fit, the ones in the middle are replaced with the line "... N frames omitted ...", so that both the function being executed and the one through which the application entered the <a class="el" href="class_bond_1_1_v_m.html" title="A virtual machine that executes the Bond bytecode in a CodeSegment.">VM</a> are shown. Overly long lines are truncated. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">stream</td><td>The stream to which the call stack is written. </td></tr>
+    <tr><td class="paramname">maxLength</td><td>The maximum number of bytes to write. Nothing is written if it is too small for the line that replaces the omitted frames. </td></tr>
   </table>
   </dd>
 </dl>
@@ -674,6 +727,33 @@ template&lt;typename... Args&gt; </div>
 
 </div>
 </div>
+<a id="abadc6c448d7f93a376af93abfc2d5310" name="abadc6c448d7f93a376af93abfc2d5310"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abadc6c448d7f93a376af93abfc2d5310">&#9670;&#160;</a></span>GetNativeStackLimit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t Bond::VM::GetNativeStackLimit </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the number of bytes of the native stack that a call into the <a class="el" href="class_bond_1_1_v_m.html" title="A virtual machine that executes the Bond bytecode in a CodeSegment.">VM</a> may use. </p>
+
+</div>
+</div>
 <a id="ab1460f71e704e329c4bbc05a4b7c5011" name="ab1460f71e704e329c4bbc05a4b7c5011"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab1460f71e704e329c4bbc05a4b7c5011">&#9670;&#160;</a></span>GetStdErr()</h2>
 
@@ -782,6 +862,34 @@ template&lt;typename... Args&gt; </div>
 
 </div>
 </div>
+<a id="a14b255b25d17a90a22c76848caf9ca77" name="a14b255b25d17a90a22c76848caf9ca77"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a14b255b25d17a90a22c76848caf9ca77">&#9670;&#160;</a></span>GetUserData()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void * Bond::VM::GetUserData </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the application-defined pointer given to the constructor or to <a class="el" href="#a9c66e074a5c2d442e710778e68347764" title="Sets the application-defined pointer returned by GetUserData(). It is neither owned nor dereferenced ...">SetUserData()</a>, or null if there is none. </p>
+<p>Native functions reach it through <span class="tt">frame.GetVM().<a class="el" href="#a14b255b25d17a90a22c76848caf9ca77" title="Returns the application-defined pointer given to the constructor or to SetUserData(),...">GetUserData()</a></span>, which lets them find the host objects that the <a class="el" href="class_bond_1_1_v_m.html" title="A virtual machine that executes the Bond bytecode in a CodeSegment.">VM</a> runs on behalf of, without resorting to globals. </p>
+
+</div>
+</div>
 <a id="a98c07ee98e2ca498c3ef71d6a1d29645" name="a98c07ee98e2ca498c3ef71d6a1d29645"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a98c07ee98e2ca498c3ef71d6a1d29645">&#9670;&#160;</a></span>operator=()</h2>
 
@@ -792,9 +900,9 @@ template&lt;typename... Args&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="#ab59972f249c6b37e3fcc5a5aa0b6cc55">VM</a> &amp; Bond::VM::operator= </td>
+          <td class="memname"><a class="el" href="#aaa400805f9dbaa555e65ac44d03db577">VM</a> &amp; Bond::VM::operator= </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="#ab59972f249c6b37e3fcc5a5aa0b6cc55">VM</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="#aaa400805f9dbaa555e65ac44d03db577">VM</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -807,8 +915,8 @@ template&lt;typename... Args&gt; </div>
 
 </div>
 </div>
-<a id="a5aa338b3bb24012b7e4df3705959cf59" name="a5aa338b3bb24012b7e4df3705959cf59"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5aa338b3bb24012b7e4df3705959cf59">&#9670;&#160;</a></span>RaiseError()</h2>
+<a id="a1287e8198945bb972320506f1f67b544" name="a1287e8198945bb972320506f1f67b544"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1287e8198945bb972320506f1f67b544">&#9670;&#160;</a></span>RaiseError()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -816,6 +924,11 @@ template&lt;typename... Args&gt; </div>
         <tr>
           <td class="memname">void Bond::VM::RaiseError </td>
           <td>(</td>
+          <td class="paramtype"><a class="el" href="class_bond_1_1_exception.html#a0a1350eb1de7fd9ed209a15e501eb939">Exception::Code</a></td>          <td class="paramname"><span class="paramname"><em>code</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
           <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>format</em></span>, </td>
         </tr>
         <tr>
@@ -826,10 +939,78 @@ template&lt;typename... Args&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Throws a <a class="el" href="class_bond_1_1_exception.html" title="Exception thrown for all types of errors in the Bond Runtime Library.">Bond::Exception</a> whose message is the formatted error message followed by a dump of the call stack. </p>
+<p>Throws a <a class="el" href="class_bond_1_1_exception.html" title="Exception thrown for all types of errors in the Bond Runtime Library.">Bond::Exception</a> whose message is the formatted error message followed by a dump of the call stack. The frames in the middle of a deep call stack are omitted so that the dump fits in the message. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
+    <tr><td class="paramname">code</td><td>The kind of error. Native functions that reject invalid arguments should use <a class="el" href="class_bond_1_1_exception.html#a0a1350eb1de7fd9ed209a15e501eb939af6218d283bac4803b0b6c7bf4704392a">Exception::SCRIPT_ERROR</a>. </td></tr>
     <tr><td class="paramname">format</td><td>A printf-style format string for the error message. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ab94f854675c62dc705494683ee9f080b" name="ab94f854675c62dc705494683ee9f080b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab94f854675c62dc705494683ee9f080b">&#9670;&#160;</a></span>SetNativeStackLimit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Bond::VM::SetNativeStackLimit </td>
+          <td>(</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>nativeStackLimit</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets the number of bytes of the native stack that a call into the <a class="el" href="class_bond_1_1_v_m.html" title="A virtual machine that executes the Bond bytecode in a CodeSegment.">VM</a> may use before a stack overflow is raised. </p>
+<p>The amount is measured from the outermost call made by the application, and includes what is used by native functions and by the <a class="el" href="namespace_bond.html">Bond</a> functions that they call. It must be less than what remains of the calling thread's stack, with room to spare for native functions, which are not interrupted, and for raising the error. Each call to a <a class="el" href="namespace_bond.html">Bond</a> function uses a few hundred bytes in an optimized build and several kilobytes in a debug build.</p>
+<p>A new limit takes effect at the next outermost call. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">nativeStackLimit</td><td>The new limit in bytes. Defaults to DEFAULT_NATIVE_STACK_LIMIT. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a9c66e074a5c2d442e710778e68347764" name="a9c66e074a5c2d442e710778e68347764"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c66e074a5c2d442e710778e68347764">&#9670;&#160;</a></span>SetUserData()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Bond::VM::SetUserData </td>
+          <td>(</td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>userData</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets the application-defined pointer returned by <a class="el" href="#a14b255b25d17a90a22c76848caf9ca77" title="Returns the application-defined pointer given to the constructor or to SetUserData(),...">GetUserData()</a>. It is neither owned nor dereferenced by the <a class="el" href="class_bond_1_1_v_m.html" title="A virtual machine that executes the Bond bytecode in a CodeSegment.">VM</a>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">userData</td><td>The new value. </td></tr>
   </table>
   </dd>
 </dl>
@@ -856,6 +1037,31 @@ template&lt;typename... Args&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="af45b113bc5a7c4dbb2ba3a7f821411b4" name="af45b113bc5a7c4dbb2ba3a7f821411b4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af45b113bc5a7c4dbb2ba3a7f821411b4">&#9670;&#160;</a></span>DEFAULT_NATIVE_STACK_LIMIT</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const size_t Bond::VM::DEFAULT_NATIVE_STACK_LIMIT = 512 * 1024</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The initial value of <a class="el" href="#abadc6c448d7f93a376af93abfc2d5310" title="Returns the number of bytes of the native stack that a call into the VM may use.">GetNativeStackLimit()</a>, in bytes. </p>
 
 </div>
 </div>

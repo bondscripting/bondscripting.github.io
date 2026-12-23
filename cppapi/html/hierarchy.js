@@ -2,6 +2,7 @@ var hierarchy =
 [
     [ "Bond::Value::[struct].mString", "struct_bond_1_1_value_1_1_0fstruct_0e_8m_string.html", null ],
     [ "Bond::Function::[union].__unnamed0__", "union_bond_1_1_function_1_1_0funion_0e_8____unnamed0____.html", null ],
+    [ "Bond::Function::[union].__unnamed1__", "union_bond_1_1_function_1_1_0funion_0e_8____unnamed1____.html", null ],
     [ "Bond::Allocator::AlignedDeallocator&lt; T &gt;", "struct_bond_1_1_allocator_1_1_aligned_deallocator.html", null ],
     [ "Bond::Allocator::AlignedObjectDeallocator&lt; T &gt;", "struct_bond_1_1_allocator_1_1_aligned_object_deallocator.html", null ],
     [ "Bond::Allocator", "class_bond_1_1_allocator.html", [

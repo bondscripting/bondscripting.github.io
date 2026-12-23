@@ -6,6 +6,7 @@ var class_bond_1_1_stack_frame =
     [ "GetArg", "class_bond_1_1_stack_frame.html#a807a4f78cab0cc55d3cd89feded825b6", null ],
     [ "GetCollector", "class_bond_1_1_stack_frame.html#a1b5fddec4c4385f16b9b4525f546ce06", null ],
     [ "GetCollector", "class_bond_1_1_stack_frame.html#a99a9cc3c855513402482336c79f8a298", null ],
+    [ "GetNativeUserData", "class_bond_1_1_stack_frame.html#a7dc2cdbdc7fad9b35c3a55dfc5cf3dff", null ],
     [ "GetVM", "class_bond_1_1_stack_frame.html#a2f2803c4d6fe200eb23b96e3781d8228", null ],
     [ "GetVM", "class_bond_1_1_stack_frame.html#a938a905815455ee0de0f7d7ccd292294", null ],
     [ "operator=", "class_bond_1_1_stack_frame.html#a21a69e1495c4c86a956d7ffb8a98d4eb", null ],

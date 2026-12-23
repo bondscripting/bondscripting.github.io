@@ -1,7 +1,7 @@
 var class_bond_1_1_stream =
 [
-    [ "off_t", "class_bond_1_1_stream.html#a6314350315fb68539f436be332b8419d", null ],
-    [ "pos_t", "class_bond_1_1_stream.html#a489b6b37c5ef8c0101dbee13bb83acd7", null ],
+    [ "off_t", "class_bond_1_1_stream.html#a84dcd43d4700f427d7895ed227754293", null ],
+    [ "pos_t", "class_bond_1_1_stream.html#a7aba4c2e6516eb68584cc3848efc0a82", null ],
     [ "~Stream", "class_bond_1_1_stream.html#a655ad666aaf7d5771d4fb4f2f4a84e3c", null ],
     [ "AddOffset", "class_bond_1_1_stream.html#a792ecc29f09dd22a4136d42ca1cd31a9", null ],
     [ "ClearError", "class_bond_1_1_stream.html#a7be46eaad9e3ad1223dd74c80e575dd7", null ],

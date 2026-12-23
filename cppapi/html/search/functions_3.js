@@ -10,6 +10,6 @@ var searchData=
   ['defaultallocator_7',['DefaultAllocator',['../class_bond_1_1_default_allocator.html#ac4525ad743ccc9465027c60379c21f79',1,'Bond::DefaultAllocator']]],
   ['disassemble_8',['Disassemble',['../class_bond_1_1_disassembler.html#a81ce78f48b74ec9aa36693443639fbb0',1,'Bond::Disassembler::Disassemble(const void *byteCode, size_t length, OutputStream &amp;outputStream)'],['../class_bond_1_1_disassembler.html#ae13479fff30f7f049a30696400fc4dad',1,'Bond::Disassembler::Disassemble(InputStream &amp;cboStream, OutputStream &amp;outputStream)']]],
   ['disassembler_9',['Disassembler',['../class_bond_1_1_disassembler.html#ae8816b32366a16afde4ef05abb7ef386',1,'Bond::Disassembler']]],
-  ['dumpcallstack_10',['DumpCallStack',['../class_bond_1_1_v_m.html#a39c45888519f0dbd65247bd3d58db8d9',1,'Bond::VM']]],
+  ['dumpcallstack_10',['DumpCallStack',['../class_bond_1_1_v_m.html#a39c45888519f0dbd65247bd3d58db8d9',1,'Bond::VM::DumpCallStack(OutputStream &amp;stream) const'],['../class_bond_1_1_v_m.html#a5a0e6d4d5cf7ce935060d6ed2bc62ce4',1,'Bond::VM::DumpCallStack(OutputStream &amp;stream, size_t maxLength) const']]],
   ['dumpstackframe_11',['DumpStackFrame',['../class_bond_1_1_v_m.html#ad64b81f73d5a0aaffcadc9f539b340bc',1,'Bond::VM']]]
 ];

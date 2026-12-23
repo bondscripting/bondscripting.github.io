@@ -23,7 +23,7 @@ var searchData=
   ['erff_20',['ErfF',['../namespace_bond.html#a84fdf11941743a1c0c1112ee085c1466',1,'Bond']]],
   ['error_21',['Error',['../group__error.html',1,'']]],
   ['error_2eh_22',['error.h',['../error_8h.html',1,'']]],
-  ['exception_23',['Exception',['../class_bond_1_1_exception.html',1,'Bond::Exception'],['../class_bond_1_1_exception.html#ae294ac00bbe8151e0667626215d7bb52',1,'Bond::Exception::Exception()'],['../class_bond_1_1_exception.html#a3858fb02ca2bba5fecd6e47258016de1',1,'Bond::Exception::Exception(const char *format,...)']]],
+  ['exception_23',['Exception',['../class_bond_1_1_exception.html',1,'Bond::Exception'],['../class_bond_1_1_exception.html#aed76a1d8e7cf62c310e20187337cc8de',1,'Bond::Exception::Exception(Code code)'],['../class_bond_1_1_exception.html#a52e262529922da239d8749c0feb2c242',1,'Bond::Exception::Exception(Code code, const char *format,...)']]],
   ['exp2d_24',['Exp2D',['../namespace_bond.html#aa483d4c02713248afe650e49133d4988',1,'Bond']]],
   ['exp2f_25',['Exp2F',['../namespace_bond.html#a0b17a786e734100960ce143545bc1836',1,'Bond']]],
   ['expandapitypemnemonic_26',['ExpandApiTypeMnemonic',['../group__types.html#ga5b04b1487481090eaf7c6b622db10605',1,'Bond']]],
