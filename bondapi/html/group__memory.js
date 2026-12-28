@@ -10,5 +10,8 @@ var group__memory =
     [ "Bond::Free", "group__memory.html#ga08da36fe054ef1e3fbf0e8322487c66e", null ],
     [ "Bond::FreeAligned", "group__memory.html#ga8c52c5a12996d27c823cd8252909d5e3", null ],
     [ "Bond::GetCollector", "group__memory.html#gac435c9b185d74ec9cabe047e64c7f698", null ],
-    [ "Bond::Memcpy", "group__memory.html#ga56f6d2885fc851b9489fc665bbd74fa5", null ]
+    [ "Bond::Memcmp", "group__memory.html#ga2d40d1966292c98fbefbe982c498a100", null ],
+    [ "Bond::Memcpy", "group__memory.html#ga56f6d2885fc851b9489fc665bbd74fa5", null ],
+    [ "Bond::Memmove", "group__memory.html#ga436fb4facee361f1fb55f083994a2c0e", null ],
+    [ "Bond::Memset", "group__memory.html#gac84886ce8be2e508ea2a147a720dee7f", null ]
 ];

@@ -17,6 +17,7 @@ var struct_bond_1_1_input_stream =
     [ "ScanF", "struct_bond_1_1_input_stream.html#ab44562cf3376a42c7316dbb6bd055758", null ],
     [ "ScanI", "struct_bond_1_1_input_stream.html#a502c9ab5a63bf64cbf8900451379ad3d", null ],
     [ "ScanL", "struct_bond_1_1_input_stream.html#ab8891151b97df5507d4069268c1744ec", null ],
+    [ "ScanLine", "struct_bond_1_1_input_stream.html#a8885a6403a7403ef1f453b031f5feda2", null ],
     [ "ScanStr", "struct_bond_1_1_input_stream.html#a32bcbdac74cd56824a8d687f72640f34", null ],
     [ "ScanUI", "struct_bond_1_1_input_stream.html#ab19ce53f4adbeff3f28c3a1759a4b453", null ],
     [ "ScanUL", "struct_bond_1_1_input_stream.html#a5409cb3a8ac7162261bf7e90ff244167", null ],

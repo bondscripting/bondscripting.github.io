@@ -26,7 +26,13 @@ var searchData=
   ['createinputstream_23',['CreateInputStream',['../group__io.html#gab785d4e797cc8f8d7f896af22cd7c4e7',1,'Bond']]],
   ['createinputstreamcollected_24',['CreateInputStreamCollected',['../group__io.html#gae2201ca92519d5af792741e45c35c456',1,'Bond']]],
   ['createinputstreamwithcollector_25',['CreateInputStreamWithCollector',['../group__io.html#gae1a010fc6d53b270fb8ea52c7ed93f58',1,'Bond']]],
-  ['createoutputstream_26',['CreateOutputStream',['../group__io.html#gaf9d7124f1e46e6a2989c4058f2b05f7d',1,'Bond']]],
-  ['createoutputstreamcollected_27',['CreateOutputStreamCollected',['../group__io.html#ga85d444d738a40bcb9aac695c43a99fdf',1,'Bond']]],
-  ['createoutputstreamwithcollector_28',['CreateOutputStreamWithCollector',['../group__io.html#ga03d374e3e2e9ed8d3311c3aadc5dc559',1,'Bond']]]
+  ['creatememoryinputstream_26',['CreateMemoryInputStream',['../group__io.html#gaee9df40a06d361e37b19da4c2ca0b418',1,'Bond']]],
+  ['creatememoryinputstreamcollected_27',['CreateMemoryInputStreamCollected',['../group__io.html#ga15a4ef8574d46c975556dbbd40ac84d4',1,'Bond']]],
+  ['creatememoryinputstreamwithcollector_28',['CreateMemoryInputStreamWithCollector',['../group__io.html#ga8153caa2a39bc0aa297df18262b088c2',1,'Bond']]],
+  ['creatememoryoutputstream_29',['CreateMemoryOutputStream',['../group__io.html#ga0d30f92f74a041e64145774b67e59598',1,'Bond']]],
+  ['creatememoryoutputstreamcollected_30',['CreateMemoryOutputStreamCollected',['../group__io.html#gabb6a6766b533082a03f7b7637c32d40b',1,'Bond']]],
+  ['creatememoryoutputstreamwithcollector_31',['CreateMemoryOutputStreamWithCollector',['../group__io.html#ga229a23612d73b660d0258fed1a2a34dc',1,'Bond']]],
+  ['createoutputstream_32',['CreateOutputStream',['../group__io.html#gaf9d7124f1e46e6a2989c4058f2b05f7d',1,'Bond']]],
+  ['createoutputstreamcollected_33',['CreateOutputStreamCollected',['../group__io.html#ga85d444d738a40bcb9aac695c43a99fdf',1,'Bond']]],
+  ['createoutputstreamwithcollector_34',['CreateOutputStreamWithCollector',['../group__io.html#ga03d374e3e2e9ed8d3311c3aadc5dc559',1,'Bond']]]
 ];

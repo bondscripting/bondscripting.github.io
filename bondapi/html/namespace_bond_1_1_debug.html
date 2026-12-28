@@ -120,8 +120,44 @@ Functions</h2></td></tr>
 <tr class="memdesc:ad5cde338dbb3f52e7493fc5458e5fe73"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stops the program in the native debugger if one is attached. Does nothing otherwise, so calls can be left in scripts that run without a debugger.  <br /></td></tr>
 <tr class="memitem:afd50ecf70f9f25cfec771256029bb68a" id="r_afd50ecf70f9f25cfec771256029bb68a"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#afd50ecf70f9f25cfec771256029bb68a">IsDebuggerPresent</a> ()</td></tr>
 <tr class="memdesc:afd50ecf70f9f25cfec771256029bb68a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether a native debugger is attached to the process.  <br /></td></tr>
+<tr class="memitem:a25463436037f06ef9cff8f8ded6af5a7" id="r_a25463436037f06ef9cff8f8ded6af5a7"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a25463436037f06ef9cff8f8ded6af5a7">Assert</a> (bool condition, const char *message)</td></tr>
+<tr class="memdesc:a25463436037f06ef9cff8f8ded6af5a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Raises an error if a condition is false.  <br /></td></tr>
+<tr class="memitem:a803d65f7aab5a8c01aba975a7fbbaf8f" id="r_a803d65f7aab5a8c01aba975a7fbbaf8f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a803d65f7aab5a8c01aba975a7fbbaf8f">Fail</a> (const char *message)</td></tr>
+<tr class="memdesc:a803d65f7aab5a8c01aba975a7fbbaf8f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Raises an error unconditionally.  <br /></td></tr>
+<tr class="memitem:a6c7b154d6a3c9ca28e437e48a8ac14de" id="r_a6c7b154d6a3c9ca28e437e48a8ac14de"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a6c7b154d6a3c9ca28e437e48a8ac14de">PrintCallStack</a> ()</td></tr>
+<tr class="memdesc:a6c7b154d6a3c9ca28e437e48a8ac14de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes the <a class="el" href="namespace_bond.html">Bond</a> call stack to the virtual machine's standard error stream, starting with this function. Does nothing if there is no standard error stream.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="a25463436037f06ef9cff8f8ded6af5a7" name="a25463436037f06ef9cff8f8ded6af5a7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a25463436037f06ef9cff8f8ded6af5a7">&#9670;&#160;</a></span>Assert()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Bond::Debug::Assert </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>condition</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>message</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Raises an error if a condition is false. </p>
+<p>The error stops the script, and the host receives an exception with the message and the <a class="el" href="namespace_bond.html">Bond</a> call stack. The condition is checked in every build of <a class="el" href="namespace_bond.html">Bond</a>. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">condition</td><td>The condition that is expected to be true. </td></tr>
+    <tr><td class="paramname">message</td><td>A description of the error. May be null. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="ad5cde338dbb3f52e7493fc5458e5fe73" name="ad5cde338dbb3f52e7493fc5458e5fe73"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad5cde338dbb3f52e7493fc5458e5fe73">&#9670;&#160;</a></span>Break()</h2>
 
@@ -142,6 +178,31 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a803d65f7aab5a8c01aba975a7fbbaf8f" name="a803d65f7aab5a8c01aba975a7fbbaf8f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a803d65f7aab5a8c01aba975a7fbbaf8f">&#9670;&#160;</a></span>Fail()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Bond::Debug::Fail </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>message</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Raises an error unconditionally. </p>
+<p>The error stops the script, and the host receives an exception with the message and the <a class="el" href="namespace_bond.html">Bond</a> call stack. This function never returns, but the compiler does not know that, so a function that is not void still needs a return statement after a call to it. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">message</td><td>A description of the error. May be null. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="afd50ecf70f9f25cfec771256029bb68a" name="afd50ecf70f9f25cfec771256029bb68a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#afd50ecf70f9f25cfec771256029bb68a">&#9670;&#160;</a></span>IsDebuggerPresent()</h2>
 
@@ -159,6 +220,25 @@ Functions</h2></td></tr>
 
 <p>Returns whether a native debugger is attached to the process. </p>
 <p>Detection is supported on Windows, Cygwin, Linux and macOS. On other platforms, false is always returned and Break does nothing. </p>
+
+</div>
+</div>
+<a id="a6c7b154d6a3c9ca28e437e48a8ac14de" name="a6c7b154d6a3c9ca28e437e48a8ac14de"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6c7b154d6a3c9ca28e437e48a8ac14de">&#9670;&#160;</a></span>PrintCallStack()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Bond::Debug::PrintCallStack </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Writes the <a class="el" href="namespace_bond.html">Bond</a> call stack to the virtual machine's standard error stream, starting with this function. Does nothing if there is no standard error stream. </p>
 
 </div>
 </div>

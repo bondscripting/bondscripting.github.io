@@ -142,16 +142,28 @@ Functions</h2></td></tr>
 <tr class="memdesc:gae2201ca92519d5af792741e45c35c456"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens a file for reading. The stream is closed and freed automatically when the calling function returns.  <br /></td></tr>
 <tr class="memitem:gae1a010fc6d53b270fb8ea52c7ed93f58" id="r_gae1a010fc6d53b270fb8ea52c7ed93f58"><td class="memItemLeft"><a class="el" href="struct_bond_1_1_input_stream.html">InputStream</a> *&#160;</td><td class="memItemRight"><a class="el" href="#gae1a010fc6d53b270fb8ea52c7ed93f58">Bond::CreateInputStreamWithCollector</a> (<a class="el" href="struct_bond_1_1_collector.html">Collector</a> *collector, const char *fileName)</td></tr>
 <tr class="memdesc:gae1a010fc6d53b270fb8ea52c7ed93f58"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens a file for reading. The stream is closed and freed automatically along with a given <a class="el" href="struct_bond_1_1_collector.html" title="An opaque set of collected allocations that are freed together.">Collector</a>.  <br /></td></tr>
+<tr class="memitem:gaee9df40a06d361e37b19da4c2ca0b418" id="r_gaee9df40a06d361e37b19da4c2ca0b418"><td class="memItemLeft"><a class="el" href="struct_bond_1_1_input_stream.html">InputStream</a> *&#160;</td><td class="memItemRight"><a class="el" href="#gaee9df40a06d361e37b19da4c2ca0b418">Bond::CreateMemoryInputStream</a> (const void *buffer, ulong size)</td></tr>
+<tr class="memdesc:gaee9df40a06d361e37b19da4c2ca0b418"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a stream that reads from a block of memory. The stream must be freed manually.  <br /></td></tr>
+<tr class="memitem:ga15a4ef8574d46c975556dbbd40ac84d4" id="r_ga15a4ef8574d46c975556dbbd40ac84d4"><td class="memItemLeft"><a class="el" href="struct_bond_1_1_input_stream.html">InputStream</a> *&#160;</td><td class="memItemRight"><a class="el" href="#ga15a4ef8574d46c975556dbbd40ac84d4">Bond::CreateMemoryInputStreamCollected</a> (const void *buffer, ulong size)</td></tr>
+<tr class="memdesc:ga15a4ef8574d46c975556dbbd40ac84d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a stream that reads from a block of memory. The stream is freed automatically when the calling function returns.  <br /></td></tr>
+<tr class="memitem:ga8153caa2a39bc0aa297df18262b088c2" id="r_ga8153caa2a39bc0aa297df18262b088c2"><td class="memItemLeft"><a class="el" href="struct_bond_1_1_input_stream.html">InputStream</a> *&#160;</td><td class="memItemRight"><a class="el" href="#ga8153caa2a39bc0aa297df18262b088c2">Bond::CreateMemoryInputStreamWithCollector</a> (<a class="el" href="struct_bond_1_1_collector.html">Collector</a> *collector, const void *buffer, ulong size)</td></tr>
+<tr class="memdesc:ga8153caa2a39bc0aa297df18262b088c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a stream that reads from a block of memory. The stream is freed automatically along with a given <a class="el" href="struct_bond_1_1_collector.html" title="An opaque set of collected allocations that are freed together.">Collector</a>.  <br /></td></tr>
 <tr class="memitem:ga1d8210f39b161f69ac689a19da1f5f17" id="r_ga1d8210f39b161f69ac689a19da1f5f17"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga1d8210f39b161f69ac689a19da1f5f17">Bond::FreeInputStream</a> (<a class="el" href="struct_bond_1_1_input_stream.html">InputStream</a> *stream)</td></tr>
-<tr class="memdesc:ga1d8210f39b161f69ac689a19da1f5f17"><td class="mdescLeft">&#160;</td><td class="mdescRight">Closes and frees a stream returned by CreateInputStream.  <br /></td></tr>
+<tr class="memdesc:ga1d8210f39b161f69ac689a19da1f5f17"><td class="mdescLeft">&#160;</td><td class="mdescRight">Closes and frees a stream returned by CreateInputStream or CreateMemoryInputStream.  <br /></td></tr>
 <tr class="memitem:gaf9d7124f1e46e6a2989c4058f2b05f7d" id="r_gaf9d7124f1e46e6a2989c4058f2b05f7d"><td class="memItemLeft"><a class="el" href="struct_bond_1_1_output_stream.html">OutputStream</a> *&#160;</td><td class="memItemRight"><a class="el" href="#gaf9d7124f1e46e6a2989c4058f2b05f7d">Bond::CreateOutputStream</a> (const char *fileName, bool append)</td></tr>
 <tr class="memdesc:gaf9d7124f1e46e6a2989c4058f2b05f7d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens a file for writing. The stream must be freed manually.  <br /></td></tr>
 <tr class="memitem:ga85d444d738a40bcb9aac695c43a99fdf" id="r_ga85d444d738a40bcb9aac695c43a99fdf"><td class="memItemLeft"><a class="el" href="struct_bond_1_1_output_stream.html">OutputStream</a> *&#160;</td><td class="memItemRight"><a class="el" href="#ga85d444d738a40bcb9aac695c43a99fdf">Bond::CreateOutputStreamCollected</a> (const char *fileName, bool append)</td></tr>
 <tr class="memdesc:ga85d444d738a40bcb9aac695c43a99fdf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens a file for writing. The stream is flushed, closed and freed automatically when the calling function returns.  <br /></td></tr>
 <tr class="memitem:ga03d374e3e2e9ed8d3311c3aadc5dc559" id="r_ga03d374e3e2e9ed8d3311c3aadc5dc559"><td class="memItemLeft"><a class="el" href="struct_bond_1_1_output_stream.html">OutputStream</a> *&#160;</td><td class="memItemRight"><a class="el" href="#ga03d374e3e2e9ed8d3311c3aadc5dc559">Bond::CreateOutputStreamWithCollector</a> (<a class="el" href="struct_bond_1_1_collector.html">Collector</a> *collector, const char *fileName, bool append)</td></tr>
 <tr class="memdesc:ga03d374e3e2e9ed8d3311c3aadc5dc559"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens a file for writing. The stream is flushed, closed and freed automatically along with a given <a class="el" href="struct_bond_1_1_collector.html" title="An opaque set of collected allocations that are freed together.">Collector</a>.  <br /></td></tr>
+<tr class="memitem:ga0d30f92f74a041e64145774b67e59598" id="r_ga0d30f92f74a041e64145774b67e59598"><td class="memItemLeft"><a class="el" href="struct_bond_1_1_output_stream.html">OutputStream</a> *&#160;</td><td class="memItemRight"><a class="el" href="#ga0d30f92f74a041e64145774b67e59598">Bond::CreateMemoryOutputStream</a> (void *buffer, ulong size)</td></tr>
+<tr class="memdesc:ga0d30f92f74a041e64145774b67e59598"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a stream that writes to a block of memory. The stream must be freed manually.  <br /></td></tr>
+<tr class="memitem:gabb6a6766b533082a03f7b7637c32d40b" id="r_gabb6a6766b533082a03f7b7637c32d40b"><td class="memItemLeft"><a class="el" href="struct_bond_1_1_output_stream.html">OutputStream</a> *&#160;</td><td class="memItemRight"><a class="el" href="#gabb6a6766b533082a03f7b7637c32d40b">Bond::CreateMemoryOutputStreamCollected</a> (void *buffer, ulong size)</td></tr>
+<tr class="memdesc:gabb6a6766b533082a03f7b7637c32d40b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a stream that writes to a block of memory, as CreateMemoryOutputStream does. The stream is freed automatically when the calling function returns.  <br /></td></tr>
+<tr class="memitem:ga229a23612d73b660d0258fed1a2a34dc" id="r_ga229a23612d73b660d0258fed1a2a34dc"><td class="memItemLeft"><a class="el" href="struct_bond_1_1_output_stream.html">OutputStream</a> *&#160;</td><td class="memItemRight"><a class="el" href="#ga229a23612d73b660d0258fed1a2a34dc">Bond::CreateMemoryOutputStreamWithCollector</a> (<a class="el" href="struct_bond_1_1_collector.html">Collector</a> *collector, void *buffer, ulong size)</td></tr>
+<tr class="memdesc:ga229a23612d73b660d0258fed1a2a34dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a stream that writes to a block of memory, as CreateMemoryOutputStream does. The stream is freed automatically along with a given <a class="el" href="struct_bond_1_1_collector.html" title="An opaque set of collected allocations that are freed together.">Collector</a>.  <br /></td></tr>
 <tr class="memitem:gac37daf1daa2e7f35be70a4bd9a451a3c" id="r_gac37daf1daa2e7f35be70a4bd9a451a3c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gac37daf1daa2e7f35be70a4bd9a451a3c">Bond::FreeOutputStream</a> (<a class="el" href="struct_bond_1_1_output_stream.html">OutputStream</a> *stream)</td></tr>
-<tr class="memdesc:gac37daf1daa2e7f35be70a4bd9a451a3c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Flushes, closes and frees a stream returned by CreateOutputStream.  <br /></td></tr>
+<tr class="memdesc:gac37daf1daa2e7f35be70a4bd9a451a3c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Flushes, closes and frees a stream returned by CreateOutputStream or CreateMemoryOutputStream.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>API for performing I/O operations. </p>
@@ -237,6 +249,204 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The opened stream, which must not be freed manually, or null if the file could not be opened. </dd></dl>
+
+</div>
+</div>
+<a id="gaee9df40a06d361e37b19da4c2ca0b418" name="gaee9df40a06d361e37b19da4c2ca0b418"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaee9df40a06d361e37b19da4c2ca0b418">&#9670;&#160;</a></span>CreateMemoryInputStream()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_bond_1_1_input_stream.html">InputStream</a> * Bond::CreateMemoryInputStream </td>
+          <td>(</td>
+          <td class="paramtype">const void *</td>          <td class="paramname"><span class="paramname"><em>buffer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ulong</td>          <td class="paramname"><span class="paramname"><em>size</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Creates a stream that reads from a block of memory. The stream must be freed manually. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">buffer</td><td>The memory from which the stream reads. It is not copied, so it must outlive the stream. It does not need to be null terminated. It may be null if size is 0. </td></tr>
+    <tr><td class="paramname">size</td><td>The size of the memory in bytes. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The stream, which must be freed with FreeInputStream. </dd></dl>
+
+</div>
+</div>
+<a id="ga15a4ef8574d46c975556dbbd40ac84d4" name="ga15a4ef8574d46c975556dbbd40ac84d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga15a4ef8574d46c975556dbbd40ac84d4">&#9670;&#160;</a></span>CreateMemoryInputStreamCollected()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_bond_1_1_input_stream.html">InputStream</a> * Bond::CreateMemoryInputStreamCollected </td>
+          <td>(</td>
+          <td class="paramtype">const void *</td>          <td class="paramname"><span class="paramname"><em>buffer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ulong</td>          <td class="paramname"><span class="paramname"><em>size</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Creates a stream that reads from a block of memory. The stream is freed automatically when the calling function returns. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">buffer</td><td>The memory from which the stream reads. It is not copied, so it must outlive the stream. It does not need to be null terminated. It may be null if size is 0. </td></tr>
+    <tr><td class="paramname">size</td><td>The size of the memory in bytes. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The stream, which must not be freed manually. </dd></dl>
+
+</div>
+</div>
+<a id="ga8153caa2a39bc0aa297df18262b088c2" name="ga8153caa2a39bc0aa297df18262b088c2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8153caa2a39bc0aa297df18262b088c2">&#9670;&#160;</a></span>CreateMemoryInputStreamWithCollector()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_bond_1_1_input_stream.html">InputStream</a> * Bond::CreateMemoryInputStreamWithCollector </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="struct_bond_1_1_collector.html">Collector</a> *</td>          <td class="paramname"><span class="paramname"><em>collector</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const void *</td>          <td class="paramname"><span class="paramname"><em>buffer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ulong</td>          <td class="paramname"><span class="paramname"><em>size</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Creates a stream that reads from a block of memory. The stream is freed automatically along with a given <a class="el" href="struct_bond_1_1_collector.html" title="An opaque set of collected allocations that are freed together.">Collector</a>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">collector</td><td>The <a class="el" href="struct_bond_1_1_collector.html" title="An opaque set of collected allocations that are freed together.">Collector</a> with which the stream is registered. If null, the <a class="el" href="struct_bond_1_1_collector.html" title="An opaque set of collected allocations that are freed together.">Collector</a> of the calling function is used. </td></tr>
+    <tr><td class="paramname">buffer</td><td>The memory from which the stream reads. It is not copied, so it must outlive the stream. It does not need to be null terminated. It may be null if size is 0. </td></tr>
+    <tr><td class="paramname">size</td><td>The size of the memory in bytes. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The stream, which must not be freed manually. </dd></dl>
+
+</div>
+</div>
+<a id="ga0d30f92f74a041e64145774b67e59598" name="ga0d30f92f74a041e64145774b67e59598"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0d30f92f74a041e64145774b67e59598">&#9670;&#160;</a></span>CreateMemoryOutputStream()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_bond_1_1_output_stream.html">OutputStream</a> * Bond::CreateMemoryOutputStream </td>
+          <td>(</td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>buffer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ulong</td>          <td class="paramname"><span class="paramname"><em>size</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Creates a stream that writes to a block of memory. The stream must be freed manually. </p>
+<p>It can be used to format a string. The Print functions keep the string in the buffer null terminated, but Put and Write do not. Output that does not fit is discarded without an error. If only the Print functions are used, <a class="el" href="struct_bond_1_1_output_stream.html#ae619523b76d1d7b4d7797d106fd6cc9a" title="Returns whether the end of the stream has been reached.">OutputStream::IsEof</a> returns whether the string was truncated. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">buffer</td><td>The memory to which the stream writes. It must outlive the stream. A null terminator is written at its start. </td></tr>
+    <tr><td class="paramname">size</td><td>The size of the memory in bytes, including the space for the null terminator. It must be at least 1. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The stream, which must be freed with FreeOutputStream. </dd></dl>
+
+</div>
+</div>
+<a id="gabb6a6766b533082a03f7b7637c32d40b" name="gabb6a6766b533082a03f7b7637c32d40b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gabb6a6766b533082a03f7b7637c32d40b">&#9670;&#160;</a></span>CreateMemoryOutputStreamCollected()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_bond_1_1_output_stream.html">OutputStream</a> * Bond::CreateMemoryOutputStreamCollected </td>
+          <td>(</td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>buffer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ulong</td>          <td class="paramname"><span class="paramname"><em>size</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Creates a stream that writes to a block of memory, as CreateMemoryOutputStream does. The stream is freed automatically when the calling function returns. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">buffer</td><td>The memory to which the stream writes. It must outlive the stream. A null terminator is written at its start. </td></tr>
+    <tr><td class="paramname">size</td><td>The size of the memory in bytes, including the space for the null terminator. It must be at least 1. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The stream, which must not be freed manually. </dd></dl>
+
+</div>
+</div>
+<a id="ga229a23612d73b660d0258fed1a2a34dc" name="ga229a23612d73b660d0258fed1a2a34dc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga229a23612d73b660d0258fed1a2a34dc">&#9670;&#160;</a></span>CreateMemoryOutputStreamWithCollector()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_bond_1_1_output_stream.html">OutputStream</a> * Bond::CreateMemoryOutputStreamWithCollector </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="struct_bond_1_1_collector.html">Collector</a> *</td>          <td class="paramname"><span class="paramname"><em>collector</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>buffer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ulong</td>          <td class="paramname"><span class="paramname"><em>size</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Creates a stream that writes to a block of memory, as CreateMemoryOutputStream does. The stream is freed automatically along with a given <a class="el" href="struct_bond_1_1_collector.html" title="An opaque set of collected allocations that are freed together.">Collector</a>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">collector</td><td>The <a class="el" href="struct_bond_1_1_collector.html" title="An opaque set of collected allocations that are freed together.">Collector</a> with which the stream is registered. If null, the <a class="el" href="struct_bond_1_1_collector.html" title="An opaque set of collected allocations that are freed together.">Collector</a> of the calling function is used. </td></tr>
+    <tr><td class="paramname">buffer</td><td>The memory to which the stream writes. It must outlive the stream. A null terminator is written at its start. </td></tr>
+    <tr><td class="paramname">size</td><td>The size of the memory in bytes, including the space for the null terminator. It must be at least 1. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The stream, which must not be freed manually. </dd></dl>
 
 </div>
 </div>
@@ -354,7 +564,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Closes and frees a stream returned by CreateInputStream. </p>
+<p>Closes and frees a stream returned by CreateInputStream or CreateMemoryInputStream. </p>
 <p>The stream must not have been returned by StdIn or by one of the collected creation functions. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">stream</td><td>The stream to free. </td></tr>
@@ -379,7 +589,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Flushes, closes and frees a stream returned by CreateOutputStream. </p>
+<p>Flushes, closes and frees a stream returned by CreateOutputStream or CreateMemoryOutputStream. </p>
 <p>The stream must not have been returned by StdOut, StdErr or by one of the collected creation functions. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">stream</td><td>The stream to free. </td></tr>

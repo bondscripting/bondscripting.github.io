@@ -123,6 +123,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a7f00809408db03f990d80f031a24b580"><td class="mdescLeft">&#160;</td><td class="mdescRight">Discards any unread input and closes the stream.  <br /></td></tr>
 <tr class="memitem:a32bcbdac74cd56824a8d687f72640f34" id="r_a32bcbdac74cd56824a8d687f72640f34"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a32bcbdac74cd56824a8d687f72640f34">ScanStr</a> (char *str, uint bufferSize)</td></tr>
 <tr class="memdesc:a32bcbdac74cd56824a8d687f72640f34"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads a string of characters from the input stream into a character buffer.  <br /></td></tr>
+<tr class="memitem:a8885a6403a7403ef1f453b031f5feda2" id="r_a8885a6403a7403ef1f453b031f5feda2"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a8885a6403a7403ef1f453b031f5feda2">ScanLine</a> (char *str, uint bufferSize)</td></tr>
+<tr class="memdesc:a8885a6403a7403ef1f453b031f5feda2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads a line of text from the input stream into a character buffer.  <br /></td></tr>
 <tr class="memitem:af36dfc00416210d43849344118944a58" id="r_af36dfc00416210d43849344118944a58"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#af36dfc00416210d43849344118944a58">ScanB</a> ()</td></tr>
 <tr class="memdesc:af36dfc00416210d43849344118944a58"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads and returns a formatted Boolean value from the input stream.  <br /></td></tr>
 <tr class="memitem:a6437c2d6e9ea312ea9f50e4c4d87fc8f" id="r_a6437c2d6e9ea312ea9f50e4c4d87fc8f"><td class="memItemLeft">char&#160;</td><td class="memItemRight"><a class="el" href="#a6437c2d6e9ea312ea9f50e4c4d87fc8f">ScanC</a> ()</td></tr>
@@ -524,6 +526,37 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a8885a6403a7403ef1f453b031f5feda2" name="a8885a6403a7403ef1f453b031f5feda2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8885a6403a7403ef1f453b031f5feda2">&#9670;&#160;</a></span>ScanLine()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Bond::InputStream::ScanLine </td>
+          <td>(</td>
+          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>str</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint</td>          <td class="paramname"><span class="paramname"><em>bufferSize</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reads a line of text from the input stream into a character buffer. </p>
+<p>Characters are read up to and including the next newline character, which is stored in the buffer. The string is null terminated. At most bufferSize-1 characters are read, so a string that does not end with a newline is either the beginning of a longer line, which the next call continues, or the last line of a stream that does not end with a newline. The carriage return of a line that ends with "\r\n" is kept. The format flags are ignored. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">str</td><td>Pointer to a character buffer where characters are stored. It holds an empty string if false is returned. </td></tr>
+    <tr><td class="paramname">bufferSize</td><td>Length of the buffer pointed to by str. It must be at least 2. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>False if the end of the stream was reached before any character was read, or true otherwise. </dd></dl>
+
+</div>
+</div>
 <a id="a32bcbdac74cd56824a8d687f72640f34" name="a32bcbdac74cd56824a8d687f72640f34"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a32bcbdac74cd56824a8d687f72640f34">&#9670;&#160;</a></span>ScanStr()</h2>
 
@@ -592,7 +625,9 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Reads and returns a formatted unsigned integer as a ulong from the input stream. </p>
-<p>If the <a class="el" href="namespace_bond_1_1_i_o.html#add339f9d3e5b8439e00bab182b998618a7dcac6c8fd112841d484de37ae390c62" title="Read integers in base 10. Takes precedence over IO::Hex and IO::Oct when reading, but not when writin...">IO::Dec</a>, <a class="el" href="namespace_bond_1_1_i_o.html#add339f9d3e5b8439e00bab182b998618a1221df5b553f86e9819aa59b512958a9" title="Read and write integers in base 16. Takes precedence over IO::Oct.">IO::Hex</a> or <a class="el" href="namespace_bond_1_1_i_o.html#add339f9d3e5b8439e00bab182b998618ae158c14cc75a1751708c4c2fbae0f9bf" title="Read and write integers in base 8.">IO::Oct</a> flag is set, the integer is read in base 10, 16 or 8 respectively, checked in that order. If none of those flags are set, the integer is read in base 16 if it begins with 0x, in base 8 if it begins with 0, or in base 10 otherwise. Leading whitespace is skipped. If no integer can be read, 0 is returned and the stream is left at the first character that did not match. </p>
+<p>If the <a class="el" href="namespace_bond_1_1_i_o.html#add339f9d3e5b8439e00bab182b998618a7dcac6c8fd112841d484de37ae390c62" title="Read integers in base 10. Takes precedence over IO::Hex and IO::Oct when reading, but not when writin...">IO::Dec</a>, <a class="el" href="namespace_bond_1_1_i_o.html#add339f9d3e5b8439e00bab182b998618a1221df5b553f86e9819aa59b512958a9" title="Read and write integers in base 16. Takes precedence over IO::Oct.">IO::Hex</a> or <a class="el" href="namespace_bond_1_1_i_o.html#add339f9d3e5b8439e00bab182b998618ae158c14cc75a1751708c4c2fbae0f9bf" title="Read and write integers in base 8.">IO::Oct</a> flag is set, the integer is read in base 10, 16 or 8 respectively, checked in that order. If none of those flags are set, the integer is read in base</p><ol type="1">
+<li>Leading whitespace is skipped. If no integer can be read, 0 is returned and the stream is left at the first character that did not match. </li>
+</ol>
 
 </div>
 </div>

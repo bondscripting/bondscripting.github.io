@@ -28,7 +28,7 @@ var NAVTREE =
     [ "Topics", "topics.html", "topics" ],
     [ "Namespace Members", "namespacemembers.html", [
       [ "All", "namespacemembers.html", "namespacemembers_dup" ],
-      [ "Functions", "namespacemembers_func.html", null ],
+      [ "Functions", "namespacemembers_func.html", "namespacemembers_func" ],
       [ "Variables", "namespacemembers_vars.html", null ],
       [ "Enumerations", "namespacemembers_enum.html", null ],
       [ "Enumerator", "namespacemembers_eval.html", null ]
@@ -47,7 +47,7 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"struct_bond_1_1_input_stream.html#a43318177f7228261d8353a262e7cfc6c"
+"namespacemembers_func_i.html"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

@@ -123,6 +123,18 @@ Functions</h2></td></tr>
 <tr class="memdesc:ga535b768db59af2a1d7e9f8f14959e7d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the length of a string in bytes, not in characters.  <br /></td></tr>
 <tr class="memitem:gaeed7baaf34194ba42342591dc9eac110" id="r_gaeed7baaf34194ba42342591dc9eac110"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#gaeed7baaf34194ba42342591dc9eac110">Bond::Strcmp</a> (const char *str1, const char *str2)</td></tr>
 <tr class="memdesc:gaeed7baaf34194ba42342591dc9eac110"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compares two strings byte by byte. For UTF-8 strings, this orders them by code point. The order is stable, but it is not a locale's collation order.  <br /></td></tr>
+<tr class="memitem:ga7d08f79edb72cdde951815f751b003c7" id="r_ga7d08f79edb72cdde951815f751b003c7"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ga7d08f79edb72cdde951815f751b003c7">Bond::Strncmp</a> (const char *str1, const char *str2, uint maxLength)</td></tr>
+<tr class="memdesc:ga7d08f79edb72cdde951815f751b003c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compares the beginnings of two strings byte by byte, as Strcmp does.  <br /></td></tr>
+<tr class="memitem:ga0ff4dc4d6c1ac8370dc3a087b2eb1e14" id="r_ga0ff4dc4d6c1ac8370dc3a087b2eb1e14"><td class="memItemLeft">uint&#160;</td><td class="memItemRight"><a class="el" href="#ga0ff4dc4d6c1ac8370dc3a087b2eb1e14">Bond::Strlcpy</a> (char *dest, const char *src, uint bufferSize)</td></tr>
+<tr class="memdesc:ga0ff4dc4d6c1ac8370dc3a087b2eb1e14"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copies a string into a buffer, truncating it if it does not fit.  <br /></td></tr>
+<tr class="memitem:gadea3f564928448737a1ec3158bce0f11" id="r_gadea3f564928448737a1ec3158bce0f11"><td class="memItemLeft">uint&#160;</td><td class="memItemRight"><a class="el" href="#gadea3f564928448737a1ec3158bce0f11">Bond::Strlcat</a> (char *dest, const char *src, uint bufferSize)</td></tr>
+<tr class="memdesc:gadea3f564928448737a1ec3158bce0f11"><td class="mdescLeft">&#160;</td><td class="mdescRight">Appends a string to the one in a buffer, truncating it if it does not fit.  <br /></td></tr>
+<tr class="memitem:ga8bf95c350e328d2a8e1dd3bb777eb6ee" id="r_ga8bf95c350e328d2a8e1dd3bb777eb6ee"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="#ga8bf95c350e328d2a8e1dd3bb777eb6ee">Bond::Strchr</a> (const char *str, char c)</td></tr>
+<tr class="memdesc:ga8bf95c350e328d2a8e1dd3bb777eb6ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds the first occurrence of a byte in a string.  <br /></td></tr>
+<tr class="memitem:ga10da3936c68f854f63407bdb99976f6f" id="r_ga10da3936c68f854f63407bdb99976f6f"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="#ga10da3936c68f854f63407bdb99976f6f">Bond::Strrchr</a> (const char *str, char c)</td></tr>
+<tr class="memdesc:ga10da3936c68f854f63407bdb99976f6f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds the last occurrence of a byte in a string.  <br /></td></tr>
+<tr class="memitem:ga1297fcf3d2a3556136ed729dca4c9a2b" id="r_ga1297fcf3d2a3556136ed729dca4c9a2b"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="#ga1297fcf3d2a3556136ed729dca4c9a2b">Bond::Strstr</a> (const char *str, const char *substring)</td></tr>
+<tr class="memdesc:ga1297fcf3d2a3556136ed729dca4c9a2b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds the first occurrence of a string within another one.  <br /></td></tr>
 <tr class="memitem:gac1559b9a779d1f574a406b257bb73bd4" id="r_gac1559b9a779d1f574a406b257bb73bd4"><td class="memItemLeft">uint&#160;</td><td class="memItemRight"><a class="el" href="#gac1559b9a779d1f574a406b257bb73bd4">Bond::Utf8Length</a> (const char *str)</td></tr>
 <tr class="memdesc:gac1559b9a779d1f574a406b257bb73bd4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the number of code points in a UTF-8 string. Each invalid byte sequence counts as one, as if it were replaced with U+FFFD.  <br /></td></tr>
 <tr class="memitem:ga5878ade1cab069edd2cb153ff9802c48" id="r_ga5878ade1cab069edd2cb153ff9802c48"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ga5878ade1cab069edd2cb153ff9802c48">Bond::Utf8IsValid</a> (const char *str)</td></tr>
@@ -145,6 +157,37 @@ Functions</h2></td></tr>
 <p>Strings are null-terminated and encoded in UTF-8. A char holds a single byte, which is one UTF-8 code unit rather than one character. The Utf8 functions operate on code points.</p>
 <div class="fragment"><div class="line">include <span class="stringliteral">&quot;string.bond&quot;</span>;</div>
 </div><!-- fragment --> </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="ga8bf95c350e328d2a8e1dd3bb777eb6ee" name="ga8bf95c350e328d2a8e1dd3bb777eb6ee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8bf95c350e328d2a8e1dd3bb777eb6ee">&#9670;&#160;</a></span>Strchr()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char * Bond::Strchr </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>str</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char</td>          <td class="paramname"><span class="paramname"><em>c</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Finds the first occurrence of a byte in a string. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">str</td><td>The string to search. </td></tr>
+    <tr><td class="paramname">c</td><td>The byte to find, which can be an ASCII character but only a part of any other UTF-8 character. Use Strstr to find those. The null terminator can be found too. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A pointer to the byte within str, or null if it was not found. </dd></dl>
+
+</div>
+</div>
 <a id="gaeed7baaf34194ba42342591dc9eac110" name="gaeed7baaf34194ba42342591dc9eac110"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gaeed7baaf34194ba42342591dc9eac110">&#9670;&#160;</a></span>Strcmp()</h2>
 
@@ -176,6 +219,80 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="gadea3f564928448737a1ec3158bce0f11" name="gadea3f564928448737a1ec3158bce0f11"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gadea3f564928448737a1ec3158bce0f11">&#9670;&#160;</a></span>Strlcat()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint Bond::Strlcat </td>
+          <td>(</td>
+          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>dest</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>src</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint</td>          <td class="paramname"><span class="paramname"><em>bufferSize</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Appends a string to the one in a buffer, truncating it if it does not fit. </p>
+<p>The result is always null terminated, unless there is no null terminator within the first bufferSize bytes of the buffer, in which case the buffer is left unchanged. Truncation can split a multi-byte UTF-8 character. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">dest</td><td>The buffer that holds the string to which src is appended. It must not overlap the source string. It may be null if bufferSize is 0. </td></tr>
+    <tr><td class="paramname">src</td><td>The string to append. </td></tr>
+    <tr><td class="paramname">bufferSize</td><td>The total size in bytes of the destination buffer, including the space for the null terminator. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The length in bytes that the whole string would have if it was not truncated. The string was truncated if it is greater than or equal to bufferSize. </dd></dl>
+
+</div>
+</div>
+<a id="ga0ff4dc4d6c1ac8370dc3a087b2eb1e14" name="ga0ff4dc4d6c1ac8370dc3a087b2eb1e14"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0ff4dc4d6c1ac8370dc3a087b2eb1e14">&#9670;&#160;</a></span>Strlcpy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint Bond::Strlcpy </td>
+          <td>(</td>
+          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>dest</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>src</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint</td>          <td class="paramname"><span class="paramname"><em>bufferSize</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Copies a string into a buffer, truncating it if it does not fit. </p>
+<p>The result is always null terminated unless bufferSize is 0. Truncation can split a multi-byte UTF-8 character. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">dest</td><td>The buffer into which the string is copied. It must not overlap the source string. It may be null if bufferSize is 0. </td></tr>
+    <tr><td class="paramname">src</td><td>The string to copy. </td></tr>
+    <tr><td class="paramname">bufferSize</td><td>The size in bytes of the destination buffer, including the space for the null terminator. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The length of src in bytes. The string was truncated if it is greater than or equal to bufferSize. </dd></dl>
+
+</div>
+</div>
 <a id="ga535b768db59af2a1d7e9f8f14959e7d3" name="ga535b768db59af2a1d7e9f8f14959e7d3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga535b768db59af2a1d7e9f8f14959e7d3">&#9670;&#160;</a></span>Strlen()</h2>
 
@@ -199,6 +316,105 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="#gac1559b9a779d1f574a406b257bb73bd4" title="Returns the number of code points in a UTF-8 string. Each invalid byte sequence counts as one,...">Utf8Length</a> </dd></dl>
+
+</div>
+</div>
+<a id="ga7d08f79edb72cdde951815f751b003c7" name="ga7d08f79edb72cdde951815f751b003c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7d08f79edb72cdde951815f751b003c7">&#9670;&#160;</a></span>Strncmp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int Bond::Strncmp </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>str1</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>str2</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint</td>          <td class="paramname"><span class="paramname"><em>maxLength</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Compares the beginnings of two strings byte by byte, as Strcmp does. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">str1</td><td>The first string to compare. </td></tr>
+    <tr><td class="paramname">str2</td><td>The second string to compare. </td></tr>
+    <tr><td class="paramname">maxLength</td><td>The maximum number of bytes to compare. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A negative value if str1 orders before str2, zero if they are equal, or a positive value if str1 orders after str2. </dd></dl>
+
+</div>
+</div>
+<a id="ga10da3936c68f854f63407bdb99976f6f" name="ga10da3936c68f854f63407bdb99976f6f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga10da3936c68f854f63407bdb99976f6f">&#9670;&#160;</a></span>Strrchr()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char * Bond::Strrchr </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>str</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char</td>          <td class="paramname"><span class="paramname"><em>c</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Finds the last occurrence of a byte in a string. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">str</td><td>The string to search. </td></tr>
+    <tr><td class="paramname">c</td><td>The byte to find, which can be an ASCII character but only a part of any other UTF-8 character. The null terminator can be found too. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A pointer to the byte within str, or null if it was not found. </dd></dl>
+
+</div>
+</div>
+<a id="ga1297fcf3d2a3556136ed729dca4c9a2b" name="ga1297fcf3d2a3556136ed729dca4c9a2b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1297fcf3d2a3556136ed729dca4c9a2b">&#9670;&#160;</a></span>Strstr()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char * Bond::Strstr </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>str</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>substring</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Finds the first occurrence of a string within another one. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">str</td><td>The string to search. </td></tr>
+    <tr><td class="paramname">substring</td><td>The string to find. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A pointer to the start of the occurrence within str, or null if it was not found. If substring is empty, str is returned. </dd></dl>
 
 </div>
 </div>

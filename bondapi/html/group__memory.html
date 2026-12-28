@@ -144,6 +144,12 @@ Functions</h2></td></tr>
 <tr class="memdesc:ga8c52c5a12996d27c823cd8252909d5e3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Frees a block of memory allocated with AllocateAligned.  <br /></td></tr>
 <tr class="memitem:ga56f6d2885fc851b9489fc665bbd74fa5" id="r_ga56f6d2885fc851b9489fc665bbd74fa5"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga56f6d2885fc851b9489fc665bbd74fa5">Bond::Memcpy</a> (void *dest, const void *src, ulong size)</td></tr>
 <tr class="memdesc:ga56f6d2885fc851b9489fc665bbd74fa5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copies bytes from one block of memory to another. The blocks must not overlap.  <br /></td></tr>
+<tr class="memitem:ga436fb4facee361f1fb55f083994a2c0e" id="r_ga436fb4facee361f1fb55f083994a2c0e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga436fb4facee361f1fb55f083994a2c0e">Bond::Memmove</a> (void *dest, const void *src, ulong size)</td></tr>
+<tr class="memdesc:ga436fb4facee361f1fb55f083994a2c0e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copies bytes from one block of memory to another. The blocks may overlap.  <br /></td></tr>
+<tr class="memitem:gac84886ce8be2e508ea2a147a720dee7f" id="r_gac84886ce8be2e508ea2a147a720dee7f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gac84886ce8be2e508ea2a147a720dee7f">Bond::Memset</a> (void *dest, int value, ulong size)</td></tr>
+<tr class="memdesc:gac84886ce8be2e508ea2a147a720dee7f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets every byte in a block of memory to a value.  <br /></td></tr>
+<tr class="memitem:ga2d40d1966292c98fbefbe982c498a100" id="r_ga2d40d1966292c98fbefbe982c498a100"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ga2d40d1966292c98fbefbe982c498a100">Bond::Memcmp</a> (const void *ptr1, const void *ptr2, ulong size)</td></tr>
+<tr class="memdesc:ga2d40d1966292c98fbefbe982c498a100"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compares two blocks of memory byte by byte. The bytes are compared as uchars.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>API for scope-based and manual dynamic memory management, as well as other memory related functions. </p>
@@ -401,6 +407,43 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="ga2d40d1966292c98fbefbe982c498a100" name="ga2d40d1966292c98fbefbe982c498a100"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2d40d1966292c98fbefbe982c498a100">&#9670;&#160;</a></span>Memcmp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int Bond::Memcmp </td>
+          <td>(</td>
+          <td class="paramtype">const void *</td>          <td class="paramname"><span class="paramname"><em>ptr1</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const void *</td>          <td class="paramname"><span class="paramname"><em>ptr2</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ulong</td>          <td class="paramname"><span class="paramname"><em>size</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Compares two blocks of memory byte by byte. The bytes are compared as uchars. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ptr1</td><td>A pointer to the first block to compare. </td></tr>
+    <tr><td class="paramname">ptr2</td><td>A pointer to the second block to compare. </td></tr>
+    <tr><td class="paramname">size</td><td>The number of bytes to compare. Both pointers must be non-null unless it is 0. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A negative value if the first block orders before the second one, zero if they are equal, or a positive value if the first block orders after the second one. </dd></dl>
+
+</div>
+</div>
 <a id="ga56f6d2885fc851b9489fc665bbd74fa5" name="ga56f6d2885fc851b9489fc665bbd74fa5"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga56f6d2885fc851b9489fc665bbd74fa5">&#9670;&#160;</a></span>Memcpy()</h2>
 
@@ -431,6 +474,78 @@ Functions</h2></td></tr>
     <tr><td class="paramname">dest</td><td>A pointer to the memory into which the bytes are copied. </td></tr>
     <tr><td class="paramname">src</td><td>A pointer to the memory from which the bytes are copied. </td></tr>
     <tr><td class="paramname">size</td><td>The number of bytes to copy. Both pointers must be non-null unless it is 0. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga436fb4facee361f1fb55f083994a2c0e" name="ga436fb4facee361f1fb55f083994a2c0e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga436fb4facee361f1fb55f083994a2c0e">&#9670;&#160;</a></span>Memmove()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Bond::Memmove </td>
+          <td>(</td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>dest</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const void *</td>          <td class="paramname"><span class="paramname"><em>src</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ulong</td>          <td class="paramname"><span class="paramname"><em>size</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Copies bytes from one block of memory to another. The blocks may overlap. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">dest</td><td>A pointer to the memory into which the bytes are copied. </td></tr>
+    <tr><td class="paramname">src</td><td>A pointer to the memory from which the bytes are copied. </td></tr>
+    <tr><td class="paramname">size</td><td>The number of bytes to copy. Both pointers must be non-null unless it is 0. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gac84886ce8be2e508ea2a147a720dee7f" name="gac84886ce8be2e508ea2a147a720dee7f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac84886ce8be2e508ea2a147a720dee7f">&#9670;&#160;</a></span>Memset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Bond::Memset </td>
+          <td>(</td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>dest</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>value</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ulong</td>          <td class="paramname"><span class="paramname"><em>size</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sets every byte in a block of memory to a value. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">dest</td><td>A pointer to the memory to set. </td></tr>
+    <tr><td class="paramname">value</td><td>The value to which the bytes are set, which is converted to a uchar. </td></tr>
+    <tr><td class="paramname">size</td><td>The number of bytes to set. The pointer must be non-null unless it is 0. </td></tr>
   </table>
   </dd>
 </dl>
