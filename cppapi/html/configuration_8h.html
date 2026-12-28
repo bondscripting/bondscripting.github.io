@@ -129,7 +129,6 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('configuration_
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Namespaces</h2></td></tr>
 <tr class="memitem:Bond" id="r_Bond"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespace_bond.html">Bond</a></td></tr>
-<tr class="memitem:Bond_3A_3APrivate" id="r_Bond_3A_3APrivate"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespace_bond_1_1_private.html">Bond::Private</a></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
@@ -142,9 +141,6 @@ Macros</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a0b6fd223cba8be77a4cd370667b37d7c" id="r_a0b6fd223cba8be77a4cd370667b37d7c"><td class="memTemplParams" colspan="2">template&lt;typename... Values&gt; </td></tr>
-<tr class="memitem:a0b6fd223cba8be77a4cd370667b37d7c template"><td class="memItemLeft">constexpr uint32_t&#160;</td><td class="memItemRight"><a class="el" href="namespace_bond_1_1_private.html#a0b6fd223cba8be77a4cd370667b37d7c">Bond::Private::ComputeConfigurationFingerprint</a> (Values... values)</td></tr>
-<tr class="memdesc:a0b6fd223cba8be77a4cd370667b37d7c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Combines the given values into a 32-bit FNV-1a hash. Its definition does not depend on the configuration, so it is safe for the linker to keep a single copy of it.  <br /></td></tr>
 <tr class="memitem:gaceb5f648a03d7dca17c65eea8c709041" id="r_gaceb5f648a03d7dca17c65eea8c709041"><td class="memItemLeft">BOND_API uint32_t&#160;</td><td class="memItemRight"><a class="el" href="group__systems.html#gaceb5f648a03d7dca17c65eea8c709041">Bond::GetLibraryConfigurationFingerprint</a> ()</td></tr>
 <tr class="memdesc:gaceb5f648a03d7dca17c65eea8c709041"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the value of BOND_CONFIGURATION_FINGERPRINT when the <a class="el" href="namespace_bond.html">Bond</a> library was compiled.  <br /></td></tr>
 <tr class="memitem:gaddfc51c9828cd26838d2fb1e667592c3" id="r_gaddfc51c9828cd26838d2fb1e667592c3"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="group__systems.html#gaddfc51c9828cd26838d2fb1e667592c3">Bond::CheckLibraryConfiguration</a> (uint32_t fingerprint)</td></tr>
@@ -206,7 +202,7 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="namespace_bond_1_1_private.html#a0b6fd223cba8be77a4cd370667b37d7c">Bond::Private::ComputeConfigurationFingerprint</a>(      \</div>
+<b>Value:</b><div class="fragment"><div class="line">Bond::Private::ComputeConfigurationFingerprint(      \</div>
 <div class="line">  <span class="keywordtype">size_t</span>(<a class="code hl_variable" href="namespace_bond.html#a72d9a7d321b37cb053fab00b55fdae50">Bond::MAJOR_VERSION</a>),                       \</div>
 <div class="line">  <span class="keywordtype">size_t</span>(<a class="code hl_variable" href="namespace_bond.html#a89e4154370655e7c386786a42eda3a4d">Bond::MINOR_VERSION</a>),                       \</div>
 <div class="line">  <span class="keywordtype">size_t</span>(BOND_RUNTIME_CHECKS_ENABLED),               \</div>
@@ -221,7 +217,6 @@ Functions</h2></td></tr>
 <div class="line">  <span class="keyword">sizeof</span>(<a class="code hl_class" href="class_bond_1_1_allocator_1_1_handle.html">Bond::Allocator::Handle&lt;int32_t&gt;</a>))</div>
 <div class="ttc" id="aclass_bond_1_1_allocator_1_1_handle_html"><div class="ttname"><a href="class_bond_1_1_allocator_1_1_handle.html">Bond::Allocator::Handle</a></div><div class="ttdoc">An owning memory handle that derives from unique_ptr that deallocates memory using a Deallocator rath...</div><div class="ttdef"><b>Definition</b> allocator.h:51</div></div>
 <div class="ttc" id="aconfiguration_8h_html_aac7bc6b6624fe198366793e659c25327"><div class="ttname"><a href="#aac7bc6b6624fe198366793e659c25327">BOND_CONFIGURATION_ATOMIC_SIZE</a></div><div class="ttdeci">#define BOND_CONFIGURATION_ATOMIC_SIZE</div><div class="ttdoc">Implementation detail of BOND_CONFIGURATION_FINGERPRINT. The size of the atomic type that a VM contai...</div><div class="ttdef"><b>Definition</b> configuration.h:41</div></div>
-<div class="ttc" id="anamespace_bond_1_1_private_html_a0b6fd223cba8be77a4cd370667b37d7c"><div class="ttname"><a href="namespace_bond_1_1_private.html#a0b6fd223cba8be77a4cd370667b37d7c">Bond::Private::ComputeConfigurationFingerprint</a></div><div class="ttdeci">constexpr uint32_t ComputeConfigurationFingerprint(Values... values)</div><div class="ttdoc">Combines the given values into a 32-bit FNV-1a hash. Its definition does not depend on the configurat...</div><div class="ttdef"><b>Definition</b> configuration.h:80</div></div>
 <div class="ttc" id="anamespace_bond_html_a72d9a7d321b37cb053fab00b55fdae50"><div class="ttname"><a href="namespace_bond.html#a72d9a7d321b37cb053fab00b55fdae50">Bond::MAJOR_VERSION</a></div><div class="ttdeci">constexpr uint16_t MAJOR_VERSION</div><div class="ttdoc">The major version of Bond.</div><div class="ttdef"><b>Definition</b> version.h:28</div></div>
 <div class="ttc" id="anamespace_bond_html_a89e4154370655e7c386786a42eda3a4d"><div class="ttname"><a href="namespace_bond.html#a89e4154370655e7c386786a42eda3a4d">Bond::MINOR_VERSION</a></div><div class="ttdeci">constexpr uint16_t MINOR_VERSION</div><div class="ttdoc">The minor version of Bond.</div><div class="ttdef"><b>Definition</b> version.h:31</div></div>
 </div><!-- fragment -->

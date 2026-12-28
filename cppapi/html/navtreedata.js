@@ -29,7 +29,7 @@ var NAVTREE =
     [ "Topics", "topics.html", "topics" ],
     [ "Namespace Members", "namespacemembers.html", [
       [ "All", "namespacemembers.html", "namespacemembers_dup" ],
-      [ "Functions", "namespacemembers_func.html", "namespacemembers_func" ],
+      [ "Functions", "namespacemembers_func.html", null ],
       [ "Variables", "namespacemembers_vars.html", null ],
       [ "Typedefs", "namespacemembers_type.html", null ],
       [ "Enumerations", "namespacemembers_enum.html", null ],
@@ -63,12 +63,12 @@ var NAVTREEINDEX =
 "class_bond_1_1_enum_declaration.html#ae4de24a5d59b029e36708f4eae0a350f",
 "class_bond_1_1_memory_input_stream.html#a1fea24f6bd640e12ebe8d9ab717d381f",
 "class_bond_1_1_parse_node_visitor.html#a77a70571c776c6b17bf9a573b96c4c59",
-"class_bond_1_1_stdio_file_handle.html#aa8f82c2e0c7574a55f77a2b56155aefd",
-"class_bond_1_1_token.html#a6d09a1144b5a79476ae9c8056728362fa527e1c78d1bd35fe2962b8e0be1e29de",
-"class_bond_1_1_using_declaration.html#a8a07fe96080f81b83da35eeabc298c3e",
-"group__io.html#gaf33e680567db7ed1721a2027c7d45c52",
-"group__types.html#gga557394428c2bb1199d13db3825d0c0f6aaba3408ce72f867506a107e31b05ec21",
-"struct_bond_1_1_param_list_signature.html#af37657080964a33e8397f0f1629f6217"
+"class_bond_1_1_stdio_input_stream.html#a06992fd717ccafe223108b407a91aaea",
+"class_bond_1_1_token.html#a6d09a1144b5a79476ae9c8056728362fa63f67a109683ec6bdeb42737a6a8f7bd",
+"class_bond_1_1_using_declaration.html#af9e1388e685fcef54ca9cd364117fecc",
+"group__math.html#gad3da71a6e10efe251e248cd065b40d62",
+"group__types.html#gga557394428c2bb1199d13db3825d0c0f6aafc29c6ef130cafee989b7ebfeb7fbee",
+"struct_bond_1_1_parse_node_count.html#a97a17f12f2fd7521eca206a819b1e8cb"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

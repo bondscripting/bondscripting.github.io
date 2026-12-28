@@ -1,9 +1,6 @@
 var annotated_dup =
 [
     [ "Bond", "namespace_bond.html", [
-      [ "Private", "namespace_bond_1_1_private.html", [
-        [ "FunctionRefBase", "class_bond_1_1_private_1_1_function_ref_base.html", "class_bond_1_1_private_1_1_function_ref_base" ]
-      ] ],
       [ "Allocator", "class_bond_1_1_allocator.html", "class_bond_1_1_allocator" ],
       [ "ArraySubscriptExpression", "class_bond_1_1_array_subscript_expression.html", "class_bond_1_1_array_subscript_expression" ],
       [ "AutoStack", "class_bond_1_1_auto_stack.html", "class_bond_1_1_auto_stack" ],

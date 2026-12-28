@@ -38,7 +38,7 @@ var hierarchy =
     [ "Bond::FrontEnd", "class_bond_1_1_front_end.html", null ],
     [ "Bond::Function", "struct_bond_1_1_function.html", null ],
     [ "Bond::FunctionRef&lt; Signature &gt;", "class_bond_1_1_function_ref.html", null ],
-    [ "Bond::Private::FunctionRefBase", "class_bond_1_1_private_1_1_function_ref_base.html", [
+    [ "Bond::Private::FunctionRefBase", null, [
       [ "Bond::FunctionRef< ReturnType(Args...)>", "class_bond_1_1_function_ref_3_01_return_type_07_args_8_8_8_08_4.html", null ]
     ] ],
     [ "Bond::InputStreamAdaptor", "class_bond_1_1_input_stream_adaptor.html", null ],
