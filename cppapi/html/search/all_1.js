@@ -74,7 +74,7 @@ var searchData=
   ['asinhd_71',['AsinhD',['../namespace_bond.html#a1e8f4c0e35438041e67c67944dc47138',1,'Bond']]],
   ['asinhf_72',['AsinhF',['../namespace_bond.html#a9c2c9a9e461462fce15b410162c163b6',1,'Bond']]],
   ['aslongvalue_73',['AsLongValue',['../class_bond_1_1_type_and_value.html#aae7aa4a01c996a713f80e1d2e335ec1f',1,'Bond::TypeAndValue']]],
-  ['assert_74',['Assert',['../group__assert.html',1,'']]],
+  ['assert_74',['Assert',['../namespace_bond_1_1_debug.html#a3090a648e29ad1177933debb47bd7f29',1,'Bond::Debug::Assert()'],['../group__assert.html',1,'Assert']]],
   ['assert_2eh_75',['assert.h',['../assert_8h.html',1,'']]],
   ['assign_76',['ASSIGN',['../class_bond_1_1_token.html#a6d09a1144b5a79476ae9c8056728362fa5f4ec43373d4775677d43e28810fe131',1,'Bond::Token']]],
   ['assign_5fbit_5fand_77',['ASSIGN_BIT_AND',['../class_bond_1_1_token.html#a6d09a1144b5a79476ae9c8056728362fa7b686bce6a0fe244173700c03b06dc87',1,'Bond::Token']]],
@@ -96,10 +96,11 @@ var searchData=
   ['atanf_93',['AtanF',['../namespace_bond.html#adccbd550eb130566d7af73520dcf7a32',1,'Bond']]],
   ['atanhd_94',['AtanhD',['../namespace_bond.html#a455ed8fdade256f530ded059b0cf7646',1,'Bond']]],
   ['atanhf_95',['AtanhF',['../namespace_bond.html#a8477f9fbe20248f25a3918ad3d2b7380',1,'Bond']]],
-  ['autostack_96',['AutoStack',['../class_bond_1_1_auto_stack.html',1,'Bond::AutoStack&lt; ValueType &gt;'],['../class_bond_1_1_auto_stack_1_1_element.html#af3ac0c30fefd0c1374928a84d11c5ab1',1,'Bond::AutoStack::Element::AutoStack()'],['../class_bond_1_1_auto_stack_1_1_iterator.html#af3ac0c30fefd0c1374928a84d11c5ab1',1,'Bond::AutoStack::Iterator::AutoStack()'],['../class_bond_1_1_auto_stack_1_1_const_iterator.html#af3ac0c30fefd0c1374928a84d11c5ab1',1,'Bond::AutoStack::ConstIterator::AutoStack()'],['../class_bond_1_1_auto_stack.html#a23c838fb737ffae0efd87f874eba4b3a',1,'Bond::AutoStack::AutoStack() noexcept'],['../class_bond_1_1_auto_stack.html#ae599c3f4e25405c8845ac9b28f61698b',1,'Bond::AutoStack::AutoStack(const AutoStack &amp;other)=delete']]],
-  ['autostack_3c_20bool_20_3e_97',['AutoStack&lt; bool &gt;',['../class_bond_1_1_auto_stack.html',1,'Bond']]],
-  ['autostack_3c_20int32_5ft_20_3e_98',['AutoStack&lt; int32_t &gt;',['../class_bond_1_1_auto_stack.html',1,'Bond']]],
-  ['autostack_3c_20size_5ft_20_3e_99',['AutoStack&lt; size_t &gt;',['../class_bond_1_1_auto_stack.html',1,'Bond']]],
-  ['autostack_3c_20stackframe_20_3e_100',['AutoStack&lt; StackFrame &gt;',['../class_bond_1_1_auto_stack.html',1,'Bond']]],
-  ['autostack_3c_20uint32_5ft_20_3e_101',['AutoStack&lt; uint32_t &gt;',['../class_bond_1_1_auto_stack.html',1,'Bond']]]
+  ['atomic_2eh_96',['atomic.h',['../atomic_8h.html',1,'']]],
+  ['autostack_97',['AutoStack',['../class_bond_1_1_auto_stack.html',1,'Bond::AutoStack&lt; ValueType &gt;'],['../class_bond_1_1_auto_stack_1_1_element.html#af3ac0c30fefd0c1374928a84d11c5ab1',1,'Bond::AutoStack::Element::AutoStack()'],['../class_bond_1_1_auto_stack_1_1_iterator.html#af3ac0c30fefd0c1374928a84d11c5ab1',1,'Bond::AutoStack::Iterator::AutoStack()'],['../class_bond_1_1_auto_stack_1_1_const_iterator.html#af3ac0c30fefd0c1374928a84d11c5ab1',1,'Bond::AutoStack::ConstIterator::AutoStack()'],['../class_bond_1_1_auto_stack.html#a23c838fb737ffae0efd87f874eba4b3a',1,'Bond::AutoStack::AutoStack() noexcept'],['../class_bond_1_1_auto_stack.html#ae599c3f4e25405c8845ac9b28f61698b',1,'Bond::AutoStack::AutoStack(const AutoStack &amp;other)=delete']]],
+  ['autostack_3c_20bool_20_3e_98',['AutoStack&lt; bool &gt;',['../class_bond_1_1_auto_stack.html',1,'Bond']]],
+  ['autostack_3c_20int32_5ft_20_3e_99',['AutoStack&lt; int32_t &gt;',['../class_bond_1_1_auto_stack.html',1,'Bond']]],
+  ['autostack_3c_20size_5ft_20_3e_100',['AutoStack&lt; size_t &gt;',['../class_bond_1_1_auto_stack.html',1,'Bond']]],
+  ['autostack_3c_20stackframe_20_3e_101',['AutoStack&lt; StackFrame &gt;',['../class_bond_1_1_auto_stack.html',1,'Bond']]],
+  ['autostack_3c_20uint32_5ft_20_3e_102',['AutoStack&lt; uint32_t &gt;',['../class_bond_1_1_auto_stack.html',1,'Bond']]]
 ];

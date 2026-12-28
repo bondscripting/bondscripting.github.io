@@ -16,6 +16,10 @@ var group__compiler =
       [ "Generate", "class_bond_1_1_code_generator.html#a0be9a94dcd4cd4edf6ed528c7becb5a1", null ]
     ] ],
     [ "Bond::CompilerError", "class_bond_1_1_compiler_error.html", [
+      [ "Severity", "class_bond_1_1_compiler_error.html#a49415fa57ec4db76ffe25a335395c552", [
+        [ "DIAGNOSTIC_WARNING", "class_bond_1_1_compiler_error.html#a49415fa57ec4db76ffe25a335395c552aeaea0eeab22be3067cd00ef9bc23f26a", null ],
+        [ "DIAGNOSTIC_ERROR", "class_bond_1_1_compiler_error.html#a49415fa57ec4db76ffe25a335395c552a6f24cf5519e64aec5bea91a0725d1a25", null ]
+      ] ],
       [ "Type", "class_bond_1_1_compiler_error.html#a430955157112716ca7099c81e8eaff4c", [
         [ "NONE", "class_bond_1_1_compiler_error.html#a430955157112716ca7099c81e8eaff4caadcdef2fb9afeb920e2944552e71324c", null ],
         [ "INPUT_FILE_NOT_FOUND", "class_bond_1_1_compiler_error.html#a430955157112716ca7099c81e8eaff4cac1c0ec31801111ca17e1b6a8b4af8f86", null ],
@@ -130,24 +134,37 @@ var group__compiler =
         [ "INTERNAL_ERROR", "class_bond_1_1_compiler_error.html#a430955157112716ca7099c81e8eaff4cafbff367435dc427c53770c388d20dc2e", null ]
       ] ],
       [ "CompilerError", "class_bond_1_1_compiler_error.html#a63542242178727d42f4ef8d702c82a95", null ],
-      [ "CompilerError", "class_bond_1_1_compiler_error.html#a200662609fc9c845d64be10e55076a7e", null ],
+      [ "CompilerError", "class_bond_1_1_compiler_error.html#a86a9b795cbd3697543e61b3438e6d1fd", null ],
       [ "GetContext", "class_bond_1_1_compiler_error.html#a8e367453713e75985bb84f66bfa0b5f8", null ],
       [ "GetErrorName", "class_bond_1_1_compiler_error.html#ac0a57814410d35c95618897a4ec2c76c", null ],
       [ "GetFormat", "class_bond_1_1_compiler_error.html#ab55776c4416ee9ad3ee96ea0c775bca0", null ],
+      [ "GetSeverity", "class_bond_1_1_compiler_error.html#a62bad37cf4fbfa5985c4171770928b7f", null ],
       [ "GetType", "class_bond_1_1_compiler_error.html#a77d330f4e5558d0026ce284a7359869c", null ],
-      [ "Print", "class_bond_1_1_compiler_error.html#afa2ef08ac7ee04d1da472939301740eb", null ]
+      [ "Print", "class_bond_1_1_compiler_error.html#afa2ef08ac7ee04d1da472939301740eb", null ],
+      [ "SetSeverity", "class_bond_1_1_compiler_error.html#a2f62bdb41cedfb56fb10f547675e6333", null ]
     ] ],
     [ "Bond::CompilerErrorBuffer", "class_bond_1_1_compiler_error_buffer.html", [
+      [ "Checkpoint", "struct_bond_1_1_compiler_error_buffer_1_1_checkpoint.html", [
+        [ "mNumEntries", "struct_bond_1_1_compiler_error_buffer_1_1_checkpoint.html#a238c194cd63935a529de2b68e9e1de2a", null ],
+        [ "mNumErrors", "struct_bond_1_1_compiler_error_buffer_1_1_checkpoint.html#aa699a48eef51e69d1134f8c53fedbfe7", null ],
+        [ "mNumWarnings", "struct_bond_1_1_compiler_error_buffer_1_1_checkpoint.html#a23455e77899d324d6dd726bb3ff25981", null ]
+      ] ],
       [ "CompilerErrorBuffer", "class_bond_1_1_compiler_error_buffer.html#af3acd12d5dcc557e844521767e5c4c01", null ],
       [ "Append", "class_bond_1_1_compiler_error_buffer.html#adf25779206258c93ad263fb7e72e391e", null ],
-      [ "GetError", "class_bond_1_1_compiler_error_buffer.html#a4f1f87d696aad88f4b8bc5b193d67542", null ],
+      [ "GetEntry", "class_bond_1_1_compiler_error_buffer.html#af697e914fcbb89bd5a6db1a1e299caa4", null ],
+      [ "GetNumDropped", "class_bond_1_1_compiler_error_buffer.html#a4d0b8f5c96d944b5a5d6430df379a38c", null ],
+      [ "GetNumEntries", "class_bond_1_1_compiler_error_buffer.html#a6bf6d9f6b8e97a1c400946ed2b83e9bf", null ],
       [ "GetNumErrors", "class_bond_1_1_compiler_error_buffer.html#a3c4a7568974f348c5660f0a497296f24", null ],
+      [ "GetNumWarnings", "class_bond_1_1_compiler_error_buffer.html#ad09978f52cf58aa728f2cb3060444e4e", null ],
       [ "HasErrors", "class_bond_1_1_compiler_error_buffer.html#a942a592ab37bd2026b9ba2ff01782769", null ],
       [ "Print", "class_bond_1_1_compiler_error_buffer.html#aba03f34ea14c8f167b9c533991837a10", null ],
       [ "PushError", "class_bond_1_1_compiler_error_buffer.html#aba82d6e40abffe2e572b867db294f3f1", null ],
       [ "PushErrorInt", "class_bond_1_1_compiler_error_buffer.html#a84cd21f969b073882f2b22ce60d5a519", null ],
+      [ "PushWarning", "class_bond_1_1_compiler_error_buffer.html#a19ef47a11537b69a8aabcd81eb9c8958", null ],
       [ "Reset", "class_bond_1_1_compiler_error_buffer.html#afc3479c3660326fbe635c36288763180", null ],
-      [ "Truncate", "class_bond_1_1_compiler_error_buffer.html#a2103e1ed02861dbb36f9973faca54693", null ]
+      [ "RestoreCheckpoint", "class_bond_1_1_compiler_error_buffer.html#a3456f03e0ab76f2c6b27095319dea52e", null ],
+      [ "SaveCheckpoint", "class_bond_1_1_compiler_error_buffer.html#a3daa15fd5f55418aa65b5ace490ef2f2", null ],
+      [ "SetWarningsAsErrors", "class_bond_1_1_compiler_error_buffer.html#ace8f677d2d1b329123b102d95eec1c04", null ]
     ] ],
     [ "Bond::FrontEnd", "class_bond_1_1_front_end.html", [
       [ "FrontEnd", "class_bond_1_1_front_end.html#a3725ee1ea6aca440270b23cf465c1e2a", null ],

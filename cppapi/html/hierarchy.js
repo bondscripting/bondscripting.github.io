@@ -12,6 +12,7 @@ var hierarchy =
     [ "Bond::CboLoader", "class_bond_1_1_cbo_loader.html", null ],
     [ "Bond::CboValidator", "class_bond_1_1_cbo_validator.html", null ],
     [ "Bond::CharStream", "class_bond_1_1_char_stream.html", null ],
+    [ "Bond::CompilerErrorBuffer::Checkpoint", "struct_bond_1_1_compiler_error_buffer_1_1_checkpoint.html", null ],
     [ "Bond::CodeGenerator", "class_bond_1_1_code_generator.html", null ],
     [ "Bond::CodeSegment", "class_bond_1_1_code_segment.html", null ],
     [ "Bond::Collectable", "class_bond_1_1_collectable.html", [
@@ -36,6 +37,10 @@ var hierarchy =
     [ "Bond::ExtEntry", "struct_bond_1_1_ext_entry.html", null ],
     [ "Bond::FrontEnd", "class_bond_1_1_front_end.html", null ],
     [ "Bond::Function", "struct_bond_1_1_function.html", null ],
+    [ "Bond::FunctionRef&lt; Signature &gt;", "class_bond_1_1_function_ref.html", null ],
+    [ "Bond::Private::FunctionRefBase", "class_bond_1_1_private_1_1_function_ref_base.html", [
+      [ "Bond::FunctionRef< ReturnType(Args...)>", "class_bond_1_1_function_ref_3_01_return_type_07_args_8_8_8_08_4.html", null ]
+    ] ],
     [ "Bond::InputStreamAdaptor", "class_bond_1_1_input_stream_adaptor.html", null ],
     [ "Bond::AutoStack&lt; ValueType &gt;::Iterator", "class_bond_1_1_auto_stack_1_1_iterator.html", null ],
     [ "Bond::Lexer", "class_bond_1_1_lexer.html", null ],

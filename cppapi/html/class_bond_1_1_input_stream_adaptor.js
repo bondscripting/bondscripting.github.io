@@ -9,6 +9,7 @@ var class_bond_1_1_input_stream_adaptor =
     [ "ScanChar", "class_bond_1_1_input_stream_adaptor.html#ae902d9f5424e378c108ac19aa4da520f", null ],
     [ "ScanDouble", "class_bond_1_1_input_stream_adaptor.html#a008c388a6dfa26fac7f5d07d6152047c", null ],
     [ "ScanInt", "class_bond_1_1_input_stream_adaptor.html#ada9a49c51e150015181db489d7edd36c", null ],
+    [ "ScanLine", "class_bond_1_1_input_stream_adaptor.html#ad9fd1680b09e2a8ead4cbd8e94bb857d", null ],
     [ "ScanLong", "class_bond_1_1_input_stream_adaptor.html#aa11ebab8851fd134e1c32b9f16e34442", null ],
     [ "ScanStr", "class_bond_1_1_input_stream_adaptor.html#abbe36ca03bd9f2c19a45e0eb3c6f2c49", null ],
     [ "ScanUInt", "class_bond_1_1_input_stream_adaptor.html#afa0e82e89f67f4a746de2248f0a2b971", null ],

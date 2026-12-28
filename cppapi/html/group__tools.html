@@ -141,7 +141,7 @@ Classes</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:gafa2d779ed8fdb43635864158610dcd18" id="r_gafa2d779ed8fdb43635864158610dcd18"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#gafa2d779ed8fdb43635864158610dcd18">Bond::EncodeSizeAndType</a> (uint32_t size, <a class="el" href="group__types.html#ga852f7fbdd2b590ad8ede531c62fcd649">SignatureType</a> type)</td></tr>
-<tr class="memdesc:gafa2d779ed8fdb43635864158610dcd18"><td class="mdescLeft">&#160;</td><td class="mdescRight">Packs a size and <a class="el" href="group__types.html#ga852f7fbdd2b590ad8ede531c62fcd649" title="Enumeration of the types of function parameters and return values in CBO files.">SignatureType</a> into a single encoded integer, with the type in the low 4 bits and the size in the remaining 28 bits.  <br /></td></tr>
+<tr class="memdesc:gafa2d779ed8fdb43635864158610dcd18"><td class="mdescLeft">&#160;</td><td class="mdescRight">Packs a size and <a class="el" href="group__types.html#ga852f7fbdd2b590ad8ede531c62fcd649" title="Enumeration of the types of function parameters, return values and globals in CBO files.">SignatureType</a> into a single encoded integer, with the type in the low 4 bits and the size in the remaining 28 bits.  <br /></td></tr>
 <tr class="memitem:ga2948462830c26bf47cfe2b792b3f04a1" id="r_ga2948462830c26bf47cfe2b792b3f04a1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga2948462830c26bf47cfe2b792b3f04a1">Bond::DecodeSizeAndType</a> (uint32_t sizeAndType, uint32_t &amp;size, <a class="el" href="group__types.html#ga852f7fbdd2b590ad8ede531c62fcd649">SignatureType</a> &amp;type)</td></tr>
 <tr class="memdesc:ga2948462830c26bf47cfe2b792b3f04a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unpacks an encoded size-and-type value.  <br /></td></tr>
 <tr class="memitem:ga24b449c82ebb83b89b3dd486b705fb84" id="r_ga24b449c82ebb83b89b3dd486b705fb84"><td class="memItemLeft"><a class="el" href="group__types.html#gad6df57f21c24017711bb3ccd316fb4b6">PointerSize</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga24b449c82ebb83b89b3dd486b705fb84">Bond::DecodePointerSize</a> (uint16_t flags)</td></tr>
@@ -313,7 +313,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Packs a size and <a class="el" href="group__types.html#ga852f7fbdd2b590ad8ede531c62fcd649" title="Enumeration of the types of function parameters and return values in CBO files.">SignatureType</a> into a single encoded integer, with the type in the low 4 bits and the size in the remaining 28 bits. </p>
+<p>Packs a size and <a class="el" href="group__types.html#ga852f7fbdd2b590ad8ede531c62fcd649" title="Enumeration of the types of function parameters, return values and globals in CBO files.">SignatureType</a> into a single encoded integer, with the type in the low 4 bits and the size in the remaining 28 bits. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">size</td><td>The size value to encode. It must fit in 28 bits. </td></tr>

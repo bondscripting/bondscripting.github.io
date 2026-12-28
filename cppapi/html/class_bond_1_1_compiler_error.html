@@ -263,15 +263,23 @@ Public Types</h2></td></tr>
 <br />
  }</td></tr>
 <tr class="memdesc:a430955157112716ca7099c81e8eaff4c"><td class="mdescLeft">&#160;</td><td class="mdescRight">An enumeration identifying all types of compiler errors.  <a href="#a430955157112716ca7099c81e8eaff4c">More...</a><br /></td></tr>
+<tr class="memitem:a49415fa57ec4db76ffe25a335395c552" id="r_a49415fa57ec4db76ffe25a335395c552"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="#a49415fa57ec4db76ffe25a335395c552">Severity</a> { <a class="el" href="#a49415fa57ec4db76ffe25a335395c552aeaea0eeab22be3067cd00ef9bc23f26a">DIAGNOSTIC_WARNING</a>
+, <a class="el" href="#a49415fa57ec4db76ffe25a335395c552a6f24cf5519e64aec5bea91a0725d1a25">DIAGNOSTIC_ERROR</a>
+ }</td></tr>
+<tr class="memdesc:a49415fa57ec4db76ffe25a335395c552"><td class="mdescLeft">&#160;</td><td class="mdescRight">An enumeration of how serious a <a class="el" href="class_bond_1_1_compiler_error.html" title="A container for error information reported by the various components of the Bond compiler.">CompilerError</a> is.  <a href="#a49415fa57ec4db76ffe25a335395c552">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a63542242178727d42f4ef8d702c82a95" id="r_a63542242178727d42f4ef8d702c82a95"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a63542242178727d42f4ef8d702c82a95">CompilerError</a> ()</td></tr>
 <tr class="memdesc:a63542242178727d42f4ef8d702c82a95"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default constructs an empty <a class="el" href="class_bond_1_1_compiler_error.html" title="A container for error information reported by the various components of the Bond compiler.">CompilerError</a> object with the <span class="tt"><a class="el" href="#a430955157112716ca7099c81e8eaff4caadcdef2fb9afeb920e2944552e71324c">NONE</a></span> error type.  <br /></td></tr>
-<tr class="memitem:a200662609fc9c845d64be10e55076a7e" id="r_a200662609fc9c845d64be10e55076a7e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a200662609fc9c845d64be10e55076a7e">CompilerError</a> (<a class="el" href="#a430955157112716ca7099c81e8eaff4c">Type</a> type, const <a class="el" href="class_bond_1_1_token.html">Token</a> *context, intptr_t arg0, intptr_t arg1)</td></tr>
-<tr class="memdesc:a200662609fc9c845d64be10e55076a7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a <a class="el" href="class_bond_1_1_compiler_error.html" title="A container for error information reported by the various components of the Bond compiler.">CompilerError</a> object with the given type and arguments supplied by the compiler to format the error message.  <br /></td></tr>
+<tr class="memitem:a86a9b795cbd3697543e61b3438e6d1fd" id="r_a86a9b795cbd3697543e61b3438e6d1fd"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a86a9b795cbd3697543e61b3438e6d1fd">CompilerError</a> (<a class="el" href="#a430955157112716ca7099c81e8eaff4c">Type</a> type, <a class="el" href="#a49415fa57ec4db76ffe25a335395c552">Severity</a> severity, const <a class="el" href="class_bond_1_1_token.html">Token</a> *context, intptr_t arg0, intptr_t arg1)</td></tr>
+<tr class="memdesc:a86a9b795cbd3697543e61b3438e6d1fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a <a class="el" href="class_bond_1_1_compiler_error.html" title="A container for error information reported by the various components of the Bond compiler.">CompilerError</a> object with the given type and arguments supplied by the compiler to format the error message.  <br /></td></tr>
 <tr class="memitem:a77d330f4e5558d0026ce284a7359869c" id="r_a77d330f4e5558d0026ce284a7359869c"><td class="memItemLeft"><a class="el" href="#a430955157112716ca7099c81e8eaff4c">Type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a77d330f4e5558d0026ce284a7359869c">GetType</a> () const</td></tr>
 <tr class="memdesc:a77d330f4e5558d0026ce284a7359869c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the error's type.  <br /></td></tr>
+<tr class="memitem:a62bad37cf4fbfa5985c4171770928b7f" id="r_a62bad37cf4fbfa5985c4171770928b7f"><td class="memItemLeft"><a class="el" href="#a49415fa57ec4db76ffe25a335395c552">Severity</a>&#160;</td><td class="memItemRight"><a class="el" href="#a62bad37cf4fbfa5985c4171770928b7f">GetSeverity</a> () const</td></tr>
+<tr class="memdesc:a62bad37cf4fbfa5985c4171770928b7f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether the <a class="el" href="class_bond_1_1_compiler_error.html" title="A container for error information reported by the various components of the Bond compiler.">CompilerError</a> is an error or a warning.  <br /></td></tr>
+<tr class="memitem:a2f62bdb41cedfb56fb10f547675e6333" id="r_a2f62bdb41cedfb56fb10f547675e6333"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a2f62bdb41cedfb56fb10f547675e6333">SetSeverity</a> (<a class="el" href="#a49415fa57ec4db76ffe25a335395c552">Severity</a> severity)</td></tr>
+<tr class="memdesc:a2f62bdb41cedfb56fb10f547675e6333"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets whether the <a class="el" href="class_bond_1_1_compiler_error.html" title="A container for error information reported by the various components of the Bond compiler.">CompilerError</a> is an error or a warning.  <br /></td></tr>
 <tr class="memitem:a8e367453713e75985bb84f66bfa0b5f8" id="r_a8e367453713e75985bb84f66bfa0b5f8"><td class="memItemLeft">const <a class="el" href="class_bond_1_1_token.html">Token</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a8e367453713e75985bb84f66bfa0b5f8">GetContext</a> () const</td></tr>
 <tr class="memdesc:a8e367453713e75985bb84f66bfa0b5f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the context <a class="el" href="class_bond_1_1_token.html" title="A token describing a syntactic unit of the Bond scripting language (e.g. keywords,...">Token</a> providing the location of the error in the <a class="el" href="namespace_bond.html">Bond</a> source.  <br /></td></tr>
 <tr class="memitem:ab55776c4416ee9ad3ee96ea0c775bca0" id="r_ab55776c4416ee9ad3ee96ea0c775bca0"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="#ab55776c4416ee9ad3ee96ea0c775bca0">GetFormat</a> () const</td></tr>
@@ -290,10 +298,33 @@ Static Public Member Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>A container for error information reported by the various components of the <a class="el" href="namespace_bond.html">Bond</a> compiler. </p>
-<p>A <a class="el" href="class_bond_1_1_compiler_error.html" title="A container for error information reported by the various components of the Bond compiler.">CompilerError</a> contains information regarding an error reported by some component of the <a class="el" href="namespace_bond.html">Bond</a> compiler, namely the <a class="el" href="class_bond_1_1_lexer.html" title="A lexer for the Bond scripting language.">Lexer</a>, <a class="el" href="class_bond_1_1_parser.html" title="A parser for the Bond scripting language.">Parser</a>, <a class="el" href="class_bond_1_1_semantic_analyzer.html" title="A semantic analyzer for a parse tree generated from the Bond scripting language.">SemanticAnalyzer</a> and <a class="el" href="class_bond_1_1_code_generator.html" title="A code generator for the Bond scripting language.">CodeGenerator</a>. The information includes the type of error, a token corresponding to the location in the source code where the error was detected as well as a couple of other arguments giving contextual information about the nature of the error.</p>
+<p>A <a class="el" href="class_bond_1_1_compiler_error.html" title="A container for error information reported by the various components of the Bond compiler.">CompilerError</a> contains information regarding an error or a warning reported by some component of the <a class="el" href="namespace_bond.html">Bond</a> compiler, namely the <a class="el" href="class_bond_1_1_lexer.html" title="A lexer for the Bond scripting language.">Lexer</a>, <a class="el" href="class_bond_1_1_parser.html" title="A parser for the Bond scripting language.">Parser</a>, <a class="el" href="class_bond_1_1_semantic_analyzer.html" title="A semantic analyzer for a parse tree generated from the Bond scripting language.">SemanticAnalyzer</a> and <a class="el" href="class_bond_1_1_code_generator.html" title="A code generator for the Bond scripting language.">CodeGenerator</a>. The information includes the type of error, its severity, a token corresponding to the location in the source code where the error was detected as well as a couple of other arguments giving contextual information about the nature of the error.</p>
 <p><a class="el" href="class_bond_1_1_compiler_error.html" title="A container for error information reported by the various components of the Bond compiler.">CompilerError</a> instances are seldom manipulated individually, since the compiler populates a <a class="el" href="class_bond_1_1_compiler_error_buffer.html" title="A container for CompilerError instances generated by the various components of the Bond compiler.">CompilerErrorBuffer</a> which implements functionality for dumping out information about all errors it contains.</p>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="class_bond_1_1_code_generator.html" title="A code generator for the Bond scripting language.">CodeGenerator</a>, <a class="el" href="class_bond_1_1_compiler_error_buffer.html" title="A container for CompilerError instances generated by the various components of the Bond compiler.">CompilerErrorBuffer</a>, <a class="el" href="class_bond_1_1_lexer.html" title="A lexer for the Bond scripting language.">Lexer</a>, <a class="el" href="class_bond_1_1_parser.html" title="A parser for the Bond scripting language.">Parser</a>, <a class="el" href="class_bond_1_1_semantic_analyzer.html" title="A semantic analyzer for a parse tree generated from the Bond scripting language.">SemanticAnalyzer</a> </dd></dl>
 </div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Member Enumeration Documentation</h2>
+<a id="a49415fa57ec4db76ffe25a335395c552" name="a49415fa57ec4db76ffe25a335395c552"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a49415fa57ec4db76ffe25a335395c552">&#9670;&#160;</a></span>Severity</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#a49415fa57ec4db76ffe25a335395c552">Bond::CompilerError::Severity</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>An enumeration of how serious a <a class="el" href="class_bond_1_1_compiler_error.html" title="A container for error information reported by the various components of the Bond compiler.">CompilerError</a> is. </p>
+<p>The names avoid SEVERITY_ERROR, which is a macro in the Windows headers. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a49415fa57ec4db76ffe25a335395c552aeaea0eeab22be3067cd00ef9bc23f26a" name="a49415fa57ec4db76ffe25a335395c552aeaea0eeab22be3067cd00ef9bc23f26a"></a>DIAGNOSTIC_WARNING&#160;</td><td class="fielddoc"><p>The code is suspicious, but it still compiles. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a49415fa57ec4db76ffe25a335395c552a6f24cf5519e64aec5bea91a0725d1a25" name="a49415fa57ec4db76ffe25a335395c552a6f24cf5519e64aec5bea91a0725d1a25"></a>DIAGNOSTIC_ERROR&#160;</td><td class="fielddoc"><p>The code can't be compiled. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
 <a id="a430955157112716ca7099c81e8eaff4c" name="a430955157112716ca7099c81e8eaff4c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a430955157112716ca7099c81e8eaff4c">&#9670;&#160;</a></span>Type</h2>
 
@@ -451,8 +482,8 @@ Static Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="a200662609fc9c845d64be10e55076a7e" name="a200662609fc9c845d64be10e55076a7e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a200662609fc9c845d64be10e55076a7e">&#9670;&#160;</a></span>CompilerError() <span class="overload">[2/2]</span></h2>
+<a id="a86a9b795cbd3697543e61b3438e6d1fd" name="a86a9b795cbd3697543e61b3438e6d1fd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a86a9b795cbd3697543e61b3438e6d1fd">&#9670;&#160;</a></span>CompilerError() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -464,6 +495,11 @@ Static Public Member Functions</h2></td></tr>
           <td class="memname">Bond::CompilerError::CompilerError </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="#a430955157112716ca7099c81e8eaff4c">Type</a></td>          <td class="paramname"><span class="paramname"><em>type</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a49415fa57ec4db76ffe25a335395c552">Severity</a></td>          <td class="paramname"><span class="paramname"><em>severity</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -492,6 +528,7 @@ Static Public Member Functions</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">type</td><td>An enumerator identifying what type of error the compiler has detected. </td></tr>
+    <tr><td class="paramname">severity</td><td>Whether the <a class="el" href="class_bond_1_1_compiler_error.html" title="A container for error information reported by the various components of the Bond compiler.">CompilerError</a> is an error or a warning. </td></tr>
     <tr><td class="paramname">context</td><td>A <a class="el" href="class_bond_1_1_token.html" title="A token describing a syntactic unit of the Bond scripting language (e.g. keywords,...">Token</a> identifying where in the source code the error was detected, or null if the error has no location in the source code. </td></tr>
     <tr><td class="paramname">arg0</td><td>An argument supplying information to be inserted into the format string for the error message. Can be an integer, a C-style string, a pointer to a <a class="el" href="class_bond_1_1_token.html" title="A token describing a syntactic unit of the Bond scripting language (e.g. keywords,...">Token</a>, or a pointer to a <a class="el" href="class_bond_1_1_parse_node.html" title="Base class for all parse tree nodes.">ParseNode</a> depending on the requirements of the error message. Pointers are not copied, so their targets must outlive the <a class="el" href="class_bond_1_1_compiler_error.html" title="A container for error information reported by the various components of the Bond compiler.">CompilerError</a>. </td></tr>
     <tr><td class="paramname">arg1</td><td>An additional argument used in the same way as arg0. </td></tr>
@@ -621,6 +658,33 @@ Static Public Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a62bad37cf4fbfa5985c4171770928b7f" name="a62bad37cf4fbfa5985c4171770928b7f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a62bad37cf4fbfa5985c4171770928b7f">&#9670;&#160;</a></span>GetSeverity()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a49415fa57ec4db76ffe25a335395c552">Severity</a> Bond::CompilerError::GetSeverity </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns whether the <a class="el" href="class_bond_1_1_compiler_error.html" title="A container for error information reported by the various components of the Bond compiler.">CompilerError</a> is an error or a warning. </p>
+
+</div>
+</div>
 <a id="a77d330f4e5558d0026ce284a7359869c" name="a77d330f4e5558d0026ce284a7359869c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a77d330f4e5558d0026ce284a7359869c">&#9670;&#160;</a></span>GetType()</h2>
 
@@ -664,9 +728,42 @@ Static Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Prints a formatted error message to the given <a class="el" href="class_bond_1_1_output_stream.html" title="An abstract interface for performing both unformatted and formatted output operations.">OutputStream</a>. </p>
-<p>The message is prefixed with the file name, line and column of the context <a class="el" href="class_bond_1_1_token.html" title="A token describing a syntactic unit of the Bond scripting language (e.g. keywords,...">Token</a>, if any. It is not followed by a newline. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>The message has the form <span class="tt">file(line,column): <a class="el" href="group__error.html" title="Always enabled runtime error detection that throws Bond::Exception, for conditions that depend on pro...">Error</a> : text [NAME]</span>, or <span class="tt">warning</span> instead of <span class="tt"><a class="el" href="group__error.html" title="Always enabled runtime error detection that throws Bond::Exception, for conditions that depend on pro...">Error</a></span>, which Visual Studio, MSBuild and VS Code's <span class="tt">$msCompile</span> problem matcher recognize. The location is omitted if there is no context <a class="el" href="class_bond_1_1_token.html" title="A token describing a syntactic unit of the Bond scripting language (e.g. keywords,...">Token</a>. The message is not followed by a newline. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">stream</td><td>The <a class="el" href="class_bond_1_1_output_stream.html" title="An abstract interface for performing both unformatted and formatted output operations.">OutputStream</a> to which the error message is printed. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a2f62bdb41cedfb56fb10f547675e6333" name="a2f62bdb41cedfb56fb10f547675e6333"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2f62bdb41cedfb56fb10f547675e6333">&#9670;&#160;</a></span>SetSeverity()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Bond::CompilerError::SetSeverity </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a49415fa57ec4db76ffe25a335395c552">Severity</a></td>          <td class="paramname"><span class="paramname"><em>severity</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets whether the <a class="el" href="class_bond_1_1_compiler_error.html" title="A container for error information reported by the various components of the Bond compiler.">CompilerError</a> is an error or a warning. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">severity</td><td>The new severity. </td></tr>
   </table>
   </dd>
 </dl>

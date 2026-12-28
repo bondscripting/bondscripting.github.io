@@ -128,9 +128,14 @@ Classes</h2></td></tr>
 Typedefs</h2></td></tr>
 <tr class="memitem:ga7bf93af8c357376bdb44bab75cd31b6c" id="r_ga7bf93af8c357376bdb44bab75cd31b6c"><td class="memItemLeft">typedef void(*)&#160;</td><td class="memItemRight"><a class="el" href="#ga7bf93af8c357376bdb44bab75cd31b6c">Bond::NativeFunction</a>(<a class="el" href="class_bond_1_1_stack_frame.html">StackFrame</a> &amp;frame)</td></tr>
 <tr class="memdesc:ga7bf93af8c357376bdb44bab75cd31b6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">A C++ function that implements a function declared native in <a class="el" href="namespace_bond.html">Bond</a>.  <br /></td></tr>
+<tr class="memitem:ga76ab825a2823fe6c71af1031e624d5d1" id="r_ga76ab825a2823fe6c71af1031e624d5d1"><td class="memItemLeft">typedef bool(*)&#160;</td><td class="memItemRight"><a class="el" href="#ga76ab825a2823fe6c71af1031e624d5d1">Bond::NativeSignatureMatcher</a>(const <a class="el" href="struct_bond_1_1_function.html">Function</a> &amp;function)</td></tr>
+<tr class="memdesc:ga76ab825a2823fe6c71af1031e624d5d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether the signature of a native <a class="el" href="namespace_bond.html">Bond</a> function matches that of the C++ function to which it is bound.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
+<tr class="memitem:ga53b8882603665814161086bccf00ed17" id="r_ga53b8882603665814161086bccf00ed17"><td class="memTemplParams" colspan="2">template&lt;auto FUNCTION&gt; </td></tr>
+<tr class="memitem:ga53b8882603665814161086bccf00ed17 template"><td class="memItemLeft">constexpr <a class="el" href="struct_bond_1_1_native_function_binding.html">NativeFunctionBinding</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga53b8882603665814161086bccf00ed17">Bond::BindNative</a> (const char *name, void *userData=nullptr)</td></tr>
+<tr class="memdesc:ga53b8882603665814161086bccf00ed17"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a <a class="el" href="struct_bond_1_1_native_function_binding.html" title="Binds a native Bond function to its C++ implementation.">NativeFunctionBinding</a> that binds a native <a class="el" href="namespace_bond.html">Bond</a> function to a plain C++ function or member function, whose parameters and return value are converted automatically.  <br /></td></tr>
 <tr class="memitem:gadb8c37a7700a827e816c7bc3572403e6" id="r_gadb8c37a7700a827e816c7bc3572403e6"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="#gadb8c37a7700a827e816c7bc3572403e6">Bond::AddAllLibs</a> (<a class="el" href="class_bond_1_1_cbo_loader.html">CboLoader</a> &amp;cboLoader)</td></tr>
 <tr class="memdesc:gadb8c37a7700a827e816c7bc3572403e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds all libraries of the <a class="el" href="namespace_bond.html">Bond</a> Standard Library to the given <a class="el" href="class_bond_1_1_cbo_loader.html" title="Loads CBO modules and resolves their native function bindings.">CboLoader</a>.  <br /></td></tr>
 <tr class="memitem:gae3148f4c5001572bc6a929ba5384c972" id="r_gae3148f4c5001572bc6a929ba5384c972"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="#gae3148f4c5001572bc6a929ba5384c972">Bond::AddLibDebug</a> (<a class="el" href="class_bond_1_1_cbo_loader.html">CboLoader</a> &amp;cboLoader)</td></tr>
@@ -167,7 +172,23 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 
 <p>A C++ function that implements a function declared native in <a class="el" href="namespace_bond.html">Bond</a>. </p>
-<p>The function reads its arguments from, and sets its return value through, the <a class="el" href="class_bond_1_1_stack_frame.html" title="The activation record of a function invoked by a VM.">StackFrame</a> of its invocation. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="class_bond_1_1_stack_frame.html#a807a4f78cab0cc55d3cd89feded825b6" title="Returns a reference to an argument of the invoked function.">StackFrame::GetArg</a>, <a class="el" href="class_bond_1_1_stack_frame.html#af8ce7c98c04f724dc6ea9b783b89306d" title="Sets the return value of the invoked function.">StackFrame::SetReturnValue</a> </dd></dl>
+<p>The function reads its arguments from, and sets its return value through, the <a class="el" href="class_bond_1_1_stack_frame.html" title="The activation record of a function invoked by a VM.">StackFrame</a> of its invocation. Plain C++ functions, which receive their arguments as parameters, can be bound with <a class="el" href="#ga53b8882603665814161086bccf00ed17" title="Returns a NativeFunctionBinding that binds a native Bond function to a plain C++ function or member f...">BindNative()</a> instead. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="#ga53b8882603665814161086bccf00ed17" title="Returns a NativeFunctionBinding that binds a native Bond function to a plain C++ function or member f...">BindNative</a>, <a class="el" href="class_bond_1_1_stack_frame.html#a807a4f78cab0cc55d3cd89feded825b6" title="Returns a reference to an argument of the invoked function.">StackFrame::GetArg</a>, <a class="el" href="class_bond_1_1_stack_frame.html#af8ce7c98c04f724dc6ea9b783b89306d" title="Sets the return value of the invoked function.">StackFrame::SetReturnValue</a> </dd></dl>
+
+</div>
+</div>
+<a id="ga76ab825a2823fe6c71af1031e624d5d1" name="ga76ab825a2823fe6c71af1031e624d5d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga76ab825a2823fe6c71af1031e624d5d1">&#9670;&#160;</a></span>NativeSignatureMatcher</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef bool(*) Bond::NativeSignatureMatcher(const <a class="el" href="struct_bond_1_1_function.html">Function</a> &amp;function)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns whether the signature of a native <a class="el" href="namespace_bond.html">Bond</a> function matches that of the C++ function to which it is bound. </p>
 
 </div>
 </div>
@@ -344,6 +365,75 @@ Variables</h2></td></tr>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="ga53b8882603665814161086bccf00ed17" name="ga53b8882603665814161086bccf00ed17"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga53b8882603665814161086bccf00ed17">&#9670;&#160;</a></span>BindNative()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;auto FUNCTION&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_bond_1_1_native_function_binding.html">NativeFunctionBinding</a> Bond::BindNative </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>name</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>userData</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns a <a class="el" href="struct_bond_1_1_native_function_binding.html" title="Binds a native Bond function to its C++ implementation.">NativeFunctionBinding</a> that binds a native <a class="el" href="namespace_bond.html">Bond</a> function to a plain C++ function or member function, whose parameters and return value are converted automatically. </p>
+<div class="fragment"><div class="line">int32_t Damage(Entity *target, <span class="keywordtype">float</span> amount);</div>
+<div class="line">int32_t Spawn(<a class="code hl_class" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;frame, <span class="keyword">const</span> <span class="keywordtype">char</span> *name);</div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">const</span> <a class="code hl_struct" href="struct_bond_1_1_native_function_binding.html">Bond::NativeFunctionBinding</a> GAME_FUNCTIONS[] =</div>
+<div class="line">{</div>
+<div class="line">    <a class="code hl_function" href="#ga53b8882603665814161086bccf00ed17">Bond::BindNative&lt;&amp;Damage&gt;</a>(<span class="stringliteral">&quot;Game.Damage&quot;</span>),</div>
+<div class="line">    <a class="code hl_function" href="#ga53b8882603665814161086bccf00ed17">Bond::BindNative&lt;&amp;Spawn&gt;</a>(<span class="stringliteral">&quot;Game.Spawn&quot;</span>),</div>
+<div class="line">    <a class="code hl_function" href="#ga53b8882603665814161086bccf00ed17">Bond::BindNative&lt;&amp;Vector3::Dot&gt;</a>(<span class="stringliteral">&quot;Vector3.Dot&quot;</span>),</div>
+<div class="line">    <a class="code hl_function" href="#ga53b8882603665814161086bccf00ed17">Bond::BindNative&lt;&amp;Vector3::GetX&gt;</a>(<span class="stringliteral">&quot;Vector3.X.@get&quot;</span>),</div>
+<div class="line">};</div>
+<div class="ttc" id="aclass_bond_1_1_stack_frame_html"><div class="ttname"><a href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a></div><div class="ttdoc">The activation record of a function invoked by a VM.</div><div class="ttdef"><b>Definition</b> vm.h:48</div></div>
+<div class="ttc" id="agroup__api_html_ga53b8882603665814161086bccf00ed17"><div class="ttname"><a href="#ga53b8882603665814161086bccf00ed17">Bond::BindNative</a></div><div class="ttdeci">constexpr NativeFunctionBinding BindNative(const char *name, void *userData=nullptr)</div><div class="ttdoc">Returns a NativeFunctionBinding that binds a native Bond function to a plain C++ function or member f...</div></div>
+<div class="ttc" id="astruct_bond_1_1_native_function_binding_html"><div class="ttname"><a href="struct_bond_1_1_native_function_binding.html">Bond::NativeFunctionBinding</a></div><div class="ttdoc">Binds a native Bond function to its C++ implementation.</div><div class="ttdef"><b>Definition</b> nativebinding.h:35</div></div>
+</div><!-- fragment --><p>The C++ signature must match the declaration of the <a class="el" href="namespace_bond.html">Bond</a> function:</p><ul>
+<li>Integers match any <a class="el" href="namespace_bond.html">Bond</a> integer type of the same size, regardless of signedness, and enums match as their underlying type.</li>
+<li>Pointers match any pointer, since the types that they point to are not known at run time.</li>
+<li>Structs that are passed or returned by value must be trivially copyable, and match any struct of the same size.</li>
+<li>A pointer to the object that a member function is called on is the first argument of the <a class="el" href="namespace_bond.html">Bond</a> function, as it is for the methods, getters and setters of a native struct. Its type is that of the class that declares the member function, which may be a base of the class it is named through. If the two have different addresses within an object, use a plain function instead.</li>
+<li>The first parameter may be a <span class="tt"><a class="el" href="class_bond_1_1_stack_frame.html" title="The activation record of a function invoked by a VM.">StackFrame</a> &amp;</span>, which receives the stack frame of the invocation and does not correspond to a parameter of the <a class="el" href="namespace_bond.html">Bond</a> function. It gives access to the <a class="el" href="class_bond_1_1_v_m.html" title="A virtual machine that executes the Bond bytecode in a CodeSegment.">VM</a>, the user data and the Collectors. Other references are not supported.</li>
+</ul>
+<p>The signature is checked by <a class="el" href="class_bond_1_1_cbo_loader.html#a7ebce48d9271823d7b4180238050c946" title="Loads all added CBO files and returns the merged code segment.">CboLoader::Load()</a>, which throws a <a class="el" href="class_bond_1_1_exception.html" title="Exception thrown for all types of errors in the Bond Runtime Library.">Bond::Exception</a> if it does not match. It is not checked again by the calls, so always use the returned binding as a whole. In particular, do not copy its mFunction to another binding.</p>
+<p>A function that is already a <a class="el" href="#ga7bf93af8c357376bdb44bab75cd31b6c" title="A C++ function that implements a function declared native in Bond.">NativeFunction</a>, i.e. <span class="tt">void (<a class="el" href="class_bond_1_1_stack_frame.html" title="The activation record of a function invoked by a VM.">StackFrame</a> &amp;)</span>, is bound as it is. Such a function validates its own arguments, so its signature is not checked.</p>
+<p>The binding is a constant expression, so tables of bindings can be initialized statically. </p><dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">FUNCTION</td><td>Pointer to the function or member function. Use a static_cast to select one of several overloads. Visual C++ does not accept a function imported from a DLL. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">name</td><td>The fully qualified name of the <a class="el" href="namespace_bond.html">Bond</a> function with its elements separated by the '.' character, e.g. "Namespace.Function". </td></tr>
+    <tr><td class="paramname">userData</td><td>The value of <a class="el" href="struct_bond_1_1_native_function_binding.html#aa7f58c5f111d7667dca0d8d6de03abb7" title="An application-defined pointer, or null, passed unchanged to the C++ implementation through StackFram...">NativeFunctionBinding::mUserData</a>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="class_bond_1_1_function_ref.html" title="A typed handle to a function in a CodeSegment, which native code calls like a C++ function.">FunctionRef</a>, <a class="el" href="struct_bond_1_1_native_function_binding.html" title="Binds a native Bond function to its C++ implementation.">NativeFunctionBinding</a> </dd></dl>
 
 </div>
 </div>

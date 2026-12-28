@@ -191,7 +191,7 @@ Static Public Attributes</h2></td></tr>
 <li>UNRESOLVED_SYMBOL: A function or global does not exist, or a native function is not bound.</li>
 <li>DUPLICATE_SYMBOL: A function or global is defined more than once.</li>
 <li>STACK_OVERFLOW: The frame of a function call does not fit on the <a class="el" href="class_bond_1_1_v_m.html" title="A virtual machine that executes the Bond bytecode in a CodeSegment.">VM</a> stack, or the call would exceed <a class="el" href="class_bond_1_1_v_m.html#abadc6c448d7f93a376af93abfc2d5310" title="Returns the number of bytes of the native stack that a call into the VM may use.">VM::GetNativeStackLimit()</a>.</li>
-<li>INTERRUPTED: Reserved for calls interrupted by the application. Not thrown yet.</li>
+<li>INTERRUPTED: The application interrupted the call with VM::RequestInterrupt(), which is only available when BOND_INTERRUPTS_ENABLED is non-zero.</li>
 <li>SCRIPT_ERROR: <a class="el" href="namespace_bond.html">Bond</a> code made an invalid request, such as passing a null string to a function in the standard library. Native functions implemented by an application should also use it to reject invalid arguments.</li>
 <li>API_MISUSE: Native code used the <a class="el" href="namespace_bond.html">Bond</a> API incorrectly, e.g. by passing an argument of the wrong type.</li>
 <li>IO_ERROR: A file failed to open. </li>

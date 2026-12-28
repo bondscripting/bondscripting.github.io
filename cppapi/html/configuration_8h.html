@@ -133,6 +133,8 @@ Namespaces</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
+<tr class="memitem:aac7bc6b6624fe198366793e659c25327" id="r_aac7bc6b6624fe198366793e659c25327"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aac7bc6b6624fe198366793e659c25327">BOND_CONFIGURATION_ATOMIC_SIZE</a>&#160;&#160;&#160;size_t(0)</td></tr>
+<tr class="memdesc:aac7bc6b6624fe198366793e659c25327"><td class="mdescLeft">&#160;</td><td class="mdescRight">Implementation detail of BOND_CONFIGURATION_FINGERPRINT. The size of the atomic type that a VM contains, or 0 if it does not contain any.  <br /></td></tr>
 <tr class="memitem:a60556f81a656f0b66a291eb4533876e1" id="r_a60556f81a656f0b66a291eb4533876e1"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a60556f81a656f0b66a291eb4533876e1">BOND_CONFIGURATION_FINGERPRINT</a></td></tr>
 <tr class="memdesc:a60556f81a656f0b66a291eb4533876e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluates to the configuration fingerprint as seen by the code in which it is expanded.  <br /></td></tr>
 <tr class="memitem:a1f136115c07f7ea0585f549bef3fb010" id="r_a1f136115c07f7ea0585f549bef3fb010"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a1f136115c07f7ea0585f549bef3fb010">BOND_CHECK_LIBRARY_CONFIGURATION</a>()</td></tr>
@@ -150,9 +152,9 @@ Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Detection of mismatches between the configuration of the <a class="el" href="namespace_bond.html">Bond</a> library and that of the code that uses it. </p>
-<p>The version of <a class="el" href="namespace_bond.html">Bond</a>, BOND_RUNTIME_CHECKS_ENABLED and the BOND_USER_*_HEADER macros that replace the containers used by <a class="el" href="namespace_bond.html">Bond</a> must be the same in the <a class="el" href="namespace_bond.html">Bond</a> library and in all of the code that uses it, since they change the code and the layout of <a class="el" href="namespace_bond.html">Bond</a>'s classes. A mismatch is undefined behaviour that typically corrupts memory. An application can detect most mismatches at run time by invoking <a class="el" href="#a1f136115c07f7ea0585f549bef3fb010" title="Throws a Bond::Exception if the configuration of the code in which it is expanded differs from that o...">BOND_CHECK_LIBRARY_CONFIGURATION()</a> from its own code, e.g. at startup:</p>
+<p>The version of <a class="el" href="namespace_bond.html">Bond</a>, BOND_RUNTIME_CHECKS_ENABLED, BOND_INTERRUPTS_ENABLED and the BOND_USER_*_HEADER macros that replace the containers and the atomic type used by <a class="el" href="namespace_bond.html">Bond</a> must be the same in the <a class="el" href="namespace_bond.html">Bond</a> library and in all of the code that uses it, since they change the code and the layout of <a class="el" href="namespace_bond.html">Bond</a>'s classes. A mismatch is undefined behaviour that typically corrupts memory. An application can detect most mismatches at run time by invoking <a class="el" href="#a1f136115c07f7ea0585f549bef3fb010" title="Throws a Bond::Exception if the configuration of the code in which it is expanded differs from that o...">BOND_CHECK_LIBRARY_CONFIGURATION()</a> from its own code, e.g. at startup:</p>
 <p><code><a class="el" href="#a1f136115c07f7ea0585f549bef3fb010" title="Throws a Bond::Exception if the configuration of the code in which it is expanded differs from that o...">BOND_CHECK_LIBRARY_CONFIGURATION()</a>;</code></p>
-<p>It compares a fingerprint of the version, of BOND_RUNTIME_CHECKS_ENABLED and of the sizes of the containers as seen by the calling code with the one computed when the library was compiled. Replacement containers that have the same size as the ones they replace are not detected. BOND_ASSERTS_ENABLED is not part of the fingerprint, since a mismatch only changes which asserts run. </p>
+<p>It compares a fingerprint of the version, of BOND_RUNTIME_CHECKS_ENABLED, of BOND_INTERRUPTS_ENABLED and of the sizes of these types as seen by the calling code with the one computed when the library was compiled. Replacement types that have the same size as the ones they replace are not detected. BOND_ASSERTS_ENABLED is not part of the fingerprint, since a mismatch only changes which asserts run. </p>
 </div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
 <a id="a1f136115c07f7ea0585f549bef3fb010" name="a1f136115c07f7ea0585f549bef3fb010"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1f136115c07f7ea0585f549bef3fb010">&#9670;&#160;</a></span>BOND_CHECK_LIBRARY_CONFIGURATION</h2>
@@ -169,11 +171,27 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="group__systems.html#gaddfc51c9828cd26838d2fb1e667592c3">Bond::CheckLibraryConfiguration</a>(<a class="code hl_define" href="#a60556f81a656f0b66a291eb4533876e1">BOND_CONFIGURATION_FINGERPRINT</a>)</div>
-<div class="ttc" id="aconfiguration_8h_html_a60556f81a656f0b66a291eb4533876e1"><div class="ttname"><a href="#a60556f81a656f0b66a291eb4533876e1">BOND_CONFIGURATION_FINGERPRINT</a></div><div class="ttdeci">#define BOND_CONFIGURATION_FINGERPRINT</div><div class="ttdoc">Evaluates to the configuration fingerprint as seen by the code in which it is expanded.</div><div class="ttdef"><b>Definition</b> configuration.h:39</div></div>
+<div class="ttc" id="aconfiguration_8h_html_a60556f81a656f0b66a291eb4533876e1"><div class="ttname"><a href="#a60556f81a656f0b66a291eb4533876e1">BOND_CONFIGURATION_FINGERPRINT</a></div><div class="ttdeci">#define BOND_CONFIGURATION_FINGERPRINT</div><div class="ttdoc">Evaluates to the configuration fingerprint as seen by the code in which it is expanded.</div><div class="ttdef"><b>Definition</b> configuration.h:49</div></div>
 <div class="ttc" id="agroup__systems_html_gaddfc51c9828cd26838d2fb1e667592c3"><div class="ttname"><a href="group__systems.html#gaddfc51c9828cd26838d2fb1e667592c3">Bond::CheckLibraryConfiguration</a></div><div class="ttdeci">BOND_API void CheckLibraryConfiguration(uint32_t fingerprint)</div><div class="ttdoc">Throws a Bond::Exception if the given fingerprint differs from that of the Bond library.</div></div>
 </div><!-- fragment -->
 <p>Throws a <a class="el" href="class_bond_1_1_exception.html" title="Exception thrown for all types of errors in the Bond Runtime Library.">Bond::Exception</a> if the configuration of the code in which it is expanded differs from that of the <a class="el" href="namespace_bond.html">Bond</a> library. </p>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="group__systems.html#gaddfc51c9828cd26838d2fb1e667592c3" title="Throws a Bond::Exception if the given fingerprint differs from that of the Bond library.">Bond::CheckLibraryConfiguration</a> </dd></dl>
+
+</div>
+</div>
+<a id="aac7bc6b6624fe198366793e659c25327" name="aac7bc6b6624fe198366793e659c25327"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aac7bc6b6624fe198366793e659c25327">&#9670;&#160;</a></span>BOND_CONFIGURATION_ATOMIC_SIZE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define BOND_CONFIGURATION_ATOMIC_SIZE&#160;&#160;&#160;size_t(0)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Implementation detail of BOND_CONFIGURATION_FINGERPRINT. The size of the atomic type that a VM contains, or 0 if it does not contain any. </p>
 
 </div>
 </div>
@@ -192,6 +210,8 @@ Functions</h2></td></tr>
 <div class="line">  <span class="keywordtype">size_t</span>(<a class="code hl_variable" href="namespace_bond.html#a72d9a7d321b37cb053fab00b55fdae50">Bond::MAJOR_VERSION</a>),                       \</div>
 <div class="line">  <span class="keywordtype">size_t</span>(<a class="code hl_variable" href="namespace_bond.html#a89e4154370655e7c386786a42eda3a4d">Bond::MINOR_VERSION</a>),                       \</div>
 <div class="line">  <span class="keywordtype">size_t</span>(BOND_RUNTIME_CHECKS_ENABLED),               \</div>
+<div class="line">  <span class="keywordtype">size_t</span>(BOND_INTERRUPTS_ENABLED),                   \</div>
+<div class="line">  <a class="code hl_define" href="#aac7bc6b6624fe198366793e659c25327">BOND_CONFIGURATION_ATOMIC_SIZE</a>,                    \</div>
 <div class="line">  <span class="keyword">sizeof</span>(<span class="keywordtype">void</span> *),                                    \</div>
 <div class="line">  <span class="keyword">sizeof</span>(Bond::Vector&lt;int32_t&gt;),                     \</div>
 <div class="line">  <span class="keyword">sizeof</span>(Bond::List&lt;int32_t&gt;),                       \</div>
@@ -200,7 +220,8 @@ Functions</h2></td></tr>
 <div class="line">  <span class="keyword">sizeof</span>(Bond::StlAllocator&lt;int32_t&gt;),               \</div>
 <div class="line">  <span class="keyword">sizeof</span>(<a class="code hl_class" href="class_bond_1_1_allocator_1_1_handle.html">Bond::Allocator::Handle&lt;int32_t&gt;</a>))</div>
 <div class="ttc" id="aclass_bond_1_1_allocator_1_1_handle_html"><div class="ttname"><a href="class_bond_1_1_allocator_1_1_handle.html">Bond::Allocator::Handle</a></div><div class="ttdoc">An owning memory handle that derives from unique_ptr that deallocates memory using a Deallocator rath...</div><div class="ttdef"><b>Definition</b> allocator.h:51</div></div>
-<div class="ttc" id="anamespace_bond_1_1_private_html_a0b6fd223cba8be77a4cd370667b37d7c"><div class="ttname"><a href="namespace_bond_1_1_private.html#a0b6fd223cba8be77a4cd370667b37d7c">Bond::Private::ComputeConfigurationFingerprint</a></div><div class="ttdeci">constexpr uint32_t ComputeConfigurationFingerprint(Values... values)</div><div class="ttdoc">Combines the given values into a 32-bit FNV-1a hash. Its definition does not depend on the configurat...</div><div class="ttdef"><b>Definition</b> configuration.h:68</div></div>
+<div class="ttc" id="aconfiguration_8h_html_aac7bc6b6624fe198366793e659c25327"><div class="ttname"><a href="#aac7bc6b6624fe198366793e659c25327">BOND_CONFIGURATION_ATOMIC_SIZE</a></div><div class="ttdeci">#define BOND_CONFIGURATION_ATOMIC_SIZE</div><div class="ttdoc">Implementation detail of BOND_CONFIGURATION_FINGERPRINT. The size of the atomic type that a VM contai...</div><div class="ttdef"><b>Definition</b> configuration.h:41</div></div>
+<div class="ttc" id="anamespace_bond_1_1_private_html_a0b6fd223cba8be77a4cd370667b37d7c"><div class="ttname"><a href="namespace_bond_1_1_private.html#a0b6fd223cba8be77a4cd370667b37d7c">Bond::Private::ComputeConfigurationFingerprint</a></div><div class="ttdeci">constexpr uint32_t ComputeConfigurationFingerprint(Values... values)</div><div class="ttdoc">Combines the given values into a 32-bit FNV-1a hash. Its definition does not depend on the configurat...</div><div class="ttdef"><b>Definition</b> configuration.h:80</div></div>
 <div class="ttc" id="anamespace_bond_html_a72d9a7d321b37cb053fab00b55fdae50"><div class="ttname"><a href="namespace_bond.html#a72d9a7d321b37cb053fab00b55fdae50">Bond::MAJOR_VERSION</a></div><div class="ttdeci">constexpr uint16_t MAJOR_VERSION</div><div class="ttdoc">The major version of Bond.</div><div class="ttdef"><b>Definition</b> version.h:28</div></div>
 <div class="ttc" id="anamespace_bond_html_a89e4154370655e7c386786a42eda3a4d"><div class="ttname"><a href="namespace_bond.html#a89e4154370655e7c386786a42eda3a4d">Bond::MINOR_VERSION</a></div><div class="ttdeci">constexpr uint16_t MINOR_VERSION</div><div class="ttdoc">The minor version of Bond.</div><div class="ttdef"><b>Definition</b> version.h:31</div></div>
 </div><!-- fragment -->

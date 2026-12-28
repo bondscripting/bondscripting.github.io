@@ -50,7 +50,7 @@ var group__tools =
       [ "operator=", "class_bond_1_1_disassembler.html#a0c780b46a6c06c4ab5ddda93fc01805b", null ]
     ] ],
     [ "Bond::NativeBindingGenerator", "class_bond_1_1_native_binding_generator.html", [
-      [ "Generate", "class_bond_1_1_native_binding_generator.html#a18b320f05da2dbe27ada5d04b4ae6e17", null ]
+      [ "Generate", "class_bond_1_1_native_binding_generator.html#afd8f53c135296a77daf5c1c5fad5c3af", null ]
     ] ],
     [ "Bond::ParseNodeCount", "struct_bond_1_1_parse_node_count.html", [
       [ "ParseNodeCount", "struct_bond_1_1_parse_node_count.html#a3bc41a3df72b57cfc03aceeb44c4da71", null ],

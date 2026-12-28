@@ -153,6 +153,15 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a9ed57a3b18248f408431546151b070ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the data entry at the specified index.  <br /></td></tr>
 <tr class="memitem:a68b62b60773a4f5039b58cd76ec5a6dd" id="r_a68b62b60773a4f5039b58cd76ec5a6dd"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a68b62b60773a4f5039b58cd76ec5a6dd">GetDataEntryCount</a> () const</td></tr>
 <tr class="memdesc:a68b62b60773a4f5039b58cd76ec5a6dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the number of data entries in the data table.  <br /></td></tr>
+<tr class="memitem:a1d7555493e0f83b9e904ceaaa54766a8" id="r_a1d7555493e0f83b9e904ceaaa54766a8"><td class="memTemplParams" colspan="2">template&lt;typename DataType&gt; </td></tr>
+<tr class="memitem:a1d7555493e0f83b9e904ceaaa54766a8 template"><td class="memItemLeft">const DataType &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a1d7555493e0f83b9e904ceaaa54766a8">GetData</a> (const <a class="el" href="class_bond_1_1_qualified_name.html">QualifiedName</a> &amp;qualifiedName) const</td></tr>
+<tr class="memdesc:a1d7555493e0f83b9e904ceaaa54766a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a reference to the value of a global variable.  <br /></td></tr>
+<tr class="memitem:a36d7d3173b727bd98a2bbc6450d1eec8" id="r_a36d7d3173b727bd98a2bbc6450d1eec8"><td class="memTemplParams" colspan="2">template&lt;typename DataType&gt; </td></tr>
+<tr class="memitem:a36d7d3173b727bd98a2bbc6450d1eec8 template"><td class="memItemLeft">const DataType &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a36d7d3173b727bd98a2bbc6450d1eec8">GetData</a> (const char *qualifiedName) const</td></tr>
+<tr class="memdesc:a36d7d3173b727bd98a2bbc6450d1eec8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a reference to the value of a global variable, with the same checks as the overload that takes a <a class="el" href="class_bond_1_1_qualified_name.html" title="An immutable wrapper around a constant array of C-style strings to represent the fully qualified name...">QualifiedName</a>.  <br /></td></tr>
+<tr class="memitem:a5759efb0547531895f46d653ae8bbe0e" id="r_a5759efb0547531895f46d653ae8bbe0e"><td class="memTemplParams" colspan="2">template&lt;typename DataType&gt; </td></tr>
+<tr class="memitem:a5759efb0547531895f46d653ae8bbe0e template"><td class="memItemLeft">const DataType &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a5759efb0547531895f46d653ae8bbe0e">GetData</a> (const <a class="el" href="struct_bond_1_1_data_entry.html">DataEntry</a> &amp;dataEntry) const</td></tr>
+<tr class="memdesc:a5759efb0547531895f46d653ae8bbe0e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a reference to the value of a global variable that has already been looked up, with the same check of its type as the overload that takes a <a class="el" href="class_bond_1_1_qualified_name.html" title="An immutable wrapper around a constant array of C-style strings to represent the fully qualified name...">QualifiedName</a>.  <br /></td></tr>
 <tr class="memitem:a3b12b123eae9a06ec67e766995f510fd" id="r_a3b12b123eae9a06ec67e766995f510fd"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a3b12b123eae9a06ec67e766995f510fd">CallStaticInitializers</a> (<a class="el" href="class_bond_1_1_v_m.html">VM</a> &amp;vm) const</td></tr>
 <tr class="memdesc:a3b12b123eae9a06ec67e766995f510fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calls all static initializer functions in this code segment.  <br /></td></tr>
 </table>
@@ -349,6 +358,106 @@ Public Member Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Pointer to the function, or <code>nullptr</code> if it is not found. </dd></dl>
+
+</div>
+</div>
+<a id="a36d7d3173b727bd98a2bbc6450d1eec8" name="a36d7d3173b727bd98a2bbc6450d1eec8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a36d7d3173b727bd98a2bbc6450d1eec8">&#9670;&#160;</a></span>GetData() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename DataType&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const DataType &amp; Bond::CodeSegment::GetData </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>qualifiedName</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns a reference to the value of a global variable, with the same checks as the overload that takes a <a class="el" href="class_bond_1_1_qualified_name.html" title="An immutable wrapper around a constant array of C-style strings to represent the fully qualified name...">QualifiedName</a>. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">DataType</td><td>The native type of the global. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">qualifiedName</td><td>Fully qualified name of the global with its elements separated by the '.' character. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a5759efb0547531895f46d653ae8bbe0e" name="a5759efb0547531895f46d653ae8bbe0e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5759efb0547531895f46d653ae8bbe0e">&#9670;&#160;</a></span>GetData() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename DataType&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const DataType &amp; Bond::CodeSegment::GetData </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="struct_bond_1_1_data_entry.html">DataEntry</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>dataEntry</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns a reference to the value of a global variable that has already been looked up, with the same check of its type as the overload that takes a <a class="el" href="class_bond_1_1_qualified_name.html" title="An immutable wrapper around a constant array of C-style strings to represent the fully qualified name...">QualifiedName</a>. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">DataType</td><td>The native type of the global. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">dataEntry</td><td>The data entry of the global. It must belong to this <a class="el" href="class_bond_1_1_code_segment.html" title="Collection of functions, static initializers and data loaded from CBO files.">CodeSegment</a>. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a1d7555493e0f83b9e904ceaaa54766a8" name="a1d7555493e0f83b9e904ceaaa54766a8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d7555493e0f83b9e904ceaaa54766a8">&#9670;&#160;</a></span>GetData() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename DataType&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const DataType &amp; Bond::CodeSegment::GetData </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="class_bond_1_1_qualified_name.html">QualifiedName</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>qualifiedName</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns a reference to the value of a global variable. </p>
+<p>A <a class="el" href="class_bond_1_1_exception.html" title="Exception thrown for all types of errors in the Bond Runtime Library.">Bond::Exception</a> is thrown if there is no such global. When BOND_RUNTIME_CHECKS_ENABLED is non-zero, one is also thrown if DataType does not match the type of the global. Integer types match any <a class="el" href="namespace_bond.html">Bond</a> integer type of the same size, regardless of signedness, and enums match as their underlying type. Pointers match any pointer. Structs and arrays, e.g. <span class="tt"><a class="el" href="#a1d7555493e0f83b9e904ceaaa54766a8" title="Returns a reference to the value of a global variable.">GetData</a>&lt;int32_t[4]&gt;("VALUES")</span>, match any struct or array of the same size, since the types of members and elements are not known.</p>
+<p>The reference is valid for the lifetime of the <a class="el" href="class_bond_1_1_code_segment.html" title="Collection of functions, static initializers and data loaded from CBO files.">CodeSegment</a>. Only globals of a primitive type or enum with a constant initializer have their value as soon as the code segment is loaded. All others are zero until <a class="el" href="#a3b12b123eae9a06ec67e766995f510fd" title="Calls all static initializer functions in this code segment.">CallStaticInitializers()</a> has been called. </p><dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">DataType</td><td>The native type of the global. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">qualifiedName</td><td>Fully qualified name of the global. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

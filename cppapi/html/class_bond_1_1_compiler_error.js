@@ -1,5 +1,9 @@
 var class_bond_1_1_compiler_error =
 [
+    [ "Severity", "class_bond_1_1_compiler_error.html#a49415fa57ec4db76ffe25a335395c552", [
+      [ "DIAGNOSTIC_WARNING", "class_bond_1_1_compiler_error.html#a49415fa57ec4db76ffe25a335395c552aeaea0eeab22be3067cd00ef9bc23f26a", null ],
+      [ "DIAGNOSTIC_ERROR", "class_bond_1_1_compiler_error.html#a49415fa57ec4db76ffe25a335395c552a6f24cf5519e64aec5bea91a0725d1a25", null ]
+    ] ],
     [ "Type", "class_bond_1_1_compiler_error.html#a430955157112716ca7099c81e8eaff4c", [
       [ "NONE", "class_bond_1_1_compiler_error.html#a430955157112716ca7099c81e8eaff4caadcdef2fb9afeb920e2944552e71324c", null ],
       [ "INPUT_FILE_NOT_FOUND", "class_bond_1_1_compiler_error.html#a430955157112716ca7099c81e8eaff4cac1c0ec31801111ca17e1b6a8b4af8f86", null ],
@@ -114,10 +118,12 @@ var class_bond_1_1_compiler_error =
       [ "INTERNAL_ERROR", "class_bond_1_1_compiler_error.html#a430955157112716ca7099c81e8eaff4cafbff367435dc427c53770c388d20dc2e", null ]
     ] ],
     [ "CompilerError", "class_bond_1_1_compiler_error.html#a63542242178727d42f4ef8d702c82a95", null ],
-    [ "CompilerError", "class_bond_1_1_compiler_error.html#a200662609fc9c845d64be10e55076a7e", null ],
+    [ "CompilerError", "class_bond_1_1_compiler_error.html#a86a9b795cbd3697543e61b3438e6d1fd", null ],
     [ "GetContext", "class_bond_1_1_compiler_error.html#a8e367453713e75985bb84f66bfa0b5f8", null ],
     [ "GetErrorName", "class_bond_1_1_compiler_error.html#ac0a57814410d35c95618897a4ec2c76c", null ],
     [ "GetFormat", "class_bond_1_1_compiler_error.html#ab55776c4416ee9ad3ee96ea0c775bca0", null ],
+    [ "GetSeverity", "class_bond_1_1_compiler_error.html#a62bad37cf4fbfa5985c4171770928b7f", null ],
     [ "GetType", "class_bond_1_1_compiler_error.html#a77d330f4e5558d0026ce284a7359869c", null ],
-    [ "Print", "class_bond_1_1_compiler_error.html#afa2ef08ac7ee04d1da472939301740eb", null ]
+    [ "Print", "class_bond_1_1_compiler_error.html#afa2ef08ac7ee04d1da472939301740eb", null ],
+    [ "SetSeverity", "class_bond_1_1_compiler_error.html#a2f62bdb41cedfb56fb10f547675e6333", null ]
 ];

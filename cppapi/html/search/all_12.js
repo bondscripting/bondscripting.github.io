@@ -14,12 +14,13 @@ var searchData=
   ['reset_11',['Reset',['../class_bond_1_1_char_stream.html#a8a826023ea6294a0301ee8d23e560f64',1,'Bond::CharStream::Reset()'],['../class_bond_1_1_char_stream.html#a9566c16036acb05f183ab41469913961',1,'Bond::CharStream::Reset(const StreamPos &amp;pos)'],['../class_bond_1_1_compiler_error_buffer.html#afc3479c3660326fbe635c36288763180',1,'Bond::CompilerErrorBuffer::Reset()'],['../class_bond_1_1_token_stream.html#ab92f017668577a5f7afafe231d3a3253',1,'Bond::TokenStream::Reset()'],['../class_bond_1_1_stdio_file_handle.html#a4c31098042c95d83cf414079aefff772',1,'Bond::StdioFileHandle::Reset()']]],
   ['resolve_12',['Resolve',['../class_bond_1_1_symbol.html#a302c1cf73569ec9078fc5020d23de7b8',1,'Bond::Symbol::Resolve()'],['../class_bond_1_1_symbol.html#a97e4b3ea132c50bee82774de2c325ceb',1,'Bond::Symbol::Resolve() const'],['../class_bond_1_1_using_declaration.html#af6fdde3a19ff59b68d86f579106c4168',1,'Bond::UsingDeclaration::Resolve() override'],['../class_bond_1_1_using_declaration.html#acafeb52433e518f7dfc68772f76d3fad',1,'Bond::UsingDeclaration::Resolve() const override']]],
   ['resolvedswitchlabel_13',['ResolvedSwitchLabel',['../class_bond_1_1_resolved_switch_label.html',1,'Bond::ResolvedSwitchLabel'],['../class_bond_1_1_resolved_switch_label.html#ab531a8f60745abdf638d0a4ae80ec354',1,'Bond::ResolvedSwitchLabel::ResolvedSwitchLabel()']]],
-  ['result_14',['Result',['../struct_bond_1_1_cbo_validator_1_1_result.html',1,'Bond::CboValidator::Result'],['../struct_bond_1_1_cbo_validator_1_1_result.html#aa10273b0e92a2138fb80f63e34987eb8',1,'Bond::CboValidator::Result::Result()']]],
-  ['return_5fof_5fundefined_5fsize_15',['RETURN_OF_UNDEFINED_SIZE',['../class_bond_1_1_compiler_error.html#a430955157112716ca7099c81e8eaff4cae2a81e21e1f73a4d6e401786ed263c7d',1,'Bond::CompilerError']]],
-  ['returnsignature_16',['ReturnSignature',['../struct_bond_1_1_return_signature.html',1,'Bond::ReturnSignature'],['../struct_bond_1_1_return_signature.html#ab7f459aa6fc5532c4f962b244bb70734',1,'Bond::ReturnSignature::ReturnSignature()']]],
-  ['rintd_17',['RintD',['../namespace_bond.html#aba4745fc5b8994788d321865bfaf2249',1,'Bond']]],
-  ['rintf_18',['RintF',['../namespace_bond.html#ae45bc0a5dd57f1ebb49d63fada6dd784',1,'Bond']]],
-  ['roundd_19',['RoundD',['../namespace_bond.html#a426623ec46cc147aa567f513f166063f',1,'Bond']]],
-  ['roundf_20',['RoundF',['../namespace_bond.html#a57eb5a579ca0ea30f9e693b1a2f5efde',1,'Bond']]],
-  ['rounduptopoweroftwo32_21',['RoundUpToPowerOfTwo32',['../group__math.html#ga9f3d113d264251653f831227998c8a6f',1,'Bond']]]
+  ['restorecheckpoint_14',['RestoreCheckpoint',['../class_bond_1_1_compiler_error_buffer.html#a3456f03e0ab76f2c6b27095319dea52e',1,'Bond::CompilerErrorBuffer']]],
+  ['result_15',['Result',['../struct_bond_1_1_cbo_validator_1_1_result.html',1,'Bond::CboValidator::Result'],['../struct_bond_1_1_cbo_validator_1_1_result.html#aa10273b0e92a2138fb80f63e34987eb8',1,'Bond::CboValidator::Result::Result()']]],
+  ['return_5fof_5fundefined_5fsize_16',['RETURN_OF_UNDEFINED_SIZE',['../class_bond_1_1_compiler_error.html#a430955157112716ca7099c81e8eaff4cae2a81e21e1f73a4d6e401786ed263c7d',1,'Bond::CompilerError']]],
+  ['returnsignature_17',['ReturnSignature',['../struct_bond_1_1_return_signature.html',1,'Bond::ReturnSignature'],['../struct_bond_1_1_return_signature.html#ab7f459aa6fc5532c4f962b244bb70734',1,'Bond::ReturnSignature::ReturnSignature()']]],
+  ['rintd_18',['RintD',['../namespace_bond.html#aba4745fc5b8994788d321865bfaf2249',1,'Bond']]],
+  ['rintf_19',['RintF',['../namespace_bond.html#ae45bc0a5dd57f1ebb49d63fada6dd784',1,'Bond']]],
+  ['roundd_20',['RoundD',['../namespace_bond.html#a426623ec46cc147aa567f513f166063f',1,'Bond']]],
+  ['roundf_21',['RoundF',['../namespace_bond.html#a57eb5a579ca0ea30f9e693b1a2f5efde',1,'Bond']]],
+  ['rounduptopoweroftwo32_22',['RoundUpToPowerOfTwo32',['../group__math.html#ga9f3d113d264251653f831227998c8a6f',1,'Bond']]]
 ];

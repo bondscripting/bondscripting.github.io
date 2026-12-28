@@ -129,6 +129,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:afcbd67bdb137d6c3e9bb14a5c4cd8c29"><td class="mdescLeft">&#160;</td><td class="mdescRight">Closes the wrapped <a class="el" href="class_bond_1_1_input_stream.html" title="An abstract interface for performing both unformatted and formatted input operations.">InputStream</a> and detaches from it, after which GetStream returns null. Does nothing if there is no wrapped <a class="el" href="class_bond_1_1_input_stream.html" title="An abstract interface for performing both unformatted and formatted input operations.">InputStream</a>.  <br /></td></tr>
 <tr class="memitem:abbe36ca03bd9f2c19a45e0eb3c6f2c49" id="r_abbe36ca03bd9f2c19a45e0eb3c6f2c49"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abbe36ca03bd9f2c19a45e0eb3c6f2c49">ScanStr</a> (char *str, uint32_t bufferSize)</td></tr>
 <tr class="memdesc:abbe36ca03bd9f2c19a45e0eb3c6f2c49"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scans a whitespace-delimited string from the wrapped <a class="el" href="class_bond_1_1_input_stream.html" title="An abstract interface for performing both unformatted and formatted input operations.">InputStream</a>.  <br /></td></tr>
+<tr class="memitem:ad9fd1680b09e2a8ead4cbd8e94bb857d" id="r_ad9fd1680b09e2a8ead4cbd8e94bb857d"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ad9fd1680b09e2a8ead4cbd8e94bb857d">ScanLine</a> (char *str, uint32_t bufferSize)</td></tr>
+<tr class="memdesc:ad9fd1680b09e2a8ead4cbd8e94bb857d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads a line of text from the wrapped <a class="el" href="class_bond_1_1_input_stream.html" title="An abstract interface for performing both unformatted and formatted input operations.">InputStream</a>, up to and including its newline.  <br /></td></tr>
 <tr class="memitem:a3d72dd895c5a3b1e5639d224b5c77cce" id="r_a3d72dd895c5a3b1e5639d224b5c77cce"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a3d72dd895c5a3b1e5639d224b5c77cce">ScanBool</a> ()</td></tr>
 <tr class="memdesc:a3d72dd895c5a3b1e5639d224b5c77cce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scans a boolean value from the wrapped <a class="el" href="class_bond_1_1_input_stream.html" title="An abstract interface for performing both unformatted and formatted input operations.">InputStream</a>.  <br /></td></tr>
 <tr class="memitem:ae902d9f5424e378c108ac19aa4da520f" id="r_ae902d9f5424e378c108ac19aa4da520f"><td class="memItemLeft">int8_t&#160;</td><td class="memItemRight"><a class="el" href="#ae902d9f5424e378c108ac19aa4da520f">ScanChar</a> ()</td></tr>
@@ -369,6 +371,37 @@ Public Member Functions</h2></td></tr>
 
 <p>Scans a signed 32-bit integer value from the wrapped <a class="el" href="class_bond_1_1_input_stream.html" title="An abstract interface for performing both unformatted and formatted input operations.">InputStream</a>. </p>
 <dl class="section return"><dt>Returns</dt><dd>The scanned integer value. </dd></dl>
+
+</div>
+</div>
+<a id="ad9fd1680b09e2a8ead4cbd8e94bb857d" name="ad9fd1680b09e2a8ead4cbd8e94bb857d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad9fd1680b09e2a8ead4cbd8e94bb857d">&#9670;&#160;</a></span>ScanLine()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Bond::InputStreamAdaptor::ScanLine </td>
+          <td>(</td>
+          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>str</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>bufferSize</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reads a line of text from the wrapped <a class="el" href="class_bond_1_1_input_stream.html" title="An abstract interface for performing both unformatted and formatted input operations.">InputStream</a>, up to and including its newline. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">str</td><td>Buffer where the line is written, followed by a null terminator. </td></tr>
+    <tr><td class="paramname">bufferSize</td><td>The size of the destination buffer, in bytes. At most bufferSize - 1 characters are read, and the rest of a longer line is left in the stream. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>False if the end of the stream was reached before any character was read. </dd></dl>
 
 </div>
 </div>

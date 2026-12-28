@@ -9,5 +9,6 @@ var class_bond_1_1_invocation =
     [ "Call", "class_bond_1_1_invocation.html#a117c69d83f3ed613ede460a882df5f29", null ],
     [ "operator=", "class_bond_1_1_invocation.html#a82702f94aff433c3a624edf8cf17c7ed", null ],
     [ "PushArg", "class_bond_1_1_invocation.html#a61493b44525f22bf4f9e0ffbf011be86", null ],
-    [ "PushArgs", "class_bond_1_1_invocation.html#a029bd40fe42e3dd1c2575280d6ace9df", null ]
+    [ "PushArgs", "class_bond_1_1_invocation.html#a029bd40fe42e3dd1c2575280d6ace9df", null ],
+    [ "FunctionRef", "class_bond_1_1_invocation.html#a00ad0399358bf908518924a4b944835b", null ]
 ];

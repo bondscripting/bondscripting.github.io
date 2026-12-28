@@ -1,6 +1,7 @@
 var group__stl =
 [
     [ "algorithm.h", "algorithm_8h.html", null ],
+    [ "atomic.h", "atomic_8h.html", null ],
     [ "cmath.h", "cmath_8h.html", null ],
     [ "cstdio.h", "cstdio_8h.html", null ],
     [ "cstdlib.h", "cstdlib_8h.html", null ],

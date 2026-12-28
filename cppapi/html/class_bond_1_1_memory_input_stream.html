@@ -136,7 +136,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a44e6d19338f3cf4fdf24c46faf2787e6" id="r_a44e6d19338f3cf4fdf24c46faf2787e6"><td class="memItemLeft">virtual&#160;</td><td class="memItemRight"><a class="el" href="#a44e6d19338f3cf4fdf24c46faf2787e6">~MemoryInputStream</a> ()</td></tr>
 <tr class="memdesc:a44e6d19338f3cf4fdf24c46faf2787e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroys a <a class="el" href="class_bond_1_1_memory_input_stream.html" title="A concrete implementation of InputStream that performs input operations from an in-memory buffer.">MemoryInputStream</a> object.  <br /></td></tr>
 <tr class="memitem:a07a6f00eecf1caa0cc242200242d7b1e" id="r_a07a6f00eecf1caa0cc242200242d7b1e"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a07a6f00eecf1caa0cc242200242d7b1e">VScan</a> (const char *format, va_list argList) override</td></tr>
-<tr class="memdesc:a07a6f00eecf1caa0cc242200242d7b1e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Not implemented. Always throws a <a class="el" href="class_bond_1_1_exception.html" title="Exception thrown for all types of errors in the Bond Runtime Library.">Bond::Exception</a>.  <br /></td></tr>
+<tr class="memdesc:a07a6f00eecf1caa0cc242200242d7b1e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads formatted input from the buffer, which does not need to be null terminated.  <br /></td></tr>
 <tr class="memitem:a1fea24f6bd640e12ebe8d9ab717d381f" id="r_a1fea24f6bd640e12ebe8d9ab717d381f"><td class="memItemLeft">virtual size_t&#160;</td><td class="memItemRight"><a class="el" href="#a1fea24f6bd640e12ebe8d9ab717d381f">Read</a> (uint8_t *bytes, size_t numBytes) override</td></tr>
 <tr class="memdesc:a1fea24f6bd640e12ebe8d9ab717d381f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads a sequence of bytes from the stream.  <br /></td></tr>
 <tr class="memitem:af1c4095fd2ebadc8c5d36de3c70614fc" id="r_af1c4095fd2ebadc8c5d36de3c70614fc"><td class="memItemLeft">virtual int&#160;</td><td class="memItemRight"><a class="el" href="#af1c4095fd2ebadc8c5d36de3c70614fc">Read</a> () override</td></tr>
@@ -594,7 +594,14 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Not implemented. Always throws a <a class="el" href="class_bond_1_1_exception.html" title="Exception thrown for all types of errors in the Bond Runtime Library.">Bond::Exception</a>. </p>
+<p>Reads formatted input from the buffer, which does not need to be null terminated. </p>
+<p>The conversions d, i, u, x, o, c, s, n, %, f, e, g and a are supported, with an optional '*', width and length modifier. Any other conversion, including scan sets, wide characters and long doubles, throws a <a class="el" href="class_bond_1_1_exception.html" title="Exception thrown for all types of errors in the Bond Runtime Library.">Bond::Exception</a>. As with scanf, scanning stops at the first input that does not match, leaving the remaining arguments unchanged. At most 511 characters of a number are read. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">format</td><td>A scanf-style format string describing the values to be read. </td></tr>
+    <tr><td class="paramname">argList</td><td>A variable argument list containing pointers to storage for the parsed values. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 <p>Implements <a class="el" href="class_bond_1_1_input_stream.html#af635f7445e7f02e4b7dd70b1ab116a91">Bond::InputStream</a>.</p>
 

@@ -199,6 +199,9 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Represents a function declaration or definition.  <a href="class_bond_1_1_function_definition.html#details">More...</a><br /></td></tr>
 <tr class="memitem:FunctionPrototype" id="r_FunctionPrototype"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_bond_1_1_function_prototype.html">FunctionPrototype</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Represents a function signature.  <a href="class_bond_1_1_function_prototype.html#details">More...</a><br /></td></tr>
+<tr class="memitem:FunctionRef" id="r_FunctionRef"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_bond_1_1_function_ref.html">FunctionRef</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A typed handle to a function in a <a class="el" href="class_bond_1_1_code_segment.html" title="Collection of functions, static initializers and data loaded from CBO files.">CodeSegment</a>, which native code calls like a C++ function.  <a href="class_bond_1_1_function_ref.html#details">More...</a><br /></td></tr>
+<tr class="memitem:FunctionRef_3C_20ReturnType_28Args_2E_2E_2E_29_3E" id="r_FunctionRef_3C_20ReturnType_28Args_2E_2E_2E_29_3E"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_bond_1_1_function_ref_3_01_return_type_07_args_8_8_8_08_4.html">FunctionRef&lt; ReturnType(Args...)&gt;</a></td></tr>
 <tr class="memitem:IdentifierExpression" id="r_IdentifierExpression"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_bond_1_1_identifier_expression.html">IdentifierExpression</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Represents an identifier expression.  <a href="class_bond_1_1_identifier_expression.html#details">More...</a><br /></td></tr>
 <tr class="memitem:IfStatement" id="r_IfStatement"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_bond_1_1_if_statement.html">IfStatement</a></td></tr>
@@ -362,6 +365,8 @@ Classes</h2></td></tr>
 Typedefs</h2></td></tr>
 <tr class="memitem:ga7bf93af8c357376bdb44bab75cd31b6c" id="r_ga7bf93af8c357376bdb44bab75cd31b6c"><td class="memItemLeft">typedef void(*)&#160;</td><td class="memItemRight"><a class="el" href="group__api.html#ga7bf93af8c357376bdb44bab75cd31b6c">NativeFunction</a>(<a class="el" href="class_bond_1_1_stack_frame.html">StackFrame</a> &amp;frame)</td></tr>
 <tr class="memdesc:ga7bf93af8c357376bdb44bab75cd31b6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">A C++ function that implements a function declared native in <a class="el" href="namespace_bond.html">Bond</a>.  <br /></td></tr>
+<tr class="memitem:ga76ab825a2823fe6c71af1031e624d5d1" id="r_ga76ab825a2823fe6c71af1031e624d5d1"><td class="memItemLeft">typedef bool(*)&#160;</td><td class="memItemRight"><a class="el" href="group__api.html#ga76ab825a2823fe6c71af1031e624d5d1">NativeSignatureMatcher</a>(const <a class="el" href="struct_bond_1_1_function.html">Function</a> &amp;function)</td></tr>
+<tr class="memdesc:ga76ab825a2823fe6c71af1031e624d5d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether the signature of a native <a class="el" href="namespace_bond.html">Bond</a> function matches that of the C++ function to which it is bound.  <br /></td></tr>
 <tr class="memitem:ga1fa36118c02afd1f252081501e134396" id="r_ga1fa36118c02afd1f252081501e134396"><td class="memItemLeft">typedef <a class="el" href="class_bond_1_1_allocator_1_1_handle.html">Allocator::Handle</a>&lt; const <a class="el" href="class_bond_1_1_token_collection.html">TokenCollection</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="group__compiler.html#ga1fa36118c02afd1f252081501e134396">TokenCollectionHandle</a></td></tr>
 <tr class="memdesc:ga1fa36118c02afd1f252081501e134396"><td class="mdescLeft">&#160;</td><td class="mdescRight">An owning pointer to a dynamically allocated <a class="el" href="class_bond_1_1_token_collection.html" title="An ordered immutable collection of Tokens.">TokenCollection</a>.  <br /></td></tr>
 <tr class="memitem:ga2b717ff38e99f6c94de68de15d095823" id="r_ga2b717ff38e99f6c94de68de15d095823"><td class="memItemLeft">typedef Vector&lt; <a class="el" href="group__compiler.html#ga1fa36118c02afd1f252081501e134396">TokenCollectionHandle</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="group__compiler.html#ga2b717ff38e99f6c94de68de15d095823">TokenCollectionStore</a></td></tr>
@@ -733,12 +738,16 @@ Enumerations</h2></td></tr>
 , <a class="el" href="group__types.html#gga852f7fbdd2b590ad8ede531c62fcd649a7c56cec47b2d236c7c65ddd5f5a1627c">SIG_AGGREGATE</a>
 <br />
  }</td></tr>
-<tr class="memdesc:ga852f7fbdd2b590ad8ede531c62fcd649"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enumeration of the types of function parameters and return values in CBO files.  <a href="group__types.html#ga852f7fbdd2b590ad8ede531c62fcd649">More...</a><br /></td></tr>
+<tr class="memdesc:ga852f7fbdd2b590ad8ede531c62fcd649"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enumeration of the types of function parameters, return values and globals in CBO files.  <a href="group__types.html#ga852f7fbdd2b590ad8ede531c62fcd649">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
+<tr class="memitem:ga53b8882603665814161086bccf00ed17" id="r_ga53b8882603665814161086bccf00ed17"><td class="memTemplParams" colspan="2">template&lt;auto FUNCTION&gt; </td></tr>
+<tr class="memitem:ga53b8882603665814161086bccf00ed17 template"><td class="memItemLeft">constexpr <a class="el" href="struct_bond_1_1_native_function_binding.html">NativeFunctionBinding</a>&#160;</td><td class="memItemRight"><a class="el" href="group__api.html#ga53b8882603665814161086bccf00ed17">BindNative</a> (const char *name, void *userData=nullptr)</td></tr>
+<tr class="memdesc:ga53b8882603665814161086bccf00ed17"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a <a class="el" href="struct_bond_1_1_native_function_binding.html" title="Binds a native Bond function to its C++ implementation.">NativeFunctionBinding</a> that binds a native <a class="el" href="namespace_bond.html">Bond</a> function to a plain C++ function or member function, whose parameters and return value are converted automatically.  <br /></td></tr>
 <tr class="memitem:a41b5eb7990f8346339acb7a580c3fb4d" id="r_a41b5eb7990f8346339acb7a580c3fb4d"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="#a41b5eb7990f8346339acb7a580c3fb4d">InputStream__Close</a> (<a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;frame)</td></tr>
 <tr class="memitem:a33d28397e01502bd5f1ac2f7030c04eb" id="r_a33d28397e01502bd5f1ac2f7030c04eb"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="#a33d28397e01502bd5f1ac2f7030c04eb">InputStream__ScanStr</a> (<a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;frame)</td></tr>
+<tr class="memitem:ac3f846d9fd6d9b0cb9d386c159d13edd" id="r_ac3f846d9fd6d9b0cb9d386c159d13edd"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="#ac3f846d9fd6d9b0cb9d386c159d13edd">InputStream__ScanLine</a> (<a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;frame)</td></tr>
 <tr class="memitem:ad3fc32d4b2a9698ecca71e7cf8c53dd9" id="r_ad3fc32d4b2a9698ecca71e7cf8c53dd9"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="#ad3fc32d4b2a9698ecca71e7cf8c53dd9">InputStream__ScanB</a> (<a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;frame)</td></tr>
 <tr class="memitem:a588479c854b69901a3e000b68181a4d0" id="r_a588479c854b69901a3e000b68181a4d0"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="#a588479c854b69901a3e000b68181a4d0">InputStream__ScanC</a> (<a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;frame)</td></tr>
 <tr class="memitem:a54621459c13f02435aaad13481fe17cd" id="r_a54621459c13f02435aaad13481fe17cd"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="#a54621459c13f02435aaad13481fe17cd">InputStream__ScanI</a> (<a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;frame)</td></tr>
@@ -796,10 +805,16 @@ Functions</h2></td></tr>
 <tr class="memitem:a52b5a63dc8fb2355bf25b58c97aec38b" id="r_a52b5a63dc8fb2355bf25b58c97aec38b"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="#a52b5a63dc8fb2355bf25b58c97aec38b">CreateInputStream</a> (<a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;frame)</td></tr>
 <tr class="memitem:a6b6d10e06a19763312496ed39fafa785" id="r_a6b6d10e06a19763312496ed39fafa785"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="#a6b6d10e06a19763312496ed39fafa785">CreateInputStreamCollected</a> (<a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;frame)</td></tr>
 <tr class="memitem:ab2f23d485cf3a69e5aef8ff03fbe92eb" id="r_ab2f23d485cf3a69e5aef8ff03fbe92eb"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="#ab2f23d485cf3a69e5aef8ff03fbe92eb">CreateInputStreamWithCollector</a> (<a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;frame)</td></tr>
+<tr class="memitem:aa5d164d96ed76527d29b62b140193b43" id="r_aa5d164d96ed76527d29b62b140193b43"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="#aa5d164d96ed76527d29b62b140193b43">CreateMemoryInputStream</a> (<a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;frame)</td></tr>
+<tr class="memitem:a07a22640f3c1c8e7410f2c2bc6f37cfe" id="r_a07a22640f3c1c8e7410f2c2bc6f37cfe"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="#a07a22640f3c1c8e7410f2c2bc6f37cfe">CreateMemoryInputStreamCollected</a> (<a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;frame)</td></tr>
+<tr class="memitem:aa25731a8e15a4e49f5a696fc37b46433" id="r_aa25731a8e15a4e49f5a696fc37b46433"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="#aa25731a8e15a4e49f5a696fc37b46433">CreateMemoryInputStreamWithCollector</a> (<a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;frame)</td></tr>
 <tr class="memitem:a619ead9d828b95ef7a8e8e29e7f7daa3" id="r_a619ead9d828b95ef7a8e8e29e7f7daa3"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="#a619ead9d828b95ef7a8e8e29e7f7daa3">FreeInputStream</a> (<a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;frame)</td></tr>
 <tr class="memitem:a636b9a1ab6cb96b095ba19dc3811a9c7" id="r_a636b9a1ab6cb96b095ba19dc3811a9c7"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="#a636b9a1ab6cb96b095ba19dc3811a9c7">CreateOutputStream</a> (<a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;frame)</td></tr>
 <tr class="memitem:a8eb5e1a802a7829ff3d79196bff3cd8d" id="r_a8eb5e1a802a7829ff3d79196bff3cd8d"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="#a8eb5e1a802a7829ff3d79196bff3cd8d">CreateOutputStreamCollected</a> (<a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;frame)</td></tr>
 <tr class="memitem:a4b7455029ce96b9ceeff4ef7c55d9e3b" id="r_a4b7455029ce96b9ceeff4ef7c55d9e3b"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="#a4b7455029ce96b9ceeff4ef7c55d9e3b">CreateOutputStreamWithCollector</a> (<a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;frame)</td></tr>
+<tr class="memitem:afddc50746874f77e39f766a728940df9" id="r_afddc50746874f77e39f766a728940df9"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="#afddc50746874f77e39f766a728940df9">CreateMemoryOutputStream</a> (<a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;frame)</td></tr>
+<tr class="memitem:a11229627c564ab9238a8c0849dfe6d40" id="r_a11229627c564ab9238a8c0849dfe6d40"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="#a11229627c564ab9238a8c0849dfe6d40">CreateMemoryOutputStreamCollected</a> (<a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;frame)</td></tr>
+<tr class="memitem:a133e90a8be3365b40da02866168098e0" id="r_a133e90a8be3365b40da02866168098e0"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="#a133e90a8be3365b40da02866168098e0">CreateMemoryOutputStreamWithCollector</a> (<a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;frame)</td></tr>
 <tr class="memitem:a1d16be461a1ba0a66d69037dd8314930" id="r_a1d16be461a1ba0a66d69037dd8314930"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="#a1d16be461a1ba0a66d69037dd8314930">FreeOutputStream</a> (<a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;frame)</td></tr>
 <tr class="memitem:a867516e123c62bcd15b7008a1fd8a817" id="r_a867516e123c62bcd15b7008a1fd8a817"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="#a867516e123c62bcd15b7008a1fd8a817">SinD</a> (<a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;frame)</td></tr>
 <tr class="memitem:a327794a7bfb8f39df03b697382887273" id="r_a327794a7bfb8f39df03b697382887273"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="#a327794a7bfb8f39df03b697382887273">SinF</a> (<a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;frame)</td></tr>
@@ -953,6 +968,9 @@ Functions</h2></td></tr>
 <tr class="memitem:a2fcff9b60b5f23835cdae0d2d177f44b" id="r_a2fcff9b60b5f23835cdae0d2d177f44b"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="#a2fcff9b60b5f23835cdae0d2d177f44b">Free</a> (<a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;frame)</td></tr>
 <tr class="memitem:abd4bb07856efb9b974c4331d065a18b3" id="r_abd4bb07856efb9b974c4331d065a18b3"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="#abd4bb07856efb9b974c4331d065a18b3">FreeAligned</a> (<a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;frame)</td></tr>
 <tr class="memitem:a4e3ecddb355b32c3efb9d640f2960338" id="r_a4e3ecddb355b32c3efb9d640f2960338"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="#a4e3ecddb355b32c3efb9d640f2960338">Memcpy</a> (<a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;frame)</td></tr>
+<tr class="memitem:a52d59a193a399a4d6a85967381b822d3" id="r_a52d59a193a399a4d6a85967381b822d3"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="#a52d59a193a399a4d6a85967381b822d3">Memmove</a> (<a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;frame)</td></tr>
+<tr class="memitem:a19c03225301bc89f6a8392b33b44ea99" id="r_a19c03225301bc89f6a8392b33b44ea99"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="#a19c03225301bc89f6a8392b33b44ea99">Memset</a> (<a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;frame)</td></tr>
+<tr class="memitem:a447f33cd471d4b6f7d1dd1584b449cd2" id="r_a447f33cd471d4b6f7d1dd1584b449cd2"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="#a447f33cd471d4b6f7d1dd1584b449cd2">Memcmp</a> (<a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;frame)</td></tr>
 <tr class="memitem:gadb8c37a7700a827e816c7bc3572403e6" id="r_gadb8c37a7700a827e816c7bc3572403e6"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="group__api.html#gadb8c37a7700a827e816c7bc3572403e6">AddAllLibs</a> (<a class="el" href="class_bond_1_1_cbo_loader.html">CboLoader</a> &amp;cboLoader)</td></tr>
 <tr class="memdesc:gadb8c37a7700a827e816c7bc3572403e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds all libraries of the <a class="el" href="namespace_bond.html">Bond</a> Standard Library to the given <a class="el" href="class_bond_1_1_cbo_loader.html" title="Loads CBO modules and resolves their native function bindings.">CboLoader</a>.  <br /></td></tr>
 <tr class="memitem:gae3148f4c5001572bc6a929ba5384c972" id="r_gae3148f4c5001572bc6a929ba5384c972"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="group__api.html#gae3148f4c5001572bc6a929ba5384c972">AddLibDebug</a> (<a class="el" href="class_bond_1_1_cbo_loader.html">CboLoader</a> &amp;cboLoader)</td></tr>
@@ -969,6 +987,12 @@ Functions</h2></td></tr>
 <tr class="memdesc:ga66fbb4691c2afdd96aa95282ec4c1e1d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds the compiled code and native bindings of the type library to the given <a class="el" href="class_bond_1_1_cbo_loader.html" title="Loads CBO modules and resolves their native function bindings.">CboLoader</a>.  <br /></td></tr>
 <tr class="memitem:ad3f6bbb4fffefeeb6e1c470d3d6e0e1b" id="r_ad3f6bbb4fffefeeb6e1c470d3d6e0e1b"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="#ad3f6bbb4fffefeeb6e1c470d3d6e0e1b">Strlen</a> (<a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;frame)</td></tr>
 <tr class="memitem:a00d3a51128a544058e67d4539ad60150" id="r_a00d3a51128a544058e67d4539ad60150"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="#a00d3a51128a544058e67d4539ad60150">Strcmp</a> (<a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;frame)</td></tr>
+<tr class="memitem:a88aa4973fccbacddb73d0ff4b574c1f4" id="r_a88aa4973fccbacddb73d0ff4b574c1f4"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="#a88aa4973fccbacddb73d0ff4b574c1f4">Strncmp</a> (<a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;frame)</td></tr>
+<tr class="memitem:a302b93ae1ab40869eb632f658ce27d10" id="r_a302b93ae1ab40869eb632f658ce27d10"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="#a302b93ae1ab40869eb632f658ce27d10">Strlcpy</a> (<a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;frame)</td></tr>
+<tr class="memitem:a7984ce90de9d3788e4c15e927a9c45bd" id="r_a7984ce90de9d3788e4c15e927a9c45bd"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="#a7984ce90de9d3788e4c15e927a9c45bd">Strlcat</a> (<a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;frame)</td></tr>
+<tr class="memitem:ac0f3a7307cc529385ceebc5dbd0ce06f" id="r_ac0f3a7307cc529385ceebc5dbd0ce06f"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="#ac0f3a7307cc529385ceebc5dbd0ce06f">Strchr</a> (<a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;frame)</td></tr>
+<tr class="memitem:af007ce4a896dbf30435a7e5a4becb25f" id="r_af007ce4a896dbf30435a7e5a4becb25f"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="#af007ce4a896dbf30435a7e5a4becb25f">Strrchr</a> (<a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;frame)</td></tr>
+<tr class="memitem:a519cbef6810e6e020a9ef84f815f8e82" id="r_a519cbef6810e6e020a9ef84f815f8e82"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="#a519cbef6810e6e020a9ef84f815f8e82">Strstr</a> (<a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;frame)</td></tr>
 <tr class="memitem:a16b17536ab99ccac513fac3110197a31" id="r_a16b17536ab99ccac513fac3110197a31"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="#a16b17536ab99ccac513fac3110197a31">Utf8Length</a> (<a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;frame)</td></tr>
 <tr class="memitem:a4658e05117a4963685abc8f637732795" id="r_a4658e05117a4963685abc8f637732795"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="#a4658e05117a4963685abc8f637732795">Utf8IsValid</a> (<a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;frame)</td></tr>
 <tr class="memitem:a7f017eaea484ab110ab3e6c19968285c" id="r_a7f017eaea484ab110ab3e6c19968285c"><td class="memItemLeft">BOND_API void&#160;</td><td class="memItemRight"><a class="el" href="#a7f017eaea484ab110ab3e6c19968285c">Utf8Decode</a> (<a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;frame)</td></tr>
@@ -1069,7 +1093,7 @@ Functions</h2></td></tr>
 <tr class="memitem:gab6b032a7e811ff28cba4c7a5e43e8350 template"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="group__math.html#gab6b032a7e811ff28cba4c7a5e43e8350">IsExactlyRepresentable</a> (ValueType value)</td></tr>
 <tr class="memdesc:gab6b032a7e811ff28cba4c7a5e43e8350"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether value is exactly representable by RangeType, i.e. whether converting it to RangeType and back is lossless. NaN and infinity are never representable.  <br /></td></tr>
 <tr class="memitem:gafa2d779ed8fdb43635864158610dcd18" id="r_gafa2d779ed8fdb43635864158610dcd18"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="group__tools.html#gafa2d779ed8fdb43635864158610dcd18">EncodeSizeAndType</a> (uint32_t size, <a class="el" href="group__types.html#ga852f7fbdd2b590ad8ede531c62fcd649">SignatureType</a> type)</td></tr>
-<tr class="memdesc:gafa2d779ed8fdb43635864158610dcd18"><td class="mdescLeft">&#160;</td><td class="mdescRight">Packs a size and <a class="el" href="group__types.html#ga852f7fbdd2b590ad8ede531c62fcd649" title="Enumeration of the types of function parameters and return values in CBO files.">SignatureType</a> into a single encoded integer, with the type in the low 4 bits and the size in the remaining 28 bits.  <br /></td></tr>
+<tr class="memdesc:gafa2d779ed8fdb43635864158610dcd18"><td class="mdescLeft">&#160;</td><td class="mdescRight">Packs a size and <a class="el" href="group__types.html#ga852f7fbdd2b590ad8ede531c62fcd649" title="Enumeration of the types of function parameters, return values and globals in CBO files.">SignatureType</a> into a single encoded integer, with the type in the low 4 bits and the size in the remaining 28 bits.  <br /></td></tr>
 <tr class="memitem:ga2948462830c26bf47cfe2b792b3f04a1" id="r_ga2948462830c26bf47cfe2b792b3f04a1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__tools.html#ga2948462830c26bf47cfe2b792b3f04a1">DecodeSizeAndType</a> (uint32_t sizeAndType, uint32_t &amp;size, <a class="el" href="group__types.html#ga852f7fbdd2b590ad8ede531c62fcd649">SignatureType</a> &amp;type)</td></tr>
 <tr class="memdesc:ga2948462830c26bf47cfe2b792b3f04a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unpacks an encoded size-and-type value.  <br /></td></tr>
 <tr class="memitem:ga24b449c82ebb83b89b3dd486b705fb84" id="r_ga24b449c82ebb83b89b3dd486b705fb84"><td class="memItemLeft"><a class="el" href="group__types.html#gad6df57f21c24017711bb3ccd316fb4b6">PointerSize</a>&#160;</td><td class="memItemRight"><a class="el" href="group__tools.html#ga24b449c82ebb83b89b3dd486b705fb84">DecodePointerSize</a> (uint16_t flags)</td></tr>
@@ -1107,7 +1131,7 @@ Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:a6c8e7811325bb103655b4599ca8dbea0" id="r_a6c8e7811325bb103655b4599ca8dbea0"><td class="memItemLeft">const <a class="el" href="struct_bond_1_1_native_binding_collection.html">Bond::NativeBindingCollection</a>&#160;</td><td class="memItemRight"><a class="el" href="#a6c8e7811325bb103655b4599ca8dbea0">DEBUG_BINDING_COLLECTION</a></td></tr>
+<tr class="memitem:a2bfce186372deee6e766add8b938553c" id="r_a2bfce186372deee6e766add8b938553c"><td class="memItemLeft">BOND_API const <a class="el" href="struct_bond_1_1_native_binding_collection.html">Bond::NativeBindingCollection</a>&#160;</td><td class="memItemRight"><a class="el" href="#a2bfce186372deee6e766add8b938553c">DEBUG_BINDING_COLLECTION</a></td></tr>
 <tr class="memitem:gabf4b65f4535300a682cc72e75d12cda8" id="r_gabf4b65f4535300a682cc72e75d12cda8"><td class="memItemLeft">BOND_API const <a class="el" href="class_bond_1_1_data_view_index.html">DataViewIndex</a>&#160;</td><td class="memItemRight"><a class="el" href="group__api.html#gabf4b65f4535300a682cc72e75d12cda8">INCLUDE_FILE_INDEX</a></td></tr>
 <tr class="memdesc:gabf4b65f4535300a682cc72e75d12cda8"><td class="mdescLeft">&#160;</td><td class="mdescRight">An index of the source of the include files of the <a class="el" href="namespace_bond.html">Bond</a> Standard Library, which are embedded in the <a class="el" href="namespace_bond.html">Bond</a> library.  <br /></td></tr>
 <tr class="memitem:a59434817a345b7e13a2f562f8b983c91" id="r_a59434817a345b7e13a2f562f8b983c91"><td class="memItemLeft">BOND_API const <a class="el" href="struct_bond_1_1_native_binding_collection.html">Bond::NativeBindingCollection</a>&#160;</td><td class="memItemRight"><a class="el" href="#a59434817a345b7e13a2f562f8b983c91">IO_BINDING_COLLECTION</a></td></tr>
@@ -2124,6 +2148,108 @@ Variables</h2></td></tr>
 
 </div>
 </div>
+<a id="aa5d164d96ed76527d29b62b140193b43" name="aa5d164d96ed76527d29b62b140193b43"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa5d164d96ed76527d29b62b140193b43">&#9670;&#160;</a></span>CreateMemoryInputStream()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">BOND_API void Bond::CreateMemoryInputStream </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>frame</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a07a22640f3c1c8e7410f2c2bc6f37cfe" name="a07a22640f3c1c8e7410f2c2bc6f37cfe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a07a22640f3c1c8e7410f2c2bc6f37cfe">&#9670;&#160;</a></span>CreateMemoryInputStreamCollected()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">BOND_API void Bond::CreateMemoryInputStreamCollected </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>frame</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa25731a8e15a4e49f5a696fc37b46433" name="aa25731a8e15a4e49f5a696fc37b46433"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa25731a8e15a4e49f5a696fc37b46433">&#9670;&#160;</a></span>CreateMemoryInputStreamWithCollector()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">BOND_API void Bond::CreateMemoryInputStreamWithCollector </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>frame</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="afddc50746874f77e39f766a728940df9" name="afddc50746874f77e39f766a728940df9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afddc50746874f77e39f766a728940df9">&#9670;&#160;</a></span>CreateMemoryOutputStream()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">BOND_API void Bond::CreateMemoryOutputStream </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>frame</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a11229627c564ab9238a8c0849dfe6d40" name="a11229627c564ab9238a8c0849dfe6d40"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a11229627c564ab9238a8c0849dfe6d40">&#9670;&#160;</a></span>CreateMemoryOutputStreamCollected()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">BOND_API void Bond::CreateMemoryOutputStreamCollected </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>frame</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a133e90a8be3365b40da02866168098e0" name="a133e90a8be3365b40da02866168098e0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a133e90a8be3365b40da02866168098e0">&#9670;&#160;</a></span>CreateMemoryOutputStreamWithCollector()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">BOND_API void Bond::CreateMemoryOutputStreamWithCollector </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>frame</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a636b9a1ab6cb96b095ba19dc3811a9c7" name="a636b9a1ab6cb96b095ba19dc3811a9c7"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a636b9a1ab6cb96b095ba19dc3811a9c7">&#9670;&#160;</a></span>CreateOutputStream()</h2>
 
@@ -2948,6 +3074,23 @@ Variables</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">BOND_API void Bond::InputStream__ScanL </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>frame</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac3f846d9fd6d9b0cb9d386c159d13edd" name="ac3f846d9fd6d9b0cb9d386c159d13edd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac3f846d9fd6d9b0cb9d386c159d13edd">&#9670;&#160;</a></span>InputStream__ScanLine()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">BOND_API void Bond::InputStream__ScanLine </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>frame</em></span></td><td>)</td>
           <td></td>
@@ -3824,6 +3967,23 @@ Variables</h2></td></tr>
 
 </div>
 </div>
+<a id="a447f33cd471d4b6f7d1dd1584b449cd2" name="a447f33cd471d4b6f7d1dd1584b449cd2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a447f33cd471d4b6f7d1dd1584b449cd2">&#9670;&#160;</a></span>Memcmp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">BOND_API void Bond::Memcmp </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>frame</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a4e3ecddb355b32c3efb9d640f2960338" name="a4e3ecddb355b32c3efb9d640f2960338"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a4e3ecddb355b32c3efb9d640f2960338">&#9670;&#160;</a></span>Memcpy()</h2>
 
@@ -3832,6 +3992,40 @@ Variables</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">BOND_API void Bond::Memcpy </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>frame</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a52d59a193a399a4d6a85967381b822d3" name="a52d59a193a399a4d6a85967381b822d3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a52d59a193a399a4d6a85967381b822d3">&#9670;&#160;</a></span>Memmove()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">BOND_API void Bond::Memmove </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>frame</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a19c03225301bc89f6a8392b33b44ea99" name="a19c03225301bc89f6a8392b33b44ea99"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a19c03225301bc89f6a8392b33b44ea99">&#9670;&#160;</a></span>Memset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">BOND_API void Bond::Memset </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>frame</em></span></td><td>)</td>
           <td></td>
@@ -5031,6 +5225,23 @@ Variables</h2></td></tr>
 
 </div>
 </div>
+<a id="ac0f3a7307cc529385ceebc5dbd0ce06f" name="ac0f3a7307cc529385ceebc5dbd0ce06f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac0f3a7307cc529385ceebc5dbd0ce06f">&#9670;&#160;</a></span>Strchr()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">BOND_API void Bond::Strchr </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>frame</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a00d3a51128a544058e67d4539ad60150" name="a00d3a51128a544058e67d4539ad60150"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a00d3a51128a544058e67d4539ad60150">&#9670;&#160;</a></span>Strcmp()</h2>
 
@@ -5048,6 +5259,40 @@ Variables</h2></td></tr>
 
 </div>
 </div>
+<a id="a7984ce90de9d3788e4c15e927a9c45bd" name="a7984ce90de9d3788e4c15e927a9c45bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7984ce90de9d3788e4c15e927a9c45bd">&#9670;&#160;</a></span>Strlcat()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">BOND_API void Bond::Strlcat </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>frame</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a302b93ae1ab40869eb632f658ce27d10" name="a302b93ae1ab40869eb632f658ce27d10"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a302b93ae1ab40869eb632f658ce27d10">&#9670;&#160;</a></span>Strlcpy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">BOND_API void Bond::Strlcpy </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>frame</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="ad3f6bbb4fffefeeb6e1c470d3d6e0e1b" name="ad3f6bbb4fffefeeb6e1c470d3d6e0e1b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad3f6bbb4fffefeeb6e1c470d3d6e0e1b">&#9670;&#160;</a></span>Strlen()</h2>
 
@@ -5056,6 +5301,57 @@ Variables</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">BOND_API void Bond::Strlen </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>frame</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a88aa4973fccbacddb73d0ff4b574c1f4" name="a88aa4973fccbacddb73d0ff4b574c1f4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a88aa4973fccbacddb73d0ff4b574c1f4">&#9670;&#160;</a></span>Strncmp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">BOND_API void Bond::Strncmp </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>frame</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af007ce4a896dbf30435a7e5a4becb25f" name="af007ce4a896dbf30435a7e5a4becb25f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af007ce4a896dbf30435a7e5a4becb25f">&#9670;&#160;</a></span>Strrchr()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">BOND_API void Bond::Strrchr </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>frame</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a519cbef6810e6e020a9ef84f815f8e82" name="a519cbef6810e6e020a9ef84f815f8e82"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a519cbef6810e6e020a9ef84f815f8e82">&#9670;&#160;</a></span>Strstr()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">BOND_API void Bond::Strstr </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="class_bond_1_1_stack_frame.html">Bond::StackFrame</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>frame</em></span></td><td>)</td>
           <td></td>
@@ -5544,8 +5840,8 @@ Variables</h2></td></tr>
 
 </div>
 </div>
-<a id="a6c8e7811325bb103655b4599ca8dbea0" name="a6c8e7811325bb103655b4599ca8dbea0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6c8e7811325bb103655b4599ca8dbea0">&#9670;&#160;</a></span>DEBUG_BINDING_COLLECTION</h2>
+<a id="a2bfce186372deee6e766add8b938553c" name="a2bfce186372deee6e766add8b938553c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2bfce186372deee6e766add8b938553c">&#9670;&#160;</a></span>DEBUG_BINDING_COLLECTION</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -5554,7 +5850,7 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">const <a class="el" href="struct_bond_1_1_native_binding_collection.html">Bond::NativeBindingCollection</a> Bond::DEBUG_BINDING_COLLECTION</td>
+          <td class="memname">BOND_API const <a class="el" href="struct_bond_1_1_native_binding_collection.html">Bond::NativeBindingCollection</a> Bond::DEBUG_BINDING_COLLECTION</td>
         </tr>
       </table>
   </td>

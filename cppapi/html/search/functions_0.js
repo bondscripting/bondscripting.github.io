@@ -62,12 +62,13 @@ var searchData=
   ['asinhd_59',['AsinhD',['../namespace_bond.html#a1e8f4c0e35438041e67c67944dc47138',1,'Bond']]],
   ['asinhf_60',['AsinhF',['../namespace_bond.html#a9c2c9a9e461462fce15b410162c163b6',1,'Bond']]],
   ['aslongvalue_61',['AsLongValue',['../class_bond_1_1_type_and_value.html#aae7aa4a01c996a713f80e1d2e335ec1f',1,'Bond::TypeAndValue']]],
-  ['asulongvalue_62',['AsULongValue',['../class_bond_1_1_type_and_value.html#abde1ececc1a09352997f318f88b5cc2d',1,'Bond::TypeAndValue']]],
-  ['atan2d_63',['Atan2D',['../namespace_bond.html#ab16635da5c930bc5b7fe0ac78e3c290e',1,'Bond']]],
-  ['atan2f_64',['Atan2F',['../namespace_bond.html#aff1144d9fbc9604c1cca249a8d46f789',1,'Bond']]],
-  ['atand_65',['AtanD',['../namespace_bond.html#a137932255b847ef4f64f91eac192b7c6',1,'Bond']]],
-  ['atanf_66',['AtanF',['../namespace_bond.html#adccbd550eb130566d7af73520dcf7a32',1,'Bond']]],
-  ['atanhd_67',['AtanhD',['../namespace_bond.html#a455ed8fdade256f530ded059b0cf7646',1,'Bond']]],
-  ['atanhf_68',['AtanhF',['../namespace_bond.html#a8477f9fbe20248f25a3918ad3d2b7380',1,'Bond']]],
-  ['autostack_69',['AutoStack',['../class_bond_1_1_auto_stack.html#a23c838fb737ffae0efd87f874eba4b3a',1,'Bond::AutoStack::AutoStack() noexcept'],['../class_bond_1_1_auto_stack.html#ae599c3f4e25405c8845ac9b28f61698b',1,'Bond::AutoStack::AutoStack(const AutoStack &amp;other)=delete']]]
+  ['assert_62',['Assert',['../namespace_bond_1_1_debug.html#a3090a648e29ad1177933debb47bd7f29',1,'Bond::Debug']]],
+  ['asulongvalue_63',['AsULongValue',['../class_bond_1_1_type_and_value.html#abde1ececc1a09352997f318f88b5cc2d',1,'Bond::TypeAndValue']]],
+  ['atan2d_64',['Atan2D',['../namespace_bond.html#ab16635da5c930bc5b7fe0ac78e3c290e',1,'Bond']]],
+  ['atan2f_65',['Atan2F',['../namespace_bond.html#aff1144d9fbc9604c1cca249a8d46f789',1,'Bond']]],
+  ['atand_66',['AtanD',['../namespace_bond.html#a137932255b847ef4f64f91eac192b7c6',1,'Bond']]],
+  ['atanf_67',['AtanF',['../namespace_bond.html#adccbd550eb130566d7af73520dcf7a32',1,'Bond']]],
+  ['atanhd_68',['AtanhD',['../namespace_bond.html#a455ed8fdade256f530ded059b0cf7646',1,'Bond']]],
+  ['atanhf_69',['AtanhF',['../namespace_bond.html#a8477f9fbe20248f25a3918ad3d2b7380',1,'Bond']]],
+  ['autostack_70',['AutoStack',['../class_bond_1_1_auto_stack.html#a23c838fb737ffae0efd87f874eba4b3a',1,'Bond::AutoStack::AutoStack() noexcept'],['../class_bond_1_1_auto_stack.html#ae599c3f4e25405c8845ac9b28f61698b',1,'Bond::AutoStack::AutoStack(const AutoStack &amp;other)=delete']]]
 ];

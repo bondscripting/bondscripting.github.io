@@ -127,9 +127,12 @@ Public Attributes</h2></td></tr>
 <tr class="memdesc:a10aa6e427c141e70f0dc47d98a3760d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">The C++ implementation of the function.  <br /></td></tr>
 <tr class="memitem:aa7f58c5f111d7667dca0d8d6de03abb7" id="r_aa7f58c5f111d7667dca0d8d6de03abb7"><td class="memItemLeft">void *&#160;</td><td class="memItemRight"><a class="el" href="#aa7f58c5f111d7667dca0d8d6de03abb7">mUserData</a></td></tr>
 <tr class="memdesc:aa7f58c5f111d7667dca0d8d6de03abb7"><td class="mdescLeft">&#160;</td><td class="mdescRight">An application-defined pointer, or null, passed unchanged to the C++ implementation through <a class="el" href="class_bond_1_1_stack_frame.html#a7dc2cdbdc7fad9b35c3a55dfc5cf3dff" title="Returns the user data of the NativeFunctionBinding bound to the function of the stack frame,...">StackFrame::GetNativeUserData()</a>. It lets one C++ function implement several native functions.  <br /></td></tr>
+<tr class="memitem:a1b2926e945243aa06c679ba19e84b658" id="r_a1b2926e945243aa06c679ba19e84b658"><td class="memItemLeft"><a class="el" href="group__api.html#ga76ab825a2823fe6c71af1031e624d5d1">NativeSignatureMatcher</a>&#160;</td><td class="memItemRight"><a class="el" href="#a1b2926e945243aa06c679ba19e84b658">mSignatureMatcher</a> = nullptr</td></tr>
+<tr class="memdesc:a1b2926e945243aa06c679ba19e84b658"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks the signature of the function when the <a class="el" href="class_bond_1_1_cbo_loader.html" title="Loads CBO modules and resolves their native function bindings.">CboLoader</a> binds it, or null to not check it. It is set by <a class="el" href="group__api.html#ga53b8882603665814161086bccf00ed17" title="Returns a NativeFunctionBinding that binds a native Bond function to a plain C++ function or member f...">BindNative()</a>.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Binds a native <a class="el" href="namespace_bond.html">Bond</a> function to its C++ implementation. </p>
+<p><a class="el" href="group__api.html#ga53b8882603665814161086bccf00ed17" title="Returns a NativeFunctionBinding that binds a native Bond function to a plain C++ function or member f...">BindNative()</a> creates the binding of a plain C++ function. The binding of a <a class="el" href="group__api.html#ga7bf93af8c357376bdb44bab75cd31b6c" title="A C++ function that implements a function declared native in Bond.">NativeFunction</a> can also be written as an aggregate of the first three members. </p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
 <a id="a10aa6e427c141e70f0dc47d98a3760d5" name="a10aa6e427c141e70f0dc47d98a3760d5"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a10aa6e427c141e70f0dc47d98a3760d5">&#9670;&#160;</a></span>mFunction</h2>
@@ -160,6 +163,22 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>The fully qualified name of the <a class="el" href="namespace_bond.html">Bond</a> function with its elements separated by the '.' character, e.g. "Namespace.Function". </p>
+
+</div>
+</div>
+<a id="a1b2926e945243aa06c679ba19e84b658" name="a1b2926e945243aa06c679ba19e84b658"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b2926e945243aa06c679ba19e84b658">&#9670;&#160;</a></span>mSignatureMatcher</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group__api.html#ga76ab825a2823fe6c71af1031e624d5d1">NativeSignatureMatcher</a> Bond::NativeFunctionBinding::mSignatureMatcher = nullptr</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Checks the signature of the function when the <a class="el" href="class_bond_1_1_cbo_loader.html" title="Loads CBO modules and resolves their native function bindings.">CboLoader</a> binds it, or null to not check it. It is set by <a class="el" href="group__api.html#ga53b8882603665814161086bccf00ed17" title="Returns a NativeFunctionBinding that binds a native Bond function to a plain C++ function or member f...">BindNative()</a>. </p>
 
 </div>
 </div>
