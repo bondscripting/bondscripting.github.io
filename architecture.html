@@ -206,6 +206,7 @@ vm.CallFunction(*update, &amp;result, deltaTime);
 <li>Any Allocator, stream, StreamFactory or native function that more than one VM uses must be thread-safe. The DefaultAllocator is <i>not</i> thread-safe, because it keeps an unsynchronized count of outstanding allocations. Give each thread its own allocator, or supply a thread-safe one.</li>
 <li>Scripts must not share mutable memory through pointers held in global constants. See <a href="#pitfalls">Pitfalls</a>.</li>
 </ul>
+<p>The compiler and the CboLoader are not synchronized either, but separate instances of them share no state. Several threads can compile or load code at the same time, provided that each of them has its own compiler objects, CboLoader and allocator.</p>
 </div>
 
 <h3 id="errors">Errors</h3>
@@ -231,7 +232,7 @@ vm.CallFunction(*update, &amp;result, deltaTime);
 <p>Bond's runtime does exactly what it is told and very little else. The following consequences of that design are easy to overlook.</p>
 
 <h4>Bond is not a sandbox</h4>
-<p>Bond has C's pointers and C's lack of safety nets. The VM does not check for null pointers, array bounds or integer division by zero. A faulty script can crash the application or silently corrupt its memory, including memory that belongs to other VMs or to the code segment. Treat Bond scripts as trusted code, with the same level of trust as the application's own C++. Bond is not suitable for running untrusted, user-supplied code.</p>
+<p>Bond has C's pointers and C's lack of safety nets. The VM does not check for null pointers, array bounds or integer division by zero. A faulty script can crash the application or silently corrupt its memory, including memory that belongs to other VMs or to the code segment. Treat Bond scripts as trusted code, with the same level of trust as the application's own C++. Bond is not suitable for running untrusted, user-supplied code. This includes CBO files. Loading rejects files that are malformed, but it does not check that their bytecode is safe to run.</p>
 
 <h4>Bond calls consume the host thread's stack</h4>
 <p>Every Bond function call also nests a C++ call on the thread that runs the VM. Deep recursion can therefore run out of native stack before the VM's own stack is full. To prevent a crash, the VM throws an exception once a call from the host has used a set amount of native stack, 512 kB by default. The VM does not know how large the thread's stack really is, however. On a thread with a small stack, lower the limit with <span class="token">VM::SetNativeStackLimit()</span>, leaving enough room for native functions, which are not checked while they run. Conversely, scripts that recurse very deeply need a higher limit as well as a larger VM stack.</p>

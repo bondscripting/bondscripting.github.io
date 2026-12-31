@@ -170,7 +170,8 @@ Public Member Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Collection of functions, static initializers and data loaded from CBO files. </p>
-<p>A <a class="el" href="class_bond_1_1_code_segment.html" title="Collection of functions, static initializers and data loaded from CBO files.">CodeSegment</a> is produced by <a class="el" href="class_bond_1_1_cbo_loader.html" title="Loads CBO modules and resolves their native function bindings.">CboLoader</a> and consumed by the <a class="el" href="class_bond_1_1_v_m.html" title="A virtual machine that executes the Bond bytecode in a CodeSegment.">VM</a>. It supports looking up functions and data entries by qualified name, and calling static initializers before an application's entry point is invoked. </p>
+<p>A <a class="el" href="class_bond_1_1_code_segment.html" title="Collection of functions, static initializers and data loaded from CBO files.">CodeSegment</a> is produced by <a class="el" href="class_bond_1_1_cbo_loader.html" title="Loads CBO modules and resolves their native function bindings.">CboLoader</a> and consumed by the <a class="el" href="class_bond_1_1_v_m.html" title="A virtual machine that executes the Bond bytecode in a CodeSegment.">VM</a>. It supports looking up functions and data entries by qualified name, and calling static initializers before an application's entry point is invoked.</p>
+<p><a class="el" href="namespace_bond.html">Bond</a> does not write to a <a class="el" href="class_bond_1_1_code_segment.html" title="Collection of functions, static initializers and data loaded from CBO files.">CodeSegment</a> once <a class="el" href="#a3b12b123eae9a06ec67e766995f510fd" title="Calls all static initializer functions in this code segment.">CallStaticInitializers()</a> has returned. From then on, any number of VMs can share it, including VMs that run on different threads. </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a3bed94f0932de8ca94cdd6b3787d2ebc" name="a3bed94f0932de8ca94cdd6b3787d2ebc"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a3bed94f0932de8ca94cdd6b3787d2ebc">&#9670;&#160;</a></span>CodeSegment()</h2>
@@ -251,7 +252,8 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Calls all static initializer functions in this code segment. </p>
-<p>Each CBO contributes at most one static initializer. They are called in the order the CBOs were added to the <a class="el" href="class_bond_1_1_cbo_loader.html" title="Loads CBO modules and resolves their native function bindings.">CboLoader</a>. Global data is zero-filled when the code segment is loaded, so a global read before its initializer has run is zero. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>Each CBO contributes at most one static initializer. They are called in the order the CBOs were added to the <a class="el" href="class_bond_1_1_cbo_loader.html" title="Loads CBO modules and resolves their native function bindings.">CboLoader</a>. Global data is zero-filled when the code segment is loaded, so a global read before its initializer has run is zero.</p>
+<p>Call it only once, with any of the VMs that use the <a class="el" href="class_bond_1_1_code_segment.html" title="Collection of functions, static initializers and data loaded from CBO files.">CodeSegment</a>, and before any of them runs other code. It writes to global data that all of the VMs share, without synchronization. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">vm</td><td><a class="el" href="class_bond_1_1_v_m.html" title="A virtual machine that executes the Bond bytecode in a CodeSegment.">VM</a> instance used to invoke initializer functions. </td></tr>
   </table>

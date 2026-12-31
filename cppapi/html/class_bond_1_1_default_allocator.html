@@ -193,7 +193,8 @@ Public Member Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>A simple implementation of <a class="el" href="class_bond_1_1_allocator.html" title="Abstract base class defining the interface through which all components of Bond perform memory and ob...">Allocator</a> that allocates and frees memory using the new and delete operators and also tracks the number of outstanding allocations. </p>
-<p>Allocation failures are reported by throwing std::bad_alloc. </p>
+<p>Allocation failures are reported by throwing std::bad_alloc.</p>
+<p>It is not thread-safe, since the count of outstanding allocations is not synchronized. Give each thread its own <a class="el" href="class_bond_1_1_default_allocator.html" title="A simple implementation of Allocator that allocates and frees memory using the new and delete operato...">DefaultAllocator</a>, or implement a thread-safe <a class="el" href="class_bond_1_1_allocator.html" title="Abstract base class defining the interface through which all components of Bond perform memory and ob...">Allocator</a>. </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ac4525ad743ccc9465027c60379c21f79" name="ac4525ad743ccc9465027c60379c21f79"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac4525ad743ccc9465027c60379c21f79">&#9670;&#160;</a></span>DefaultAllocator()</h2>

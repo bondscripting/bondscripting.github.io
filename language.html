@@ -367,6 +367,33 @@ int main()
     return 0;
 }</pre>
 
+<p id="multiple_files">All of the files that are compiled together, whether they are named on the command line or included, share a single global scope. Declarations at file or namespace scope are visible in all of the files, in any order, and none of them are private to a file. Declaring the same name in two of the files is therefore an error, unless the declarations are in different namespaces. An include directive is only needed for a file that is not otherwise part of the compilation. In the following example, neither file includes the other, although each refers to a declaration of the other.</p>
+
+<pre class="code">// shapes.bond
+struct Rect
+{
+    int width;
+    int height;
+};
+
+int Area(const Rect *r)
+{
+    return r-&gt;width * r-&gt;height * SCALE; // SCALE is declared in main.bond.
+}</pre>
+
+<pre class="code">// main.bond
+const int SCALE = 2;
+
+int main()
+{
+    Rect r = {3, 4};  // Rect and Area are declared in shapes.bond.
+    return Area(&amp;r);  // Returns 24.
+}</pre>
+
+<p>The files must be compiled together, in either order. Compiling one of them on its own is an error, since the names declared in the other are then not defined.</p>
+
+<pre class="code">bondc -o app.cbo main.bond shapes.bond</pre>
+
 <h4 id="identifiers">Identifiers</h4>
 <p>Identifiers are names for symbols such as variables, functions and types defined in code. Identifiers consist of any sequence of ASCII letters (<span class="token">a</span> to <span class="token">z</span> and <span class="token">A</span> to <span class="token">Z</span>), digits and underscores ('_'), with the exception that the first character cannot be a digit. Also, <a href="#keywords">keywords</a> and <a href="#reserved_keywords">reserved keywords</a> cannot be used as identifiers. Identifiers are case sensitive.</p>
 
