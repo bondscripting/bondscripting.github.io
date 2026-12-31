@@ -128,6 +128,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a6872dc7c2720d3502bd96db43c55c40c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a <a class="el" href="class_bond_1_1_code_generator.html" title="A code generator for the Bond scripting language.">CodeGenerator</a> object.  <br /></td></tr>
 <tr class="memitem:a7bd6d49742286d3c78042a07bc64604a" id="r_a7bd6d49742286d3c78042a07bc64604a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a7bd6d49742286d3c78042a07bc64604a">~CodeGenerator</a> ()</td></tr>
 <tr class="memdesc:a7bd6d49742286d3c78042a07bc64604a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroys a <a class="el" href="class_bond_1_1_code_generator.html" title="A code generator for the Bond scripting language.">CodeGenerator</a> object.  <br /></td></tr>
+<tr class="memitem:a0878d10ddd5977de92d30e6d62202c99" id="r_a0878d10ddd5977de92d30e6d62202c99"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0878d10ddd5977de92d30e6d62202c99">SetEmitDebugInfo</a> (bool emitDebugInfo)</td></tr>
+<tr class="memdesc:a0878d10ddd5977de92d30e6d62202c99"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets whether the generated CBO contains debug information, which is off by default.  <br /></td></tr>
 <tr class="memitem:a0be9a94dcd4cd4edf6ed528c7becb5a1" id="r_a0be9a94dcd4cd4edf6ed528c7becb5a1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0be9a94dcd4cd4edf6ed528c7becb5a1">Generate</a> (const <a class="el" href="class_bond_1_1_translation_unit.html">TranslationUnit</a> *translationUnitList, <a class="el" href="class_bond_1_1_output_stream.html">OutputStream</a> &amp;stream)</td></tr>
 <tr class="memdesc:a0be9a94dcd4cd4edf6ed528c7becb5a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generates bytecode for a list of parse trees.  <br /></td></tr>
 </table>
@@ -235,6 +237,40 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="a0878d10ddd5977de92d30e6d62202c99" name="a0878d10ddd5977de92d30e6d62202c99"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0878d10ddd5977de92d30e6d62202c99">&#9670;&#160;</a></span>SetEmitDebugInfo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Bond::CodeGenerator::SetEmitDebugInfo </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>emitDebugInfo</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets whether the generated CBO contains debug information, which is off by default. </p>
+<p>The debug information maps the bytecode of each function to the source files and lines from which it was generated. It does not affect the bytecode. The file names are those given to the <a class="el" href="class_bond_1_1_lexer.html" title="A lexer for the Bond scripting language.">Lexer</a>, and take up entries in the string table of the CBO. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">emitDebugInfo</td><td>Whether to emit debug information. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="struct_bond_1_1_function.html#ab3b4c8429fda65c843373b494ff973a3" title="Finds the source line from which an instruction was generated.">Function::FindSourceLocation</a>, <a class="el" href="class_bond_1_1_stack_frame.html#a769371ac2f33d77d9396f45bd98ad146" title="Returns the source line of the call that invoked the function of the stack frame, which lets a native...">StackFrame::GetCallerLocation</a> </dd></dl>
 
 </div>
 </div>

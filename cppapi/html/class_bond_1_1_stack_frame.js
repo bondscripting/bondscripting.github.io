@@ -4,6 +4,7 @@ var class_bond_1_1_stack_frame =
     [ "StackFrame", "class_bond_1_1_stack_frame.html#a6427c6b53cfaf1313264315075242893", null ],
     [ "StackFrame", "class_bond_1_1_stack_frame.html#a9a489d984184c57dcddd319c2c373620", null ],
     [ "GetArg", "class_bond_1_1_stack_frame.html#a807a4f78cab0cc55d3cd89feded825b6", null ],
+    [ "GetCallerLocation", "class_bond_1_1_stack_frame.html#a769371ac2f33d77d9396f45bd98ad146", null ],
     [ "GetCollector", "class_bond_1_1_stack_frame.html#a1b5fddec4c4385f16b9b4525f546ce06", null ],
     [ "GetCollector", "class_bond_1_1_stack_frame.html#a99a9cc3c855513402482336c79f8a298", null ],
     [ "GetNativeUserData", "class_bond_1_1_stack_frame.html#a7dc2cdbdc7fad9b35c3a55dfc5cf3dff", null ],

@@ -131,6 +131,8 @@ Classes</h2></td></tr>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a0bf5bcd2a06e38d8ecf0b111e507fdaa" id="r_a0bf5bcd2a06e38d8ecf0b111e507fdaa"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a0bf5bcd2a06e38d8ecf0b111e507fdaa">IsNative</a> () const</td></tr>
 <tr class="memdesc:a0bf5bcd2a06e38d8ecf0b111e507fdaa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether this function is native, i.e. implemented in C++ rather than <a class="el" href="namespace_bond.html">Bond</a> bytecode.  <br /></td></tr>
+<tr class="memitem:ab3b4c8429fda65c843373b494ff973a3" id="r_ab3b4c8429fda65c843373b494ff973a3"><td class="memItemLeft">BOND_API <a class="el" href="struct_bond_1_1_source_location.html">SourceLocation</a>&#160;</td><td class="memItemRight"><a class="el" href="#ab3b4c8429fda65c843373b494ff973a3">FindSourceLocation</a> (size_t pc) const</td></tr>
+<tr class="memdesc:ab3b4c8429fda65c843373b494ff973a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds the source line from which an instruction was generated.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
@@ -154,8 +156,10 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:aa2e0945b465e2ad73112ef9fb6b19d5c" id="r_aa2e0945b465e2ad73112ef9fb6b19d5c"><td class="memItemLeft"><a class="el" href="struct_bond_1_1_param_list_signature.html">ParamListSignature</a>&#160;</td><td class="memItemRight"><a class="el" href="#aa2e0945b465e2ad73112ef9fb6b19d5c">mParamListSignature</a></td></tr>
 <tr class="memdesc:aa2e0945b465e2ad73112ef9fb6b19d5c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The signature of the parameter list.  <br /></td></tr>
 <tr class="memitem:"><td class="memItemLeft"><a class="el" href="union_bond_1_1_function_1_1_0funion_0e_8____unnamed1____.html">union </a>&#160;</td><td class="memItemRight"></td></tr>
-<tr class="memitem:af5907f0749cfde2931c6f14c8bd9b82c" id="r_af5907f0749cfde2931c6f14c8bd9b82c"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#af5907f0749cfde2931c6f14c8bd9b82c">mExtCount</a></td></tr>
-<tr class="memdesc:af5907f0749cfde2931c6f14c8bd9b82c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The number of entries in the extended instruction table, which is 0 for a native function.  <br /></td></tr>
+<tr class="memitem:a4b8a04e0c063ad12760f734f5da4b20f" id="r_a4b8a04e0c063ad12760f734f5da4b20f"><td class="memItemLeft">uint16_t&#160;</td><td class="memItemRight"><a class="el" href="#a4b8a04e0c063ad12760f734f5da4b20f">mExtCount</a></td></tr>
+<tr class="memdesc:a4b8a04e0c063ad12760f734f5da4b20f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The number of entries in the extended instruction table, which is 0 for a native function.  <br /></td></tr>
+<tr class="memitem:ab2afe3e6363db9daa56b40d2fdc1f166" id="r_ab2afe3e6363db9daa56b40d2fdc1f166"><td class="memItemLeft">uint16_t&#160;</td><td class="memItemRight"><a class="el" href="#ab2afe3e6363db9daa56b40d2fdc1f166">mDebugInfoIndex</a></td></tr>
+<tr class="memdesc:ab2afe3e6363db9daa56b40d2fdc1f166"><td class="mdescLeft">&#160;</td><td class="mdescRight">The index of the function's debug information in <a class="el" href="struct_bond_1_1_constant_tables.html#a38a9138f72470c7f5ff9c341f691a174" title="The debug information of the functions of the CBO, or null if it was compiled without it....">ConstantTables::mDebugInfo</a>, or 0 if it has none. It is read by <a class="el" href="#ab3b4c8429fda65c843373b494ff973a3" title="Finds the source line from which an instruction was generated.">Function::FindSourceLocation</a>.  <br /></td></tr>
 <tr class="memitem:a054b4b4b84e5df6e52527dae32a96281" id="r_a054b4b4b84e5df6e52527dae32a96281"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a054b4b4b84e5df6e52527dae32a96281">mFramePointerAlignment</a></td></tr>
 <tr class="memdesc:a054b4b4b84e5df6e52527dae32a96281"><td class="mdescLeft">&#160;</td><td class="mdescRight">The alignment in bytes of the function's frame pointer.  <br /></td></tr>
 </table>
@@ -163,6 +167,32 @@ Public Attributes</h2></td></tr>
 <div class="textblock"><p>Metadata and executable code or native binding of a function loaded from a CBO. </p>
 <p>The fields that the <a class="el" href="class_bond_1_1_v_m.html" title="A virtual machine that executes the Bond bytecode in a CodeSegment.">VM</a> reads on every call come first, and the others are ordered so that the struct has no padding, which keeps the function table compact. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="ab3b4c8429fda65c843373b494ff973a3" name="ab3b4c8429fda65c843373b494ff973a3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab3b4c8429fda65c843373b494ff973a3">&#9670;&#160;</a></span>FindSourceLocation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">BOND_API <a class="el" href="struct_bond_1_1_source_location.html">SourceLocation</a> Bond::Function::FindSourceLocation </td>
+          <td>(</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>pc</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Finds the source line from which an instruction was generated. </p>
+<p>It searches the function's line number table, so it is meant for reporting errors and for debugging. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pc</td><td>The offset in bytes of the instruction from the start of the function's code. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The source location. It is not valid if the function's CBO was compiled without debug information (see <a class="el" href="class_bond_1_1_code_generator.html#a0878d10ddd5977de92d30e6d62202c99" title="Sets whether the generated CBO contains debug information, which is off by default.">CodeGenerator::SetEmitDebugInfo</a>), if the function is native or if <code class="param">pc</code> is out of range. </dd></dl>
+
+</div>
+</div>
 <a id="a0bf5bcd2a06e38d8ecf0b111e507fdaa" name="a0bf5bcd2a06e38d8ecf0b111e507fdaa"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0bf5bcd2a06e38d8ecf0b111e507fdaa">&#9670;&#160;</a></span>IsNative()</h2>
 
@@ -268,14 +298,30 @@ Public Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="af5907f0749cfde2931c6f14c8bd9b82c" name="af5907f0749cfde2931c6f14c8bd9b82c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af5907f0749cfde2931c6f14c8bd9b82c">&#9670;&#160;</a></span>mExtCount</h2>
+<a id="ab2afe3e6363db9daa56b40d2fdc1f166" name="ab2afe3e6363db9daa56b40d2fdc1f166"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab2afe3e6363db9daa56b40d2fdc1f166">&#9670;&#160;</a></span>mDebugInfoIndex</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">uint32_t Bond::Function::mExtCount</td>
+          <td class="memname">uint16_t Bond::Function::mDebugInfoIndex</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The index of the function's debug information in <a class="el" href="struct_bond_1_1_constant_tables.html#a38a9138f72470c7f5ff9c341f691a174" title="The debug information of the functions of the CBO, or null if it was compiled without it....">ConstantTables::mDebugInfo</a>, or 0 if it has none. It is read by <a class="el" href="#ab3b4c8429fda65c843373b494ff973a3" title="Finds the source line from which an instruction was generated.">Function::FindSourceLocation</a>. </p>
+
+</div>
+</div>
+<a id="a4b8a04e0c063ad12760f734f5da4b20f" name="a4b8a04e0c063ad12760f734f5da4b20f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4b8a04e0c063ad12760f734f5da4b20f">&#9670;&#160;</a></span>mExtCount</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint16_t Bond::Function::mExtCount</td>
         </tr>
       </table>
 </div><div class="memdoc">

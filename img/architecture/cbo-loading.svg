@@ -57,7 +57,7 @@ text { font-family: Arial, Helvetica, sans-serif; font-size: 13px; fill: #202020
 <rect class="box" x="250" y="278" width="350" height="26" rx="3"/>
 <text x="262" y="296">7. Resolve names in the bytecode to table indices</text>
 
-<text class="c s" x="425" y="345">Any failure throws a Bond::Exception. Temporary bookkeeping uses the temp allocator.</text>
+<text class="c s" x="425" y="345">Invalid input throws a Bond::Exception. Temporary bookkeeping uses the temp allocator.</text>
 
 <!-- Output -->
 <line class="line" x1="620" y1="165" x2="658" y2="165" marker-end="url(#arrow)"/>

@@ -84,6 +84,7 @@ var annotated_dup =
       [ "ResolvedSwitchLabel", "class_bond_1_1_resolved_switch_label.html", "class_bond_1_1_resolved_switch_label" ],
       [ "ReturnSignature", "struct_bond_1_1_return_signature.html", "struct_bond_1_1_return_signature" ],
       [ "SemanticAnalyzer", "class_bond_1_1_semantic_analyzer.html", "class_bond_1_1_semantic_analyzer" ],
+      [ "SourceLocation", "struct_bond_1_1_source_location.html", "struct_bond_1_1_source_location" ],
       [ "StackFrame", "class_bond_1_1_stack_frame.html", "class_bond_1_1_stack_frame" ],
       [ "StdErrOutputStream", "class_bond_1_1_std_err_output_stream.html", "class_bond_1_1_std_err_output_stream" ],
       [ "StdInInputStream", "class_bond_1_1_std_in_input_stream.html", "class_bond_1_1_std_in_input_stream" ],

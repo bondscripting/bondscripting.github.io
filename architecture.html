@@ -92,11 +92,12 @@
 <tr><td>CboLoader</td><td>Validates one or more CBO files, merges them into a CodeSegment, binds native functions and resolves references between functions and data.</td></tr>
 <tr><td>CodeSegment</td><td>The immutable result of loading: function and data tables, constants, bytecode and the storage for global constants. Functions and global constants can be looked up by qualified name, such as <span class="token">"Game.Update"</span>.</td></tr>
 <tr><td>VM</td><td>Executes the functions of a CodeSegment. It owns a fixed-size stack and refers to an Allocator, standard input, output and error streams, and a StreamFactory for opening files.</td></tr>
-<tr><td>StackFrame, InvocationStackFrame</td><td>The activation record of a function call. Native functions read their arguments from it and write their return values to it. Host code uses an InvocationStackFrame, or the VM::CallFunction shortcut, to call Bond functions.</td></tr>
+<tr><td>StackFrame</td><td>The activation record of a function call. Native functions read their arguments from it and write their return values to it.</td></tr>
+<tr><td>Invocation, FunctionRef</td><td>Host code uses one of these, or the VM::CallFunction shortcut, to call Bond functions. An Invocation builds a call argument by argument. A FunctionRef is a reusable, typed reference to a function.</td></tr>
 <tr><td>Collector</td><td>Attached to every stack frame. It releases the resources registered with it when the function call ends. This is the basis of Bond's <a href="language.html#sbrm">scope-based resource management</a>.</td></tr>
-<tr><td>NativeBindingCollection</td><td>A table that maps the qualified names of native functions to C++ functions with the signature <span class="token">void F(Bond::StackFrame &amp;frame)</span>.</td></tr>
+<tr><td>NativeBindingCollection</td><td>A table that maps the qualified names of native functions to C++ functions. These either have the signature <span class="token">void F(Bond::StackFrame &amp;frame)</span>, or are plain C++ functions wrapped by <span class="token">BindNative</span>, which converts their arguments and return values.</td></tr>
 <tr><td>Allocator</td><td>An abstract interface through which every allocation made by Bond passes. The application supplies the implementation. A simple DefaultAllocator based on <span class="token">new</span> and <span class="token">delete</span> is provided.</td></tr>
-<tr><td>Standard Library</td><td>Precompiled CBOs embedded in the runtime library, plus their native bindings. <span class="token">LoadAllLibs()</span> or the individual <span class="token">LoadLib*()</span> functions add them to a CboLoader. See the <a href="bondapi/html/index.html">Standard Library documentation</a>.</td></tr>
+<tr><td>Standard Library</td><td>Precompiled CBOs embedded in the runtime library, plus their native bindings. <span class="token">AddAllLibs()</span> or the individual <span class="token">AddLib*()</span> functions add them to a CboLoader. See the <a href="bondapi/html/index.html">Standard Library documentation</a>.</td></tr>
 </table>
 
 <h3 id="code_segment">Building a Code Segment</h3>
@@ -104,10 +105,10 @@
 <p>The loader then links the result:</p>
 <ul>
 <li>Functions and global constants are sorted by name, so that they can be looked up with a binary search. A name defined more than once is an error.</li>
-<li>Every native function is bound to its C++ implementation. A native function without a binding, or a binding that does not name a native function, is an error.</li>
+<li>Every native function is bound to its C++ implementation. A native function without a binding, a binding that does not name a native function, or a plain C++ function whose signature does not match the Bond declaration, is an error.</li>
 <li>Function and data names referenced by the bytecode are resolved to table indices, and the bytecode is patched in place, so that no name lookups happen during execution. A reference to a name that is not defined is an error.</li>
 </ul>
-<p>All errors are reported by throwing a <span class="token">Bond::Exception</span>. When <span class="token">Load()</span> returns, the CBO files are no longer needed and can be released. The code segment is returned in a <span class="token">CodeSegmentHandle</span>, which owns the allocation. The CboLoader can use a separate allocator for its temporary bookkeeping, so that the long-lived code segment and short-lived loading data can come from different memory pools.</p>
+<p>All of these errors are reported by throwing a <span class="token">Bond::Exception</span>. When <span class="token">Load()</span> returns, the CBO files are no longer needed and can be released. The code segment is returned in a <span class="token">CodeSegmentHandle</span>, which owns the allocation. The CboLoader can use a separate allocator for its temporary bookkeeping, so that the long-lived code segment and short-lived loading data can come from different memory pools.</p>
 
 <figure class="diagram">
 <img src="img/architecture/cbo-loading.svg" alt="Diagram of CboLoader::Load(): application CBOs, embedded standard library CBOs and native binding collections go into the loader, which validates, sizes, allocates, copies, sorts, binds and resolves, producing a single CodeSegment.">
@@ -134,14 +135,14 @@
 <p>After static initialization, nothing in the code segment is written again.</p>
 
 <h3 id="vm">Virtual Machines</h3>
-<p>A VM is constructed from an Allocator, a reference to a CodeSegment and a stack size. It can optionally also take the streams to use as standard input, output and error, and a StreamFactory through which the standard library opens files. The VM holds a <i>const reference</i> to the code segment. It neither copies nor modifies it, so the code segment must outlive every VM that uses it.</p>
+<p>A VM is constructed from an Allocator, a reference to a CodeSegment and a stack size. It can optionally also take the streams to use as standard input, output and error, a StreamFactory through which the standard library opens files, and a pointer to application data that native functions can retrieve. The VM holds a <i>const reference</i> to the code segment. It neither copies nor modifies it, so the code segment must outlive every VM that uses it.</p>
 <p>The constructor makes exactly one allocation: the VM's stack, whose size is fixed for the VM's lifetime. A VM holds no other per-program state. That is why creating a VM is cheap, regardless of how large the program is.</p>
-<p>The application calls Bond functions by qualified name or through a <span class="token">const Function *</span> looked up in advance. It can use <span class="token">VM::CallFunction()</span> and <span class="token">VM::CallVoidFunction()</span>, or build a call argument by argument with an <span class="token">InvocationStackFrame</span>. When runtime checks are enabled, the default (<span class="token">BOND_RUNTIME_CHECKS_ENABLED</span>), the argument and return types used by the host are validated against the function's signature.</p>
+<p>The application calls Bond functions by qualified name or through a <span class="token">const Function *</span> looked up in advance. It can use <span class="token">VM::CallFunction()</span> and <span class="token">VM::CallVoidFunction()</span>, build a call argument by argument with an <span class="token">Invocation</span>, or call a function whose signature is known in advance through a <span class="token">FunctionRef</span>, which checks the signature only once. When runtime checks are enabled, the default (<span class="token">BOND_RUNTIME_CHECKS_ENABLED</span>), the argument and return types used by the host are validated against the function's signature.</p>
 
 <h3 id="execution">Execution Model</h3>
 <p>The VM is a stack-based bytecode interpreter. Each function call gets a frame on the VM stack holding its arguments, its local variables and its operand stack. The compiler computes the size of the locals and the maximum depth of the operand stack for every function. Before each call, the VM checks that the callee's frame fits in the remaining stack space, and throws an exception if it does not. Within a function, no further bounds checks on the stack are needed. The instructions are specified in the <a href="https://github.com/bondscripting/bond/blob/master/docs/instruction-set.md">Bond Instruction Set</a> document.</p>
 <p>Calls between Bond and C++ work in both directions. A native function receives the StackFrame of its call, reads its arguments with <span class="token">GetArg&lt;T&gt;()</span>, and sets its return value with <span class="token">SetReturnValue()</span>. It may call back into Bond on the same VM. Arguments and return values use Bond's fixed-width types and C-like struct layout, so data can be exchanged with C++ without conversion.</p>
-<p>Each call made by Bond code also makes a nested call on the host thread's C++ stack. A deep chain of Bond calls therefore uses native stack space as well as VM stack space (see <a href="#pitfalls">Pitfalls</a>).</p>
+<p>Each call made by Bond code also makes a nested call on the host thread's C++ stack. A deep chain of Bond calls therefore uses native stack space as well as VM stack space. The VM limits how much native stack a call from the host may use, and throws an exception when a Bond call would exceed the limit (see <a href="#pitfalls">Pitfalls</a>).</p>
 
 <figure class="diagram">
 <img src="img/architecture/vm-stack.svg" alt="Diagram of the VM stack with frames for main() and Foo(), each holding arguments, local variables and an operand stack. Foo's frame has a Collector that frees its collected resources when Foo returns. A parallel column shows the host thread's C++ stack growing with each Bond call.">
@@ -172,7 +173,7 @@
 
 // 1. Load: link the CBOs into a single CodeSegment.
 Bond::CboLoader cboLoader(allocator);
-Bond::LoadAllLibs(cboLoader);
+Bond::AddAllLibs(cboLoader);
 cboLoader.AddCboFile(cboBytes, cboSize);
 Bond::CodeSegmentHandle codeSegment = cboLoader.Load();
 
@@ -183,7 +184,7 @@ Bond::VM vm(allocator, *codeSegment, 64 * 1024);
 codeSegment-&gt;CallStaticInitializers(vm);
 
 // 4. Execute: no allocations unless the script asks for them.
-const Bond::Function *update = codeSegment-&gt;GetFunction("Game.Update");
+const Bond::Function *update = codeSegment-&gt;FindFunction("Game.Update");
 int32_t result = 0;
 vm.CallFunction(*update, &amp;result, deltaTime);
 
@@ -200,7 +201,7 @@ vm.CallFunction(*update, &amp;result, deltaTime);
 <div class="warning">
 <p><b>Bond performs no synchronization of any kind.</b> Sharing a code segment between VMs is safe because the code segment is only read. The runtime does not manage threads or locks. If VMs run on more than one thread:</p>
 <ul>
-<li>Each VM must be used by only one thread at a time.</li>
+<li>Each VM must be used by only one thread at a time. The only exception is that another thread may <a href="#pitfalls">interrupt</a> it, if Bond is built with support for interrupts.</li>
 <li><span class="token">CallStaticInitializers()</span> must complete before any VM starts running Bond code, and it must be called only once.</li>
 <li>Any Allocator, stream, StreamFactory or native function that more than one VM uses must be thread-safe. The DefaultAllocator is <i>not</i> thread-safe, because it keeps an unsynchronized count of outstanding allocations. Give each thread its own allocator, or supply a thread-safe one.</li>
 <li>Scripts must not share mutable memory through pointers held in global constants. See <a href="#pitfalls">Pitfalls</a>.</li>
@@ -208,7 +209,7 @@ vm.CallFunction(*update, &amp;result, deltaTime);
 </div>
 
 <h3 id="errors">Errors</h3>
-<p>The runtime reports errors by throwing a <span class="token">Bond::Exception</span>. This happens when loading fails, a function cannot be found, the VM stack overflows, the host calls a function with the wrong argument or return types (with runtime checks enabled), or a native function raises an error. Errors raised during execution include a dump of the Bond call stack in the exception's message, which is stored in a fixed-size buffer inside the exception object. Bond has no exception handling of its own, so the exception propagates through any Bond frames to the host code that started the call. As the frames unwind, their Collectors release any collected resources and the VM's call stack is restored, so the VM can be used again. Memory allocated with <span class="token">Allocate()</span> and not yet freed is leaked, just as it would be in C.</p>
+<p>The runtime reports errors by throwing a <span class="token">Bond::Exception</span>. This happens when loading fails, a function cannot be found, a stack overflows, the host calls a function with the wrong argument or return types (with runtime checks enabled), or a native function raises an error. The exception carries a code that identifies the kind of error. A failed memory allocation is reported by throwing <span class="token">std::bad_alloc</span> instead. Errors raised during execution include a dump of the Bond call stack in the exception's message, which is stored in a fixed-size buffer inside the exception object. Bond has no exception handling of its own, so the exception propagates through any Bond frames to the host code that started the call. As the frames unwind, their Collectors release any collected resources and the VM's call stack is restored, so the VM can be used again. Memory allocated with <span class="token">Allocate()</span> and not yet freed is leaked, just as it would be in C.</p>
 
 <h3 id="comparison">Comparison With Dynamic Scripting Languages</h3>
 <p>The table below summarizes how Bond's runtime differs from that of a typical dynamic scripting language, using Lua as the example. Neither approach is better in general. Bond trades safety and flexibility for predictability and low overhead.</p>
@@ -222,7 +223,7 @@ vm.CallFunction(*update, &amp;result, deltaTime);
 <tr><td>Data exchange with C++</td><td>C-like structs and fixed-width types; pointers can be passed directly</td><td>Values are converted through the C API's stack; C data is wrapped in userdata</td></tr>
 <tr><td>Running many instances</td><td>Many VMs share one loaded code segment; each new VM costs one stack allocation</td><td>Each independent state loads its own copy of the scripts</td></tr>
 <tr><td>Memory safety</td><td>None; scripts use raw pointers and can corrupt the host</td><td>Memory-safe at the language level; scripts can be sandboxed by restricting their environment</td></tr>
-<tr><td>Suspending scripts</td><td>Not supported; a call runs to completion</td><td>Coroutines; debug hooks can interrupt long-running scripts</td></tr>
+<tr><td>Suspending scripts</td><td>Not supported; a build option allows a running call to be stopped, but not resumed</td><td>Coroutines; debug hooks can interrupt long-running scripts</td></tr>
 <tr><td>Dynamic features</td><td>No closures, function pointers or runtime code loading</td><td>First-class functions, closures, metatables, loading code at runtime</td></tr>
 </table>
 
@@ -233,10 +234,10 @@ vm.CallFunction(*update, &amp;result, deltaTime);
 <p>Bond has C's pointers and C's lack of safety nets. The VM does not check for null pointers, array bounds or integer division by zero. A faulty script can crash the application or silently corrupt its memory, including memory that belongs to other VMs or to the code segment. Treat Bond scripts as trusted code, with the same level of trust as the application's own C++. Bond is not suitable for running untrusted, user-supplied code.</p>
 
 <h4>Bond calls consume the host thread's stack</h4>
-<p>The VM checks for overflow of its own stack, but every Bond function call also nests a C++ call on the thread that runs the VM. Deep recursion in a VM with a large stack can exhaust the native thread stack before the VM's stack runs out. That crashes the application rather than throwing an exception. Size VM stacks with the host thread's stack in mind, or keep recursion shallow.</p>
+<p>Every Bond function call also nests a C++ call on the thread that runs the VM. Deep recursion can therefore run out of native stack before the VM's own stack is full. To prevent a crash, the VM throws an exception once a call from the host has used a set amount of native stack, 512 kB by default. The VM does not know how large the thread's stack really is, however. On a thread with a small stack, lower the limit with <span class="token">VM::SetNativeStackLimit()</span>, leaving enough room for native functions, which are not checked while they run. Conversely, scripts that recurse very deeply need a higher limit as well as a larger VM stack.</p>
 
-<h4>Scripts cannot be interrupted</h4>
-<p>A Bond function runs until it returns or throws. There are no coroutines, no instruction limits and no way to preempt a VM, so an infinite loop in a script blocks the calling thread forever. Work that needs to be spread over time must be structured as explicit calls from the host.</p>
+<h4>Scripts cannot be interrupted by default</h4>
+<p>A Bond function runs until it returns or throws, so an infinite loop in a script blocks the calling thread forever. Applications that need to stop such scripts can build Bond with <span class="token">BOND_INTERRUPTS_ENABLED</span>, which adds a small cost to every loop iteration. Another thread can then call <span class="token">VM::RequestInterrupt()</span>, and the running code throws an exception at its next function call or loop iteration. Native functions are not interrupted while they run. An interrupted call cannot be resumed, and there are no coroutines or instruction limits. Work that needs to be spread over time must be structured as explicit calls from the host.</p>
 
 <h4>Static initializers must be run, exactly once</h4>
 <p>If <span class="token">CallStaticInitializers()</span> is never called, constants initialized at runtime silently read as zero. If it is called again, or while other VMs are running, it rewrites data that every VM shares and repeats any allocations the initializers make.</p>
@@ -259,13 +260,13 @@ vm.CallFunction(*update, &amp;result, deltaTime);
 </ul>
 
 <h4>Errors are C++ exceptions</h4>
-<p>Runtime errors propagate as <span class="token">Bond::Exception</span> through every frame between the error and the host code that called into Bond, including any native functions in between. Native functions that call back into Bond, or that hold resources across such calls, must be exception-safe. Applications built without exception support cannot use Bond.</p>
+<p>Runtime errors propagate as <span class="token">Bond::Exception</span>, or <span class="token">std::bad_alloc</span> when memory runs out, through every frame between the error and the host code that called into Bond, including any native functions in between. Native functions that call back into Bond, or that hold resources across such calls, must be exception-safe. Applications built without exception support cannot use Bond.</p>
 
 <h4>CBO files must match the runtime</h4>
 <p>A CBO compiled for a different pointer size, or in a format version that the runtime does not support, is rejected at load time.</p>
 
 <h4>Look up functions once</h4>
-<p>Looking up a function by name is a binary search with string comparisons. It is fast, but not free. Applications that call the same function repeatedly, such as once per frame, should look up its <span class="token">const Function *</span> once and reuse it. It remains valid for the lifetime of the code segment.</p>
+<p>Looking up a function by name is a binary search with string comparisons. It is fast, but not free. Applications that call the same function repeatedly, such as once per frame, should look up its <span class="token">const Function *</span>, or construct a <span class="token">FunctionRef</span>, once and reuse it. Both remain valid for the lifetime of the code segment.</p>
 
 <br>
 </div> <!--content-->

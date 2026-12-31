@@ -146,6 +146,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a99a9cc3c855513402482336c79f8a298"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the <a class="el" href="class_bond_1_1_collector.html" title="Tracks and destroys Collectable objects.">Collector</a> whose <a class="el" href="class_bond_1_1_collectable.html" title="Base class for objects tracked by a Collector.">Collectable</a> objects are destroyed when the stack frame is popped off of the <a class="el" href="class_bond_1_1_v_m.html" title="A virtual machine that executes the Bond bytecode in a CodeSegment.">VM</a>'s call stack.  <br /></td></tr>
 <tr class="memitem:a7dc2cdbdc7fad9b35c3a55dfc5cf3dff" id="r_a7dc2cdbdc7fad9b35c3a55dfc5cf3dff"><td class="memItemLeft">void *&#160;</td><td class="memItemRight"><a class="el" href="#a7dc2cdbdc7fad9b35c3a55dfc5cf3dff">GetNativeUserData</a> () const</td></tr>
 <tr class="memdesc:a7dc2cdbdc7fad9b35c3a55dfc5cf3dff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the user data of the <a class="el" href="struct_bond_1_1_native_function_binding.html" title="Binds a native Bond function to its C++ implementation.">NativeFunctionBinding</a> bound to the function of the stack frame, which lets one C++ function implement several native functions.  <br /></td></tr>
+<tr class="memitem:a769371ac2f33d77d9396f45bd98ad146" id="r_a769371ac2f33d77d9396f45bd98ad146"><td class="memItemLeft"><a class="el" href="struct_bond_1_1_source_location.html">SourceLocation</a>&#160;</td><td class="memItemRight"><a class="el" href="#a769371ac2f33d77d9396f45bd98ad146">GetCallerLocation</a> () const</td></tr>
+<tr class="memdesc:a769371ac2f33d77d9396f45bd98ad146"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the source line of the call that invoked the function of the stack frame, which lets a native function report where a script called it.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-friends" class="groupheader"><a id="friends" name="friends"></a>
 Friends</h2></td></tr>
@@ -303,6 +305,27 @@ template&lt;typename ArgType&gt; </div>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="a769371ac2f33d77d9396f45bd98ad146" name="a769371ac2f33d77d9396f45bd98ad146"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a769371ac2f33d77d9396f45bd98ad146">&#9670;&#160;</a></span>GetCallerLocation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_bond_1_1_source_location.html">SourceLocation</a> Bond::StackFrame::GetCallerLocation </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the source line of the call that invoked the function of the stack frame, which lets a native function report where a script called it. </p>
+<p>The line is that of the opening parenthesis of the call. </p><dl class="section return"><dt>Returns</dt><dd>The source location. It is not valid if the function was called by the application or by a native function, or if the calling function's CBO was compiled without debug information (see <a class="el" href="class_bond_1_1_code_generator.html#a0878d10ddd5977de92d30e6d62202c99" title="Sets whether the generated CBO contains debug information, which is off by default.">CodeGenerator::SetEmitDebugInfo</a>). </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="struct_bond_1_1_function.html#ab3b4c8429fda65c843373b494ff973a3" title="Finds the source line from which an instruction was generated.">Function::FindSourceLocation</a>, <a class="el" href="class_bond_1_1_v_m.html#a39c45888519f0dbd65247bd3d58db8d9" title="Writes a description of every StackFrame on the call stack, from the top down, to the given stream.">VM::DumpCallStack</a> </dd></dl>
 
 </div>
 </div>

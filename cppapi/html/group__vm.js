@@ -11,10 +11,18 @@ var group__vm =
       [ "operator=", "class_bond_1_1_cbo_loader.html#a9da05f8b6a830c3eaa3e7424b359e12a", null ]
     ] ],
     [ "Bond::ConstantTables", "struct_bond_1_1_constant_tables.html", [
+      [ "mDebugInfo", "struct_bond_1_1_constant_tables.html#a38a9138f72470c7f5ff9c341f691a174", null ],
       [ "mQualifiedNameTable", "struct_bond_1_1_constant_tables.html#a448573ac1d94c1b3a9d1797696a2bd79", null ],
       [ "mStringTable", "struct_bond_1_1_constant_tables.html#ab989f87c52e634201e7a74fdd147d7eb", null ],
       [ "mValue32Table", "struct_bond_1_1_constant_tables.html#a5827950a45ad76bab52e37c9b115865c", null ],
       [ "mValue64Table", "struct_bond_1_1_constant_tables.html#acfa1c3cfa5ad2034c17a1ebc268a5bac", null ]
+    ] ],
+    [ "Bond::SourceLocation", "struct_bond_1_1_source_location.html", [
+      [ "SourceLocation", "struct_bond_1_1_source_location.html#acad83e872a93c22126efa4c6838ae29f", null ],
+      [ "SourceLocation", "struct_bond_1_1_source_location.html#acbf8d2b383b88c23fbc871412e15439c", null ],
+      [ "IsValid", "struct_bond_1_1_source_location.html#a142d4cb5889b9c6f4f3e9452b04a7785", null ],
+      [ "mFileName", "struct_bond_1_1_source_location.html#a6b99090a79a31167d11e83e532cba953", null ],
+      [ "mLine", "struct_bond_1_1_source_location.html#a23b8cd8eaa1c467222c1be084fcaa6af", null ]
     ] ],
     [ "Bond::ParamSignature", "struct_bond_1_1_param_signature.html", [
       [ "ParamSignature", "struct_bond_1_1_param_signature.html#a3b186563bd3c19b535d2eacae002ac8e", null ],
@@ -37,11 +45,13 @@ var group__vm =
       [ "mOperand", "struct_bond_1_1_ext_entry.html#acfb40fdd46c8a7a174063a9fe27d7a28", null ]
     ] ],
     [ "Bond::Function", "struct_bond_1_1_function.html", [
+      [ "FindSourceLocation", "struct_bond_1_1_function.html#ab3b4c8429fda65c843373b494ff973a3", null ],
       [ "IsNative", "struct_bond_1_1_function.html#a0bf5bcd2a06e38d8ecf0b111e507fdaa", null ],
       [ "mArgSize", "struct_bond_1_1_function.html#afb63a56e268992b8e10fa410e098d136", null ],
       [ "mCodeSize", "struct_bond_1_1_function.html#a6fb96268dd0ce3c6eb4968834ddf927b", null ],
       [ "mConstantTables", "struct_bond_1_1_function.html#a22565c373c28a62e567c6da03d044d9d", null ],
-      [ "mExtCount", "struct_bond_1_1_function.html#af5907f0749cfde2931c6f14c8bd9b82c", null ],
+      [ "mDebugInfoIndex", "struct_bond_1_1_function.html#ab2afe3e6363db9daa56b40d2fdc1f166", null ],
+      [ "mExtCount", "struct_bond_1_1_function.html#a4b8a04e0c063ad12760f734f5da4b20f", null ],
       [ "mFrameExtent", "struct_bond_1_1_function.html#a0f9ffec3ff2b206a8f86630dd0a5ad83", null ],
       [ "mFramePointerAlignment", "struct_bond_1_1_function.html#a054b4b4b84e5df6e52527dae32a96281", null ],
       [ "mLocalSize", "struct_bond_1_1_function.html#ad272f0fc91eee6bb7ebc99805782b6fb", null ],
@@ -122,13 +132,15 @@ var group__vm =
       [ "RaiseError", "class_bond_1_1_v_m.html#a1287e8198945bb972320506f1f67b544", null ],
       [ "SetNativeStackLimit", "class_bond_1_1_v_m.html#ab94f854675c62dc705494683ee9f080b", null ],
       [ "SetUserData", "class_bond_1_1_v_m.html#a9c66e074a5c2d442e710778e68347764", null ],
-      [ "Invocation", "class_bond_1_1_v_m.html#a89b27441a420a7bfb98445620511bd04", null ]
+      [ "Invocation", "class_bond_1_1_v_m.html#a89b27441a420a7bfb98445620511bd04", null ],
+      [ "StackFrame", "class_bond_1_1_v_m.html#a97d8ed08ddcf9dcc973f7e29b74a992f", null ]
     ] ],
     [ "Bond::StackFrame", "class_bond_1_1_stack_frame.html", [
       [ "StackFrame", "class_bond_1_1_stack_frame.html#aecab98b70d6f86548395afa390322a26", null ],
       [ "StackFrame", "class_bond_1_1_stack_frame.html#a6427c6b53cfaf1313264315075242893", null ],
       [ "StackFrame", "class_bond_1_1_stack_frame.html#a9a489d984184c57dcddd319c2c373620", null ],
       [ "GetArg", "class_bond_1_1_stack_frame.html#a807a4f78cab0cc55d3cd89feded825b6", null ],
+      [ "GetCallerLocation", "class_bond_1_1_stack_frame.html#a769371ac2f33d77d9396f45bd98ad146", null ],
       [ "GetCollector", "class_bond_1_1_stack_frame.html#a1b5fddec4c4385f16b9b4525f546ce06", null ],
       [ "GetCollector", "class_bond_1_1_stack_frame.html#a99a9cc3c855513402482336c79f8a298", null ],
       [ "GetNativeUserData", "class_bond_1_1_stack_frame.html#a7dc2cdbdc7fad9b35c3a55dfc5cf3dff", null ],

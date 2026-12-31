@@ -95,10 +95,11 @@ var searchData=
   ['istypedefinition_92',['IsTypeDefinition',['../class_bond_1_1_symbol.html#a63f5d9711d29dbfb77e22c7f7a8d9346',1,'Bond::Symbol']]],
   ['isunaddressablelvalue_93',['IsUnaddressableLValue',['../class_bond_1_1_type_descriptor.html#a4eddd58d79bbc079c92fec2df09490b7',1,'Bond::TypeDescriptor']]],
   ['isupper_94',['IsUpper',['../namespace_bond.html#a13c983d5cb9e248e8edbb3b7588e341e',1,'Bond']]],
-  ['isvaluedefined_95',['IsValueDefined',['../class_bond_1_1_type_and_value.html#ab2eccb917213d5377536d0be583be11a',1,'Bond::TypeAndValue']]],
-  ['isvaluetype_96',['IsValueType',['../class_bond_1_1_type_descriptor.html#a21edc684c14f0360ce9f229611415aad',1,'Bond::TypeDescriptor']]],
-  ['isvoidpointertype_97',['IsVoidPointerType',['../class_bond_1_1_type_descriptor.html#a51f873b40aabfbb9ec8519316d89385e',1,'Bond::TypeDescriptor']]],
-  ['isvoidtype_98',['IsVoidType',['../class_bond_1_1_type_descriptor.html#aaf1df0123ffa12983dbae0f484de26f6',1,'Bond::TypeDescriptor::IsVoidType()'],['../class_bond_1_1_type_specifier.html#a9fb528e355713895e4c5b80a4d294e43',1,'Bond::TypeSpecifier::IsVoidType()']]],
-  ['isxdigit_99',['IsXDigit',['../namespace_bond.html#a6eb8421fde780eb50c719d485cf3f519',1,'Bond']]],
-  ['iterator_100',['Iterator',['../class_bond_1_1_auto_stack_1_1_iterator.html#a1b89014878b9de0f436e2d1b793e9f0f',1,'Bond::AutoStack::Iterator']]]
+  ['isvalid_95',['IsValid',['../struct_bond_1_1_source_location.html#a142d4cb5889b9c6f4f3e9452b04a7785',1,'Bond::SourceLocation']]],
+  ['isvaluedefined_96',['IsValueDefined',['../class_bond_1_1_type_and_value.html#ab2eccb917213d5377536d0be583be11a',1,'Bond::TypeAndValue']]],
+  ['isvaluetype_97',['IsValueType',['../class_bond_1_1_type_descriptor.html#a21edc684c14f0360ce9f229611415aad',1,'Bond::TypeDescriptor']]],
+  ['isvoidpointertype_98',['IsVoidPointerType',['../class_bond_1_1_type_descriptor.html#a51f873b40aabfbb9ec8519316d89385e',1,'Bond::TypeDescriptor']]],
+  ['isvoidtype_99',['IsVoidType',['../class_bond_1_1_type_descriptor.html#aaf1df0123ffa12983dbae0f484de26f6',1,'Bond::TypeDescriptor::IsVoidType()'],['../class_bond_1_1_type_specifier.html#a9fb528e355713895e4c5b80a4d294e43',1,'Bond::TypeSpecifier::IsVoidType()']]],
+  ['isxdigit_100',['IsXDigit',['../namespace_bond.html#a6eb8421fde780eb50c719d485cf3f519',1,'Bond']]],
+  ['iterator_101',['Iterator',['../class_bond_1_1_auto_stack_1_1_iterator.html#a1b89014878b9de0f436e2d1b793e9f0f',1,'Bond::AutoStack::Iterator']]]
 ];

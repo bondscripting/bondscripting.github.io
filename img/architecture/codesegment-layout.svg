@@ -21,7 +21,7 @@ text { font-family: Arial, Helvetica, sans-serif; font-size: 13px; fill: #202020
 <rect class="meta" x="230" y="40" width="300" height="32"/>
 <text class="c" x="380" y="61">CodeSegment object</text>
 <rect class="meta" x="230" y="72" width="300" height="32"/>
-<text class="c" x="380" y="93">ConstantTable (one per CBO)</text>
+<text class="c" x="380" y="93">ConstantTables (one per CBO)</text>
 <rect class="meta" x="230" y="104" width="300" height="32"/>
 <text class="c" x="380" y="125">32-bit and 64-bit constants</text>
 <rect class="meta" x="230" y="136" width="300" height="32"/>

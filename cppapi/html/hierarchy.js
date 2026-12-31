@@ -117,6 +117,7 @@ var hierarchy =
     [ "Bond::CboValidator::Result", "struct_bond_1_1_cbo_validator_1_1_result.html", null ],
     [ "Bond::ReturnSignature", "struct_bond_1_1_return_signature.html", null ],
     [ "Bond::SemanticAnalyzer", "class_bond_1_1_semantic_analyzer.html", null ],
+    [ "Bond::SourceLocation", "struct_bond_1_1_source_location.html", null ],
     [ "Bond::StackFrame", "class_bond_1_1_stack_frame.html", null ],
     [ "Bond::StdioFileHandle", "class_bond_1_1_stdio_file_handle.html", null ],
     [ "Bond::Stream", "class_bond_1_1_stream.html", [

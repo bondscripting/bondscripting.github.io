@@ -46,6 +46,7 @@
 <li class="toc_h2"><a href="#native_functions">Native Functions</a></li>
 <li class="toc_h3"><a href="#native_workflow">Declaring, Generating and Registering</a></li>
 <li class="toc_h3"><a href="#native_impl">Implementing Native Functions</a></li>
+<li class="toc_h3"><a href="#native_typed">Binding Plain C++ Functions</a></li>
 <li class="toc_h3"><a href="#native_manual">Writing a Binding Collection by Hand</a></li>
 <li class="toc_h2"><a href="#static_initializers">Running Static Initializers</a></li>
 <li class="toc_h2"><a href="#vm">Creating a Virtual Machine</a></li>
@@ -97,17 +98,16 @@
 <p>Bond builds as a library named <span class="token">bond</span>, static by default. The build also produces the command line tools, which an application typically uses in its build to compile its scripts. There are several ways to build Bond and link it into an application.</p>
 
 <h3 id="cmake_subproject">CMake Subproject</h3>
-<p>For an application that is built with CMake, the simplest way to use Bond is to add its source tree as a subdirectory and link the <span class="token">bond_lib</span> target:</p>
-<pre class="code"># Bond's tests and utilities are not needed by the application.
-set(BOND_BUILD_TESTS OFF CACHE BOOL "" FORCE)
-set(BOND_BUILD_TEST_FRAMEWORK OFF CACHE BOOL "" FORCE)
-set(BOND_BUILD_UTILS OFF CACHE BOOL "" FORCE)
-add_subdirectory(external/bond)
+<p>For an application that is built with CMake, the simplest way to use Bond is to add its source tree as a subdirectory and link the <span class="token">Bond::bond</span> target:</p>
+<pre class="code">add_subdirectory(external/bond)
 
 add_executable(mygame main.cpp)
-target_link_libraries(mygame PRIVATE bond_lib)</pre>
-<p>Linking <span class="token">bond_lib</span> provides everything an application needs to compile against Bond: the include path, the <span class="token">BOND_ASSERTS_ENABLED=0</span> definition in all configurations except Debug, the <span class="token">BOND_SHARED</span> definition when Bond is a <a href="#shared">shared library</a>, and on MSVC, the debugger visualizers for Bond's types.</p>
-<p>The tools remain available as the targets <span class="token">bondc</span>, <span class="token">bond</span>, <span class="token">bondd</span> and <span class="token">prettyprint</span>. They are only built if something depends on them, so leaving <span class="token">BOND_BUILD_TOOLS</span> on costs nothing. It allows the application's build to compile its scripts with the freshly built <span class="token">bondc</span>, as the <a href="#example">complete example</a> does. When cross-compiling, <span class="token">bondc</span> must instead be built separately for the build machine.</p>
+target_link_libraries(mygame PRIVATE Bond::bond)</pre>
+<p>Linking <span class="token">Bond::bond</span> provides everything an application needs to compile against Bond: the include path, the C++17 requirement, the definitions of the <a href="#configuration">configuration macros</a> with which the library is compiled, the <span class="token">BOND_SHARED</span> definition when Bond is a <a href="#shared">shared library</a>, and on MSVC, the debugger visualizers for Bond's types.</p>
+<p>Bond's tools, tests and utilities are left out by default when Bond is added to another project. Turn on <span class="token">BOND_BUILD_TOOLS</span> to allow the application's build to compile its scripts with a freshly built <span class="token">bondc</span>, as the <a href="#example">complete example</a> does:</p>
+<pre class="code">set(BOND_BUILD_TOOLS ON CACHE BOOL "" FORCE)
+add_subdirectory(external/bond)</pre>
+<p>The tools are then available as the targets <span class="token">bondc</span>, <span class="token">bond</span>, <span class="token">bondd</span> and <span class="token">bond_prettyprint</span>. They are only built if something depends on them. When cross-compiling, <span class="token">bondc</span> must instead be built separately for the build machine.</p>
 
 <h3 id="prebuilt">Linking a Prebuilt Library</h3>
 <p>Bond can also be built on its own, and the resulting library linked like any other third party library. With CMake, run the following from the root of the Bond repository:</p>
@@ -119,7 +119,7 @@ cmake --build build --config Release --target bond_lib tools</pre>
 <li><b>Make.</b> Link one of the provided Makefiles, for example <span class="token">ln -s Makefile.gcc Makefile</span>, then run <span class="token">make</span> for the library and <span class="token">make tools</span> for the tools. They are written to <span class="token">build/lib/bond.a</span> and <span class="token">build/bin</span>.</li>
 <li><b>Visual Studio.</b> Open <span class="token">vs/bond.slnx</span> in Visual Studio 2026 with the Desktop development with C++ workload. The library is written to <span class="token">build/&lt;Configuration&gt;/lib</span>.</li>
 </ul>
-<p>To compile the application, add Bond's <span class="token">include</span> directory to its include path, link the library, and on Windows also link <span class="token">shell32</span>. The application must be compiled with the same <a href="#configuration">configuration macros</a> as the library. In particular, CMake and Visual Studio build the Release library with <span class="token">BOND_ASSERTS_ENABLED=0</span>, so the application must define it too.</p>
+<p>To compile the application, add Bond's <span class="token">include</span> directory to its include path, link the library, and on Windows also link <span class="token">shell32</span>. The application must be compiled with the same <a href="#configuration">configuration macros</a> as the library. CMake and Visual Studio build the Release library with <span class="token">BOND_ASSERTS_ENABLED=0</span>, so define it in the application too.</p>
 
 <h3 id="own_build">Adding the Sources to Your Own Build</h3>
 <p>Bond has no dependencies besides the C++ standard library, so its sources can also be compiled directly as part of the application's own build system. Compile every <span class="token">source/*.cpp</span> file as C++17, with both <span class="token">include</span> and <span class="token">source</span> on the include path. On MSVC, also compile with <span class="token">/utf-8</span>, and link <span class="token">shell32</span> on Windows. The application's own code only needs <span class="token">include</span>.</p>
@@ -127,24 +127,26 @@ cmake --build build --config Release --target bond_lib tools</pre>
 <h3 id="shared">Shared Library</h3>
 <p>Bond can also be built as a shared library by configuring CMake with <span class="token">-DBUILD_SHARED_LIBS=ON</span>. A few additional rules apply:</p>
 <ul>
-<li>Code that uses the shared library must be compiled with <span class="token">BOND_SHARED</span> defined. CMake does this automatically for targets that link <span class="token">bond_lib</span>.</li>
+<li>Code that uses the shared library must be compiled with <span class="token">BOND_SHARED</span> defined. CMake does this automatically for targets that link <span class="token">Bond::bond</span>.</li>
 <li>On Windows, <span class="token">bond.dll</span> must be found at run time, typically by placing it next to the executable.</li>
 <li>Compile the application with the same compiler, standard library and build configuration as the library, because Bond's public types use standard library containers.</li>
 <li>Native bindings that are compiled <i>into</i> a shared library and exported from it must be generated with <span class="token">bondc -e BOND_API -x bond/conf.h</span>, so that their declarations are exported. Bindings compiled into the application itself need neither option.</li>
 </ul>
 
 <h3 id="configuration">Configuration Macros</h3>
-<p>Bond's compile-time configuration is defined in <span class="token">bond/conf.h</span>. Each macro can be overridden on the command line, or in a header named by <span class="token">USER_BOND_CONFIG_HEADER</span>, which <span class="token">conf.h</span> includes before giving the macros their default values.</p>
+<p>Bond's compile-time configuration is defined in <span class="token">bond/conf.h</span>. Each macro can be overridden on the command line, or in a header named by <span class="token">BOND_USER_CONFIG_HEADER</span>, which <span class="token">conf.h</span> includes before giving the macros their default values.</p>
 <table>
 <tr><th>Macro</th><th>Default</th><th>Effect</th></tr>
 <tr><td><span class="token">BOND_RUNTIME_CHECKS_ENABLED</span></td><td>1</td><td>Validates the use of the runtime API, such as the types and number of arguments passed to and read from functions, and the use of null streams by the Standard Library. Violations throw a <span class="token">Bond::Exception</span>. Disabling the checks removes their overhead, but makes mistakes undefined behavior.</td></tr>
+<tr><td><span class="token">BOND_INTERRUPTS_ENABLED</span></td><td>0</td><td>Allows an application to stop running Bond code, such as an infinite loop, with <span class="token">VM::RequestInterrupt()</span>. See <a href="#errors">Handling Errors</a>. It adds a check to the branch instructions of which loops are made, so it is off by default.</td></tr>
 <tr><td><span class="token">BOND_ASSERTS_ENABLED</span></td><td>1</td><td>Enables Bond's internal consistency checks. CMake and Visual Studio set it to 0 in all configurations except Debug.</td></tr>
 <tr><td><span class="token">BOND_FILESYSTEM_PREFIX</span></td><td><span class="token">""</span></td><td>A string prepended to every file name opened by a <span class="token">StdioStreamFactory</span>.</td></tr>
 <tr><td><span class="token">BOND_MAX_PATH_LENGTH</span></td><td>1024</td><td>The maximum length of a file path, in bytes. Longer paths fail to open.</td></tr>
 <tr><td><span class="token">BOND_PATH_SEPARATOR</span>, <span class="token">BOND_PATH_SEPARATOR_CHAR</span></td><td><span class="token">"\\"</span> on Windows, <span class="token">"/"</span> elsewhere</td><td>The file path separator, as a string and as a character. They must be overridden together.</td></tr>
 </table>
 <div class="warning">
-<p><b>The library and the application must be compiled with the same configuration.</b> Parts of the runtime, such as <span class="token">StackFrame::GetArg()</span> and <span class="token">InvocationStackFrame::PushArg()</span>, are templates that are compiled into the application, and their behavior depends on these macros. The simplest way to keep the configuration consistent is to set it in a header named by <span class="token">USER_BOND_CONFIG_HEADER</span>, or with CMake, as public compile definitions of the library, for example <span class="token">target_compile_definitions(bond_lib PUBLIC BOND_RUNTIME_CHECKS_ENABLED=0)</span>.</p>
+<p><b>The library and the application must be compiled with the same configuration.</b> Parts of the runtime, such as <span class="token">StackFrame::GetArg()</span> and <span class="token">Invocation::PushArg()</span>, are templates that are compiled into the application, and their behavior depends on these macros, as does the layout of some of Bond's classes. With CMake, use the <span class="token">BOND_RUNTIME_CHECKS</span>, <span class="token">BOND_INTERRUPTS</span> and <span class="token">BOND_USER_CONFIG_HEADER</span> options, which apply to Bond and to every target that links it, for example <span class="token">set(BOND_RUNTIME_CHECKS OFF CACHE BOOL "" FORCE)</span>. With other build systems, the simplest way to keep the configuration consistent is to set it in a header named by <span class="token">BOND_USER_CONFIG_HEADER</span>.</p>
+<p>To detect most mismatches, invoke <span class="token">BOND_CHECK_LIBRARY_CONFIGURATION()</span>, declared in <span class="token">bond/systems/configuration.h</span>, when the application starts. It throws a <span class="token">Bond::Exception</span> if the application's configuration differs from that of the library.</p>
 </div>
 
 <h2 id="compiling">Compiling Bond Source</h2>
@@ -235,9 +237,9 @@ size_t Compile(Bond::Allocator &allocator, const char *const *fileNames, size_t 
 Bond::CodeSegmentHandle codeSegment;
 {
     Bond::CboLoader cboLoader(allocator);
-    Bond::LoadAllLibs(cboLoader);                       // The Bond Standard Library.
-    cboLoader.AddNativeBinding(HOST_BINDING_COLLECTION); // The application's native functions.
-    Bond::StdioInputStream hostCbo("host.cbo");          // Throws if the file cannot be opened.
+    Bond::AddAllLibs(cboLoader);                                   // The Bond Standard Library.
+    cboLoader.AddNativeBindingCollection(HOST_BINDING_COLLECTION); // The application's native functions.
+    Bond::StdioInputStream hostCbo("host.cbo");                    // Throws if the file cannot be opened.
     Bond::StdioInputStream gameCbo("game.cbo");
     cboLoader.AddCboFile(hostCbo);
     cboLoader.AddCboFile(gameCbo);
@@ -245,12 +247,13 @@ Bond::CodeSegmentHandle codeSegment;
 } // The loader and the CBO streams are no longer needed.</pre>
 <ul>
 <li><b>Inputs.</b> CBO files are added either as input streams or as buffers in memory, with <span class="token">AddCboFile(data, size)</span>. The loader only refers to them, and to the native binding collections, until <span class="token">Load()</span> copies what it needs into the code segment. They must therefore stay valid until <span class="token">Load()</span> returns, but not longer. Scoping the loader in a block, as above, releases everything that loading needed.</li>
-<li><b>The Standard Library.</b> Its compiled code and native bindings are built into the runtime library. <span class="token">LoadAllLibs()</span> adds all of it. Alternatively, functions such as <span class="token">LoadLibIo()</span> and <span class="token">LoadLibMath()</span> add individual libraries. In that case, add every library whose include file the application's scripts include, directly or indirectly. For example, <span class="token">io.bond</span> includes <span class="token">memory.bond</span>.</li>
+<li><b>The Standard Library.</b> Its compiled code and native bindings are built into the runtime library. <span class="token">AddAllLibs()</span> adds all of it. Alternatively, functions such as <span class="token">AddLibIo()</span> and <span class="token">AddLibMath()</span> add individual libraries. In that case, add every library whose include file the application's scripts include, directly or indirectly. For example, <span class="token">io.bond</span> includes <span class="token">memory.bond</span>.</li>
 <li><b>Order.</b> Static initializers run in the order in which their CBO files were added. Add libraries before the code that depends on them.</li>
 <li><b>Allocators.</b> The code segment is allocated from the loader's allocator. The second constructor, <span class="token">CboLoader(tempAllocator, permAllocator)</span>, uses separate allocators for the temporary data of loading and for the long-lived code segment.</li>
-<li><b>Errors.</b> <span class="token">Load()</span> throws a <span class="token">Bond::Exception</span> if a CBO file is malformed, was compiled for a different pointer size or format version, or if a function or global is defined twice, a referenced name is not defined, or a native function has no binding.</li>
+<li><b>Errors.</b> <span class="token">Load()</span> throws a <span class="token">Bond::Exception</span> if a CBO file is malformed, was compiled for a different pointer size or format version, or if a function or global is defined twice, a referenced name is not defined, or a native function has no binding or is bound to a C++ function with a different signature.</li>
 </ul>
-<p>The <span class="token">CodeSegmentHandle</span> returned by <span class="token">Load()</span> owns the code segment and frees it when it is destroyed. The code segment must outlive every VM that uses it, so declare the handle before the VMs. Its functions are looked up with <span class="token">GetFunction()</span>, and its global constants with <span class="token">GetDataEntry()</span>, by qualified name with the elements separated by dots, such as <span class="token">"Game.Score"</span>. Both return null if there is no such name.</p>
+<p>The <span class="token">CodeSegmentHandle</span> returned by <span class="token">Load()</span> owns the code segment and frees it when it is destroyed. The code segment must outlive every VM that uses it, so declare the handle before the VMs. Its functions are looked up with <span class="token">FindFunction()</span>, and its global constants with <span class="token">FindDataEntry()</span>, by qualified name with the elements separated by dots, such as <span class="token">"Game.Score"</span>. Both return null if there is no such name.</p>
+<p>The value of a global constant is read with <span class="token">GetData()</span>, for example <span class="token">codeSegment-&gt;GetData&lt;int32_t&gt;("Game.BONUS")</span>. It throws a <span class="token">Bond::Exception</span> if there is no such constant or, with <a href="#configuration">runtime checks</a> enabled, if its type does not match. A constant that is set by a static initializer reads as zero until the <a href="#static_initializers">static initializers</a> have run.</p>
 
 <h2 id="native_functions">Native Functions</h2>
 <p>Native functions are Bond functions implemented in C++. They are how Bond scripts call into the application. The Bond side of native functions and structs, the C++ functions that implement them and the naming conventions for member functions, getters and setters are described in the <a href="language.html#native_blocks">Native Blocks</a> section of the language reference. This section describes how they fit into an application.</p>
@@ -314,11 +317,25 @@ void Log(Bond::StackFrame &amp;frame)
 <li><b>Types.</b> <span class="token">GetArg&lt;T&gt;(index)</span> must use the C++ type that corresponds to the parameter's Bond type, as listed under <a href="language.html#primitive_types">Primitive Types</a>. For example, <span class="token">int</span> is <span class="token">int32_t</span>, <span class="token">long</span> is <span class="token">int64_t</span> and <span class="token">bool</span> is <span class="token">uint8_t</span>. Integer types match any Bond integer type of the same size, regardless of signedness. Pointers are passed as pointers, and structs can be passed and returned by value as any trivially copyable C++ type of the same size. With <a href="#configuration">runtime checks</a> enabled, a mismatch throws a <span class="token">Bond::Exception</span>.</li>
 <li><b>Member functions.</b> For native member functions, getters and setters, argument 0 is the <span class="token">this</span> pointer. See <a href="language.html#native_bindings">Implementing and Binding Native Code</a>.</li>
 <li><b>The VM.</b> <span class="token">frame.GetVM()</span> returns the VM executing the call. From it, a native function can get the VM's allocator with <span class="token">GetAllocator()</span>, its standard streams with <span class="token">GetStdOut()</span>, <span class="token">GetStdErr()</span> and <span class="token">GetStdIn()</span>, its <span class="token">StreamFactory</span>, and its <span class="token">CodeSegment</span>.</li>
-<li><b>Application state.</b> Bond has no global variables, and native functions receive only their StackFrame. To reach application state, a native function can use state of its own that is keyed by the VM, or the script can pass it a pointer that it received from the application.</li>
+<li><b>Application state.</b> Bond has no global variables. To reach application state, a native function can call <span class="token">frame.GetVM().GetUserData()</span>, which returns the pointer that the application passed to the VM's <a href="#vm">constructor</a> or to <span class="token">VM::SetUserData()</span>. A script can also pass along a pointer that it received from the application.</li>
 <li><b>Allocating on behalf of the caller.</b> Memory that should live until the calling Bond function returns can be registered with the <span class="token">Collector</span> of the caller's frame, <span class="token">frame.GetVM().GetCallerStackFrame().GetCollector()</span>. This is how the Standard Library's collected allocation and stream functions work; see <span class="token">source/libmemory.cpp</span>. It is the basis of <a href="language.html#sbrm">scope-based resource management</a>.</li>
-<li><b>Errors.</b> <span class="token">frame.GetVM().RaiseError(format, ...)</span> throws a <span class="token">Bond::Exception</span> whose message is followed by a dump of the Bond call stack.</li>
+<li><b>Errors.</b> <span class="token">frame.GetVM().RaiseError(code, format, ...)</span> throws a <span class="token">Bond::Exception</span> whose message is followed by a dump of the Bond call stack. A native function that rejects invalid arguments should use the code <span class="token">Bond::Exception::SCRIPT_ERROR</span>.</li>
 <li><b>Calling back into Bond.</b> A native function can <a href="#calling">call Bond functions</a> on the same VM. An error raised in the nested call propagates through the native function, so it must be exception-safe.</li>
 </ul>
+
+<h3 id="native_typed">Binding Plain C++ Functions</h3>
+<p>Native functions can also be implemented by plain C++ functions, which receive their arguments as parameters rather than through a StackFrame. The application declares them in a header of its own:</p>
+<pre class="code">// hostnatives.h
+#include &lt;cstdint&gt;
+
+namespace Host
+{
+int32_t GetLevel();
+void Log(const char *message);
+}</pre>
+<p>The header is passed to <span class="token">bondc</span> with the <span class="token">-t</span> option:</p>
+<pre class="code">bondc -o host.cbo -b HOST_BINDING_COLLECTION -c hostbindings.cpp -h hostbindings.h -i hostbindings.h -t hostnatives.h host.bond</pre>
+<p>The generated source file then includes the header and binds each function with <span class="token">Bond::BindNative</span>, which converts the arguments and the return value. The types follow the same rules as those of <span class="token">GetArg()</span>, and the signatures are checked once, when the code is loaded. A function that needs its StackFrame can have an additional first parameter of type <span class="token">Bond::StackFrame &amp;</span>. See <a href="language.html#native_typed_functions">Plain C++ Functions</a> in the language reference for further details.</p>
 
 <h3 id="native_manual">Writing a Binding Collection by Hand</h3>
 <p>A binding collection is just an array of name and function pairs, so it can also be written by hand, for example for a few functions in a test:</p>
@@ -329,7 +346,8 @@ void Log(Bond::StackFrame &amp;frame)
 };
 
 const Bond::NativeBindingCollection HOST_BINDING_COLLECTION = {HOST_BINDINGS, 2};</pre>
-<p>Names are fully qualified, with their elements separated by dots. Generated bindings are less error-prone, since they are always consistent with the Bond declarations.</p>
+<p>Names are fully qualified, with their elements separated by dots. For a plain C++ function, replace the pair with <span class="token">Bond::BindNative&lt;&amp;Host::Log&gt;("Host.Log")</span>, which is declared in <span class="token">bond/api/bindnative.h</span>. Generated bindings are less error-prone, since they are always consistent with the Bond declarations.</p>
+<p>A binding can also hold a pointer to user data, as an optional third element or as the second argument of <span class="token">BindNative()</span>. A native function reads it with <span class="token">frame.GetNativeUserData()</span>, which allows one C++ function to implement several native functions.</p>
 
 <h2 id="static_initializers">Running Static Initializers</h2>
 <p>Global constants whose values are only known at run time, such as <span class="token">const int BONUS = Square(10);</span>, are initialized by <i>static initializers</i>, which the compiler generates. The application must run them, once, after loading and before calling any other Bond function:</p>
@@ -354,17 +372,18 @@ Bond::VM vm(allocator, *codeSegment, 64 * 1024, nullptr, &amp;outStream, &amp;er
 <tr><td><span class="token">stackSize</span></td><td>The size of the VM's stack in bytes, which is fixed for the lifetime of the VM. The <span class="token">bond</span> tool uses 256 kB by default.</td></tr>
 <tr><td><span class="token">stdIn</span>, <span class="token">stdOut</span>, <span class="token">stdErr</span></td><td>Optional. The streams returned by the Standard Library's <span class="token">StdIn()</span>, <span class="token">StdOut()</span> and <span class="token">StdErr()</span>. Any <span class="token">InputStream</span> or <span class="token">OutputStream</span> will do, so output can be redirected to a log or captured in memory.</td></tr>
 <tr><td><span class="token">streamFactory</span></td><td>Optional. The factory through which the Standard Library opens files. A <span class="token">StdioStreamFactory</span> opens files on disk, optionally relative to a root path. A custom factory can restrict or redirect the files that scripts can access.</td></tr>
+<tr><td><span class="token">userData</span></td><td>Optional. A pointer for the application's own use, which native functions read with <span class="token">VM::GetUserData()</span>, for example to find the game object on whose behalf the VM runs.</td></tr>
 </table>
 <ul>
 <li><b>Missing streams.</b> The streams and the factory default to null. With runtime checks enabled, a script that uses a missing stream, or that opens a file without a factory, fails with a <span class="token">Bond::Exception</span>. Without runtime checks, it crashes. Pass the streams that the application's scripts are expected to use.</li>
 <li><b>Lifetimes.</b> The VM owns none of the objects passed to it. The allocator, the code segment, the streams and the factory must all outlive it.</li>
-<li><b>Stack size.</b> Creating a VM makes exactly one allocation: its stack. The stack must hold the deepest chain of calls the scripts make. Each Bond call also uses the native stack of the thread that runs the VM, so a very large VM stack used for deep recursion can overflow the native stack first. See <a href="architecture.html#pitfalls">Pitfalls</a>.</li>
+<li><b>Stack size.</b> Creating a VM makes exactly one allocation: its stack. The stack must hold the deepest chain of calls the scripts make. Each Bond call also uses the native stack of the thread that runs the VM. Once a call into the VM has used 512 kB of it, the next Bond call throws a <span class="token">Bond::Exception</span>, even if there is room left on the VM's stack. The limit can be changed with <span class="token">VM::SetNativeStackLimit()</span>, and must be lowered for threads with small stacks. See <a href="architecture.html#pitfalls">Pitfalls</a>.</li>
 <li><b>Many VMs, many threads.</b> Any number of VMs can share one code segment, each costing only its stack. A VM must only be used by one thread at a time, and Bond performs no synchronization. See <a href="architecture.html#sharing">Sharing a Code Segment Between VMs</a>.</li>
 </ul>
 
 <h2 id="calling">Calling Bond Functions</h2>
 <p>The simplest way to call a Bond function is <span class="token">VM::CallFunction()</span>, which takes a pointer to where the return value is stored, followed by the arguments. <span class="token">VM::CallVoidFunction()</span> does the same for functions that return <span class="token">void</span>. Functions can be identified by name, but looking them up once and reusing the <span class="token">const Function *</span> avoids a binary search on every call:</p>
-<pre class="code">const Bond::Function *score = codeSegment-&gt;GetFunction("Game.Score");
+<pre class="code">const Bond::Function *score = codeSegment-&gt;FindFunction("Game.Score");
 if (score != nullptr)
 {
     int32_t result = 0;
@@ -372,33 +391,45 @@ if (score != nullptr)
 }
 
 vm.CallVoidFunction("Game.Reset");</pre>
-<p>When the arguments are not all known in one place, an <span class="token">InvocationStackFrame</span> builds the call argument by argument:</p>
+<p>When the signature of a function is known in advance, a <span class="token">FunctionRef</span> is more convenient. It looks up the function and checks its signature once, when it is constructed, and is then called like a C++ function:</p>
+<pre class="code">#include "bond/vm/functionref.h"
+
+const Bond::FunctionRef&lt;int32_t(int32_t)&gt; score(*codeSegment, "Game.Score");
+const int32_t result = score(vm, 5);</pre>
+<p>The constructor throws a <span class="token">Bond::Exception</span> if there is no such function or if its signature does not match. A FunctionRef is valid for the lifetime of the code segment, and can be used with every VM that executes it.</p>
+<p>When the arguments are not all known in one place, an <span class="token">Invocation</span> builds the call argument by argument:</p>
 <pre class="code">int32_t result = 0;
 {
-    Bond::InvocationStackFrame frame(vm, *score, &amp;result);
-    frame.PushArg(int32_t(5));
-    frame.Call();
+    Bond::Invocation invocation(vm, *score, &amp;result);
+    invocation.PushArg(int32_t(5));
+    invocation.Call();
 }</pre>
-<p>An InvocationStackFrame pushes a frame onto the VM's call stack when it is constructed and pops it when it is destroyed, so it should be a local variable that goes out of scope right after the call.</p>
+<p>An Invocation pushes a frame onto the VM's call stack when it is constructed and pops it when it is destroyed, so it should be a local variable that goes out of scope right after the call.</p>
 <ul>
 <li><b>Argument types.</b> Arguments follow the same rules as <a href="#native_impl">native function arguments</a>. Use fixed-width types, such as <span class="token">int32_t(5)</span> rather than <span class="token">5L</span>, whose size differs between platforms. Pointers to the application's data can be passed directly. Bond reads and writes through them like C does, without conversion or copying.</li>
-<li><b>Return types.</b> Integers smaller than 32 bits are returned widened to 32 bits, so a Bond function that returns <span class="token">bool</span>, <span class="token">char</span> or <span class="token">short</span> must be received in an <span class="token">int32_t</span> or a <span class="token">uint32_t</span>. With runtime checks enabled, a smaller integer type is rejected at compile time.</li>
+<li><b>Return types.</b> Integers smaller than 32 bits are returned widened to 32 bits, so a Bond function that returns <span class="token">bool</span>, <span class="token">char</span> or <span class="token">short</span> must be received in an <span class="token">int32_t</span> or a <span class="token">uint32_t</span>. With runtime checks enabled, a smaller integer type is rejected at compile time. A FunctionRef converts the value back, so its signature uses the function's own return type, such as <span class="token">bool</span> or <span class="token">int16_t</span>.</li>
 <li><b>Checks.</b> With runtime checks enabled, a wrong number of arguments, or a wrong argument or return type, throws a <span class="token">Bond::Exception</span> before the function runs. For example: <span class="token">Attempt to call a function with incorrect return address type. Expected 'int32_t'.</span></li>
 <li><b>Entry points.</b> Bond has no fixed entry point. An application calls whatever functions it chooses, any number of times. The <span class="token">bond</span> tool, for example, calls <span class="token">main</span> with either no parameters or <span class="token">argc</span> and <span class="token">argv</span>, depending on its signature; see <span class="token">tools/bond.cpp</span>.</li>
 </ul>
 
 <h2 id="errors">Handling Errors</h2>
-<p>All runtime errors are reported by throwing a <span class="token">Bond::Exception</span>. One handler around loading and calling covers everything:</p>
+<p>Runtime errors are reported by throwing a <span class="token">Bond::Exception</span>. The exception to this rule is a failure to allocate memory, which is reported by throwing <span class="token">std::bad_alloc</span>. Handling both around loading and calling covers everything:</p>
 <pre class="code">try
 {
     // Load, create the VM, run static initializers and call functions.
 }
 catch (const Bond::Exception &amp;e)
 {
-    fprintf(stderr, "%s\n", e.GetMessage());
+    fprintf(stderr, "%s: %s\n", e.GetCodeName(), e.GetMessageText());
+}
+catch (const std::bad_alloc &amp;)
+{
+    fprintf(stderr, "Out of memory\n");
 }</pre>
 <ul>
-<li>Errors raised while Bond code runs include a dump of the Bond call stack in the message. The message is stored in a fixed buffer of <span class="token">Exception::MESSAGE_BUFFER_LENGTH</span> bytes inside the exception, so very long messages are truncated.</li>
+<li><span class="token">GetCode()</span> identifies the kind of error, such as <span class="token">Bond::Exception::INVALID_CBO</span>, <span class="token">STACK_OVERFLOW</span> or <span class="token">SCRIPT_ERROR</span>, so that an application can tell errors apart without parsing the message.</li>
+<li>Errors raised while Bond code runs include a dump of the Bond call stack in the message. The message is stored in a fixed buffer of <span class="token">Exception::MESSAGE_BUFFER_LENGTH</span> bytes inside the exception, so very long messages are truncated, and the frames in the middle of a deep call stack are omitted.</li>
+<li>When Bond is built with <span class="token">BOND_INTERRUPTS_ENABLED</span>, another thread can stop a script that runs for too long by calling <span class="token">VM::RequestInterrupt()</span>. The interrupted call throws a <span class="token">Bond::Exception</span> with the code <span class="token">INTERRUPTED</span>. Call <span class="token">VM::ClearInterrupt()</span> before using the VM again.</li>
 <li>As the exception propagates, the VM's call stack is restored and collected resources are released, so the VM can be used again for further calls. Memory that the script allocated with <span class="token">Allocate()</span> and had not freed is leaked, as in C.</li>
 <li>Bond has no exception handling of its own, and a Bond function cannot catch an error. See <a href="architecture.html#errors">Errors</a>.</li>
 </ul>
@@ -467,8 +498,8 @@ int main()
         Bond::CodeSegmentHandle codeSegment;
         {
             Bond::CboLoader cboLoader(allocator);
-            Bond::LoadAllLibs(cboLoader);
-            cboLoader.AddNativeBinding(HOST_BINDING_COLLECTION);
+            Bond::AddAllLibs(cboLoader);
+            cboLoader.AddNativeBindingCollection(HOST_BINDING_COLLECTION);
             Bond::StdioInputStream hostCbo("host.cbo");
             Bond::StdioInputStream gameCbo("game.cbo");
             cboLoader.AddCboFile(hostCbo);
@@ -485,7 +516,7 @@ int main()
         codeSegment-&gt;CallStaticInitializers(vm);
 
         // 4. Look up a function once, then call it.
-        const Bond::Function *score = codeSegment-&gt;GetFunction("Game.Score");
+        const Bond::Function *score = codeSegment-&gt;FindFunction("Game.Score");
         if (score == nullptr)
         {
             fprintf(stderr, "Game.Score not found\n");
@@ -497,7 +528,7 @@ int main()
     }
     catch (const Bond::Exception &amp;e)
     {
-        fprintf(stderr, "%s\n", e.GetMessage());
+        fprintf(stderr, "%s\n", e.GetMessageText());
         return 1;
     }
 
@@ -510,9 +541,7 @@ project(BondExample LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-set(BOND_BUILD_TESTS OFF CACHE BOOL "" FORCE)
-set(BOND_BUILD_TEST_FRAMEWORK OFF CACHE BOOL "" FORCE)
-set(BOND_BUILD_UTILS OFF CACHE BOOL "" FORCE)
+set(BOND_BUILD_TOOLS ON CACHE BOOL "" FORCE)
 add_subdirectory(external/bond)
 
 # Compile the scripts and generate the native bindings with bondc.
@@ -533,7 +562,7 @@ add_custom_command(
 
 add_executable(example main.cpp ${GEN_DIR}/hostbindings.cpp ${GEN_DIR}/game.cbo)
 target_include_directories(example PRIVATE ${GEN_DIR})
-target_link_libraries(example PRIVATE bond_lib)</pre>
+target_link_libraries(example PRIVATE Bond::bond)</pre>
 <p>Listing <span class="token">game.cbo</span> among the sources of the executable makes the build generate it, even though it is not compiled. The CBO files are written to the build directory, and the program opens them by relative path, so run it from there. With a multi-configuration generator, such as Visual Studio's, the executable is in a subdirectory for the configuration:</p>
 <pre class="code">cmake -S . -B build
 cmake --build build --config Release
@@ -546,11 +575,11 @@ Result: 115</pre>
 
 <h2 id="misc">Other Things Worth Knowing</h2>
 <ul>
-<li><b>Custom allocators.</b> All of Bond's memory goes through the <span class="token">Allocator</span> interface. An implementation provides <span class="token">Allocate()</span>, <span class="token">AllocateAligned()</span>, <span class="token">Free()</span> and <span class="token">FreeAligned()</span>. The provided <span class="token">DefaultAllocator</span> uses <span class="token">new</span> and <span class="token">delete</span>. It counts outstanding allocations, which <span class="token">GetNumAllocations()</span> returns, making it easy to check for leaks in tests. The count is not synchronized, so the DefaultAllocator is not thread-safe.</li>
+<li><b>Custom allocators.</b> All of Bond's memory goes through the <span class="token">Allocator</span> interface. An implementation provides <span class="token">Allocate()</span>, <span class="token">AllocateAligned()</span>, <span class="token">Free()</span> and <span class="token">FreeAligned()</span>. The provided <span class="token">DefaultAllocator</span> uses <span class="token">new</span> and <span class="token">delete</span>. It counts outstanding allocations, which <span class="token">GetNumOutstandingAllocations()</span> returns, making it easy to check for leaks in tests. The count is not synchronized, so the DefaultAllocator is not thread-safe.</li>
 <li><b>Custom stream factories.</b> Every file that the compiler or the Standard Library opens goes through a <span class="token">StreamFactory</span>. Factories can be chained through their delegate factory, as the compiler example does.</li>
 <li><b>UTF-8 console output on Windows.</b> Bond strings are UTF-8. A console application on Windows can create a <span class="token">Bond::Utf8ConsoleOutput</span> object, declared in <span class="token">bond/tools/commandline.h</span>, to make the console display UTF-8 output while it exists. Libraries that embed Bond should leave the console to their host application.</li>
 <li><b>Versions.</b> <span class="token">bond/version.h</span> defines the version of Bond, <span class="token">Bond::VERSION_STRING</span>, and the range of CBO format versions the runtime can load.</li>
-<li><b>Debugging.</b> With MSVC, the CMake build embeds debugger visualizers for Bond's types, such as VMs and stack frames. While a VM is stopped in a native debugger, <span class="token">BondDebugDumpCallStack(&amp;vm)</span> returns its Bond call stack as a string. The <span class="token">bondd</span> tool disassembles CBO files, and the <span class="token">@ pc</span> offsets in call stack dumps refer to its listings.</li>
+<li><b>Debugging.</b> With MSVC, the CMake build embeds debugger visualizers for Bond's types, such as VMs and stack frames. While a VM is stopped in a native debugger, <span class="token">BondDebugDumpCallStack(&amp;vm)</span> returns its Bond call stack as a string. The <span class="token">bondd</span> tool disassembles CBO files, and the <span class="token">@ pc</span> offsets in call stack dumps refer to its listings. Code compiled with <span class="token">bondc -g</span> includes line number tables, so that call stack dumps also show source files and lines. The generated bytecode is the same with and without them.</li>
 </ul>
 
 <br>

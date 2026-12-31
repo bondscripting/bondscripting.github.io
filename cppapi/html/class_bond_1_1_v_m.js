@@ -27,5 +27,6 @@ var class_bond_1_1_v_m =
     [ "RaiseError", "class_bond_1_1_v_m.html#a1287e8198945bb972320506f1f67b544", null ],
     [ "SetNativeStackLimit", "class_bond_1_1_v_m.html#ab94f854675c62dc705494683ee9f080b", null ],
     [ "SetUserData", "class_bond_1_1_v_m.html#a9c66e074a5c2d442e710778e68347764", null ],
-    [ "Invocation", "class_bond_1_1_v_m.html#a89b27441a420a7bfb98445620511bd04", null ]
+    [ "Invocation", "class_bond_1_1_v_m.html#a89b27441a420a7bfb98445620511bd04", null ],
+    [ "StackFrame", "class_bond_1_1_v_m.html#a97d8ed08ddcf9dcc973f7e29b74a992f", null ]
 ];

@@ -117,7 +117,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('struct_bond_1_
 </div><!--header-->
 <div class="contents">
 
-<p>The constant tables of a single CBO, which are referenced by index from the bytecode of its functions.  
+<p>The constant tables of a single CBO, which are referenced by index from the bytecode of its functions, and its debug information.  
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;bond/vm/codesegment.h&gt;</code></p>
@@ -132,10 +132,28 @@ Public Attributes</h2></td></tr>
 <tr class="memdesc:ab989f87c52e634201e7a74fdd147d7eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">The table of string constants.  <br /></td></tr>
 <tr class="memitem:a448573ac1d94c1b3a9d1797696a2bd79" id="r_a448573ac1d94c1b3a9d1797696a2bd79"><td class="memItemLeft">const <a class="el" href="class_bond_1_1_qualified_name.html">QualifiedName</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a448573ac1d94c1b3a9d1797696a2bd79">mQualifiedNameTable</a></td></tr>
 <tr class="memdesc:a448573ac1d94c1b3a9d1797696a2bd79"><td class="mdescLeft">&#160;</td><td class="mdescRight">The table of qualified names of the symbols referenced by the CBO.  <br /></td></tr>
+<tr class="memitem:a38a9138f72470c7f5ff9c341f691a174" id="r_a38a9138f72470c7f5ff9c341f691a174"><td class="memItemLeft">const DebugInfo *&#160;</td><td class="memItemRight"><a class="el" href="#a38a9138f72470c7f5ff9c341f691a174">mDebugInfo</a></td></tr>
+<tr class="memdesc:a38a9138f72470c7f5ff9c341f691a174"><td class="mdescLeft">&#160;</td><td class="mdescRight">The debug information of the functions of the CBO, or null if it was compiled without it. Its contents are private to the library and are read by <a class="el" href="struct_bond_1_1_function.html#ab3b4c8429fda65c843373b494ff973a3" title="Finds the source line from which an instruction was generated.">Function::FindSourceLocation</a>.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>The constant tables of a single CBO, which are referenced by index from the bytecode of its functions. </p>
+<div class="textblock"><p>The constant tables of a single CBO, which are referenced by index from the bytecode of its functions, and its debug information. </p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="a38a9138f72470c7f5ff9c341f691a174" name="a38a9138f72470c7f5ff9c341f691a174"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a38a9138f72470c7f5ff9c341f691a174">&#9670;&#160;</a></span>mDebugInfo</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const DebugInfo* Bond::ConstantTables::mDebugInfo</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The debug information of the functions of the CBO, or null if it was compiled without it. Its contents are private to the library and are read by <a class="el" href="struct_bond_1_1_function.html#ab3b4c8429fda65c843373b494ff973a3" title="Finds the source line from which an instruction was generated.">Function::FindSourceLocation</a>. </p>
+
+</div>
+</div>
 <a id="a448573ac1d94c1b3a9d1797696a2bd79" name="a448573ac1d94c1b3a9d1797696a2bd79"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a448573ac1d94c1b3a9d1797696a2bd79">&#9670;&#160;</a></span>mQualifiedNameTable</h2>
 

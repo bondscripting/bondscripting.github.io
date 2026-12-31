@@ -43,6 +43,7 @@
 <li class="toc_h3"><a href="#diff_unreachable_code">Unreachable code is an error</a></li>
 <li class="toc_h3"><a href="#diff_no_function_pointers">No function pointers</a></li>
 <li class="toc_h3"><a href="#diff_no_variadic_functions">No variadic functions</a></li>
+<li class="toc_h3"><a href="#diff_omitted_constructs">No type aliases, unions, gotos or bit-fields</a></li>
 <li class="toc_h3"><a href="#diff_namespaces">Namespaces</a></li>
 <li class="toc_h3"><a href="#diff_member_functions">Structs can have member functions</a></li>
 <li class="toc_h3"><a href="#diff_no_globals">No global or static variables</a></li>
@@ -57,6 +58,7 @@
 <li class="toc_h4"><a href="#compiler_directives">Compiler Directives</a></li>
 <li class="toc_h4"><a href="#identifiers">Identifiers</a></li>
 <li class="toc_h4"><a href="#keywords">Keywords</a></li>
+<li class="toc_h4"><a href="#reserved_keywords">Reserved Keywords</a></li>
 <li class="toc_h4"><a href="#primitive_types">Primitive Types</a></li>
 <li class="toc_h5"><a href="#boolean_type">Boolean Type</a></li>
 <li class="toc_h5"><a href="#integer_types">Integer Types</a></li>
@@ -85,6 +87,7 @@
 <li class="toc_h5"><a href="#sizeof_operator"><span class="token">sizeof</span> and <span class="token">alignof</span> Operators</a></li>
 <li class="toc_h5"><a href="#operator_precedence">Operator Precedence</a></li>
 <li class="toc_h5"><a href="#evaluation_order">Order of Evaluation</a></li>
+<li class="toc_h5"><a href="#constant_expressions">Constant Expressions</a></li>
 <li class="toc_h3"><a href="#statements">Statements</a></li>
 <li class="toc_h4"><a href="#expression_statements">Expression Statements</a></li>
 <li class="toc_h4"><a href="#declarative_statements">Declarative Statements</a></li>
@@ -117,6 +120,7 @@
 <li class="toc_h4"><a href="#native_functions">Native Functions</a></li>
 <li class="toc_h4"><a href="#native_structs">Native Structs</a></li>
 <li class="toc_h4"><a href="#native_bindings">Implementing and Binding Native Code</a></li>
+<li class="toc_h5"><a href="#native_typed_functions">Plain C++ Functions</a></li>
 </ul>
 
 <h2 id="differences_with_c">Notable Differences With C</h2>
@@ -198,7 +202,10 @@ while (count > 0) // OK.</pre>
 <p>Indeed, the Bond language makes no provisions for function pointers.</p>
 
 <h4 id="diff_no_variadic_functions">No variadic functions</h4>
-<p>Adding support for variadic functions involves work that has not been tackled. Bond may have variadic functions someday, but for the time being, that work is not planned.</p>
+<p>Bond does not support variadic functions. Every call must pass exactly as many arguments as the function has parameters. Where C would use <span class="token">printf</span>, Bond code chains calls instead, such as <span class="token">Bond::StdOut()-&gt;PrintStr("x is: ")-&gt;PrintI(x)</span>.</p>
+
+<h4 id="diff_omitted_constructs">No type aliases, unions, gotos or bit-fields</h4>
+<p>Bond has no equivalent of C's <span class="token">typedef</span>, <span class="token">union</span> and <span class="token">goto</span>, and struct members cannot be bit-fields.</p>
 
 <h4 id="diff_namespaces">Namespaces</h4>
 <p>Bond has namespaces that serve the same purpose as C++ namespaces, which is to prevent name collisions. All declarations of the Bond standard library are in the <span class="token">Bond</span> namespace.</p>
@@ -361,12 +368,22 @@ int main()
 }</pre>
 
 <h4 id="identifiers">Identifiers</h4>
-<p>Identifiers are names for symbols such as variables, functions and types defined in code. Identifiers consist of any sequence of ASCII letters (<span class="token">a</span> to <span class="token">z</span> and <span class="token">A</span> to <span class="token">Z</span>), digits and underscores ('_'), with the exception that the first character cannot be a digit. Also, keywords are reserved and cannot be used as identifiers. Identifiers are case sensitive.</p>
+<p>Identifiers are names for symbols such as variables, functions and types defined in code. Identifiers consist of any sequence of ASCII letters (<span class="token">a</span> to <span class="token">z</span> and <span class="token">A</span> to <span class="token">Z</span>), digits and underscores ('_'), with the exception that the first character cannot be a digit. Also, <a href="#keywords">keywords</a> and <a href="#reserved_keywords">reserved keywords</a> cannot be used as identifiers. Identifiers are case sensitive.</p>
 
 <h4 id="keywords">Keywords</h4>
 <p>Keywords are reserved by the language and have special meaning for the compiler. The following is a list of all Bond keywords.</p>
 
 <div class="code"><p>alignof bool break case cast char const continue default do double else enum false float for if include int long namespace native null return short sizeof struct switch this true uchar uint ulong ushort using void while</p></div>
+
+<h4 id="reserved_keywords">Reserved Keywords</h4>
+<p>In addition to the keywords above, the following words are reserved. They have no meaning in Bond, but they cannot be used as identifiers, and the compiler reports an error wherever one of them appears outside of a comment or a literal.</p>
+
+<div class="code"><p>assert auto catch class defer delegate delete export extern function goto import inline interface new offsetof operator private public static static_assert template throw try typedef typeof union virtual yield</p></div>
+
+<p>Reserving these words is a precaution that keeps them out of existing code. It does not mean that a corresponding feature is planned. Since identifiers are case sensitive, names such as <span class="token">Assert</span> and <span class="token">Delete</span> are not affected.</p>
+
+<pre class="code">int delete = 1; // Error: delete is a reserved keyword.
+int Delete = 1; // OK.</pre>
 
 <h4 id="primitive_types">Primitive Types</h4>
 <p>Bond is a statically typed language, so every variable and expression has a type known at compile time. The type of a value describes how much space it occupies in memory, how that memory is interpreted and what operations and range of values are valid. At the core of the type system are the primitive types. Primitive types are predefined in the language and are named by their reserved keyword. The type system is actually much more vast and the remaining types are covered in the <a href="#data_types">Data Types</a> section.</p>
@@ -645,7 +662,15 @@ double d = b * c;        // Multiplication: d is -12.0.
 double e = d / a;        // Division: e is -6.0.
 int remainder = 23 % 10; // Modulo division: remainder is 3.</pre>
 
-<p>Modulo division, which is applicable only to integers, produces the remainder of a division.</p>
+<p>Dividing an integer by another produces an integer. The fractional part of the quotient is discarded, so the result is rounded toward zero. Modulo division, which is applicable only to integers, produces the remainder of that division. The remainder has the same sign as the left operand.</p>
+
+<pre class="code">int a = 7 / 2;      // a is 3.
+int b = -7 / 2;     // b is -3.
+int c = -7 % 2;     // c is -1.
+int d = 7 % -2;     // d is 1.
+double e = 7 / 2.0; // e is 3.5, since 7 is converted to a double (see below).</pre>
+
+<p>Integer arithmetic wraps around when the result does not fit in its type, for signed as well as unsigned types. For example, adding <span class="token">1</span> to the largest <span class="token">int</span> produces the smallest <span class="token">int</span>. Floating-point arithmetic follows the IEEE 754 standard, so dividing by zero produces an infinity or a NaN. In contrast, dividing an integer by zero is undefined behaviour, as is dividing the smallest <span class="token">int</span> or <span class="token">long</span> by <span class="token">-1</span>. This applies to modulo division too. Bond does not check for these cases at runtime, and they typically crash the program.</p>
 
 <p>The <span class="token">+</span> and <span class="token">-</span> operators can also be used as unary operators and appear before their lone operand. The <span class="token">-</span> operator negates its operand, meaning that it is equivalent to multiplying the operand by <span class="token">-1</span>. The <span class="token">+</span> operator is equivalent to multiplying its operand by <span class="token">1</span>, which leaves it intact. It is not particularly useful and is only included in the language for completeness. The operand of both operators undergoes integer promotion (see below), so negating a <span class="token">short</span> produces an <span class="token">int</span>. Negating an unsigned value is allowed and wraps around, as in C, so <span class="token">-1u</span> is the largest <span class="token">uint</span>.</p>
 
@@ -826,6 +851,8 @@ a >> 3;      // Result is 11111111111111111111111111110000, ones inserted on the
 
 <p>Both operands of the bit shifting operators must be integers, but unlike the other binary operators, they are not converted to a common type. The type of the result is the type of the left operand after integer promotion (see <a href="#arithmetic_conversions">Usual Arithmetic Conversions</a>). For example, shifting a <span class="token">uchar</span> produces an <span class="token">int</span>, and shifting a <span class="token">uint</span> by an <span class="token">int</span> produces a <span class="token">uint</span>.</p>
 
+<p>The number of positions must not be negative, and it must be less than the number of bits in the type of the result, which is 32 for <span class="token">int</span> and <span class="token">uint</span>, and 64 for <span class="token">long</span> and <span class="token">ulong</span>. As in C, shifting by any other number of positions is undefined behaviour.</p>
+
 <h5 id="compound_assignment_operators">Compound Assignment Operators</h5>
 <p>There are ten compound assignment operators that, in addition to performing an operation, assign the result to the variable or memory location (see <a href="#array_types">Arrays</a> and <a href="#pointer_types">Pointers</a>) described by the left operand. These operators do not introduce any new operations, they just provide convenient shorthand notation. See the table below for an overview of all of the compound assignment operators.</p>
 
@@ -952,6 +979,20 @@ int c = cast&lt;int&gt;(a + b) + 5; // cast&lt;int&gt;(1.5 + 2.6) + 5
 
 <p>A cast can convert between any two numeric types and between any two pointer types. A struct value can only be cast to its own type. Casts between pointers and integers and between <span class="token">bool</span> and numeric types are not allowed. To obtain a <span class="token">bool</span> from a number, compare it instead (e.g. <span class="token">x != 0</span>).</p>
 
+<p>Converting a floating-point value to an integer type discards the fractional part. The result is undefined if the remaining value does not fit in the integer type. Converting an integer to a smaller integer type keeps only the low-order bits of the value, and converting between a signed and an unsigned type of the same size leaves the bits unchanged.</p>
+
+<pre class="code">int a = cast&lt;int&gt;(-2.9);  // a is -2.
+char b = cast&lt;char&gt;(300); // b is 44, the value of the low-order 8 bits of 300.
+uint c = cast&lt;uint&gt;(-1);  // c is 4294967295, the largest uint.</pre>
+
+<p>The <span class="token">[]</span>, <span class="token">.</span> and <span class="token">-&gt;</span> operators cannot directly follow a cast. To apply one of them to the result of a cast, wrap the cast in parentheses.</p>
+
+<pre class="code">int GetX(void *ptr)
+{
+    // return cast&lt;Point *&gt;(ptr)-&gt;x; would be an error.
+    return (cast&lt;Point *&gt;(ptr))-&gt;x;
+}</pre>
+
 <h5 id="sizeof_operator"><span class="token">sizeof</span> and <span class="token">alignof</span> Operators</h5>
 <p>The sizeof operator is used to evaluate the size in bytes of a value of a given type. It can be expressed in two forms as follows:</p>
 
@@ -967,6 +1008,8 @@ sizeofDouble = sizeof(4.0 + 2.0); // equivalent to sizeof&lt;double&gt;.
 
 uint alignofDouble = alignof&lt;double&gt;; // doubles align on 8 byte memory address boundaries.
 alignofDouble = alignof(4.0 + 2.0); // equivalent to alignof&lt;double&gt;.</pre>
+
+<p>The result of both operators is a <a href="#constant_expressions">constant expression</a> of type <span class="token">uint</span>. The size of a pointer depends on the platform for which the code is compiled: it is 8 bytes with the <span class="token">-p64</span> option of <span class="token">bondc</span> and 4 bytes with the <span class="token">-p32</span> option. By default, it is the size of a pointer in <span class="token">bondc</span> itself. The size of an <a href="#array_types">array</a> is that of all of its elements. Unlike C, a <a href="#string_literals">string literal</a> is a pointer rather than an array, so <span class="token">sizeof "Hello"</span> evaluates to the size of a pointer.</p>
 
 <h5 id="operator_precedence">Operator Precedence</h5>
 <p>Since expressions can contain several operators, there are rules that determine the order in which operators are evaluated. These rules are analogous to the way that multiplication takes precedence over addition in arithmetic. Likewise, parentheses can be used to make the evaluation order explicit. The following table enumerates the precedence and associativity of Bond operators. Note that it includes some operators that will be covered in later sections of this document.</p>
@@ -1161,6 +1204,33 @@ x -= Double(&amp;x); // Double(&amp;x) makes x 10 before x is read, so x is 10 -
 
 <p>The order in which the operands of the other binary operators (such as <span class="token">+</span> or <span class="token">&lt;</span>) and the arguments of a function call are evaluated is unspecified. A program must not depend on it.</p>
 
+<h5 id="constant_expressions">Constant Expressions</h5>
+<p>A constant expression is an expression whose value is determined by the compiler. One is required for the length of an <a href="#array_types">array</a>, the value of an <a href="#enum_types">enumerator</a> and the value of a <a href="#switch_statements">case label</a>. A constant expression can consist of the following:</p>
+
+<ul>
+<li>Boolean, numeric and character <a href="#literal_constants">literal constants</a>.</li>
+<li>Enumerators.</li>
+<li>Variables of a primitive or enumerated type that are declared <span class="token">const</span> and initialized with a constant expression.</li>
+<li>The <span class="token">sizeof</span> and <span class="token">alignof</span> operators.</li>
+<li>Casts to a primitive or enumerated type, and the arithmetic, relational, logical, bitwise, bit shifting and ternary operators, when their operands are constant expressions.</li>
+</ul>
+
+<p>Assignments, the increment and decrement operators, the comma operator and function calls are not allowed. The elements of an array and the members of a struct are not constant expressions either, even if the array or struct is <span class="token">const</span>. An integer division by zero has no value, so it is an error where a constant expression is required.</p>
+
+<pre class="code">const int COLUMNS = 8;
+const int ROWS = COLUMNS / 2;
+const int[2] SIZES = {3, 4};
+
+void Example()
+{
+    const int count = ROWS + 1;
+    int[ROWS * COLUMNS] a = {}; // OK.
+    int[count] b = {};          // OK.
+    int[Factorial(3)] c = {};   // Error: function calls are not allowed.
+    int[SIZES[0]] d = {};       // Error: an element of an array is not a constant expression.
+    int[COLUMNS / 0] e = {};    // Error: the length has no value.
+}</pre>
+
 <h3 id="statements">Statements</h3>
 
 <h4 id="expression_statements">Expression Statements</h4>
@@ -1190,6 +1260,20 @@ int sum = a + b; // a and b are still 10 and 40 respectively.
 
 // The following would be an error because c no longer exists.
 // sum += c;</pre>
+
+<p>A variable can have the same name as a variable of an enclosing block, a function parameter or a symbol declared outside of the function, in which case it hides the other one until the end of its own block. However, two variables declared in the same block cannot have the same name, nor can a variable declared directly in the body of a function have the same name as one of the function's parameters.</p>
+
+<pre class="code">int Example(int n)
+{
+    int a = 1;
+    {
+        int a = 2; // OK: hides the a declared above.
+        int n = 3; // OK: hides the parameter.
+    }
+    int a = 4;     // Error: a is already declared in this block.
+    int n = 5;     // Error: n is already declared as a parameter.
+    return a + n;
+}</pre>
 
 <h4 id="if_statements"><span class="token">if</span> Statements</h4>
 <p>An if statement allows part of a program to be executed conditionally based on the evaluation of a boolean expression. The basic syntax for an if statement is the following, where <span class="token">if</span> and <span class="token">else</span> are reserved keywords:</p>
@@ -1270,7 +1354,7 @@ else
     default_statements
 }</pre>
 
-<p>The switch statement works by evaluating the <span class="token">control_expression</span> once, which must be of an integer type of 32 bits or less (i.e. <span class="token">char</span>, <span class="token">uchar</span>, <span class="token">short</span>, <span class="token">ushort</span>, <span class="token">int</span>, <span class="token">uint</span> or an <a href="#enum_types">enumerated type</a>), then comparing the result against the values next to each case label looking for an exact match. The values (<span class="token">value_1</span>, <span class="token">value_2</span> and so forth) must be integer constant expressions of 32 bits or less that can be evaluated at compile time, such as literals, constant variables, enumerators or arithmetic on those (so <span class="token">case 1L:</span> is an error). Each value may only appear once, there may be at most one default label, and a switch statement must contain at least one label. When a match is found, the statements following the matching case label are executed. When a break statement is encountered, execution resumes after the switch statement. If no exact value is matched, the statements following the default label are executed. If no exact match is found and there is no default label, then none of the statements contained within the switch statement are executed and execution resumes after the switch statement.</p>
+<p>The switch statement works by evaluating the <span class="token">control_expression</span> once, which must be of an integer type of 32 bits or less (i.e. <span class="token">char</span>, <span class="token">uchar</span>, <span class="token">short</span>, <span class="token">ushort</span>, <span class="token">int</span>, <span class="token">uint</span> or an <a href="#enum_types">enumerated type</a>), then comparing the result against the values next to each case label looking for an exact match. The values (<span class="token">value_1</span>, <span class="token">value_2</span> and so forth) must be integer <a href="#constant_expressions">constant expressions</a> of 32 bits or less that can be evaluated at compile time, such as literals, constant variables, enumerators or arithmetic on those (so <span class="token">case 1L:</span> is an error). Each value may only appear once, there may be at most one default label, and a switch statement must contain at least one label. When a match is found, the statements following the matching case label are executed. When a break statement is encountered, execution resumes after the switch statement. If no exact value is matched, the statements following the default label are executed. If no exact match is found and there is no default label, then none of the statements contained within the switch statement are executed and execution resumes after the switch statement.</p>
 
 <p>Unlike C, execution cannot fall through from one group of statements to the next. Each group must end with a jump statement: a <span class="token">break</span>, a <span class="token">return</span>, or a <span class="token">continue</span> if the switch statement is inside a loop. A statement that always jumps, such as an if statement whose two branches both end with a jump statement, is also acceptable. To execute the same statements for several values, place several labels before them.</p>
 
@@ -1409,7 +1493,7 @@ b is: 6</pre>
 
 <p>If a continue or break statement appears within nested loops, its effect applies only to the innermost loop. It is an error to use a continue statement outside the body of a loop or to use a break statement outside the body of a loop or a switch statement.</p>
 
-<p>Since execution never proceeds past a jump statement to the statement that follows it in the same block, any such statement could never be executed. Bond reports unreachable code like this as an error. The same applies to a statement that follows an <span class="token">if</span> statement whose two branches both end with a jump statement, and to a statement that follows a <span class="token">switch</span> statement with a default label whose sections all end with a <span class="token">return</span> statement.</p>
+<p>Since execution never proceeds past a jump statement to the statement that follows it in the same block, any such statement could never be executed. Bond reports unreachable code like this as an error. The same applies to a statement that follows an <span class="token">if</span> statement whose two branches both end with a jump statement, to a statement that follows a <span class="token">switch</span> statement with a default label whose sections all end with a <span class="token">return</span> statement, and to a statement that follows a <span class="token">do</span>-<span class="token">while</span> loop that always returns (see <a href="#function_definitions">Function Definitions</a>).</p>
 
 <pre class="code">for (int i = 0; i &lt; 10; ++i)
 {
@@ -1430,9 +1514,9 @@ b is: 6</pre>
 
 <p>The first element of a function definition is its return type. When a function performs work and returns a result, the return type specifies the type of value that is returned. If the function does not return a value, then the return type should be specified using the <span class="token">void</span> keyword.</p>
 
-<p>The next element of a function definition is its name. As with variable names, the name must be a valid identifier that is not a reserved keyword. A function's name is used to call it when it is needed to perform work.</p>
+<p>The next element of a function definition is its name. As with variable names, the name must be a valid identifier that is not a reserved keyword. A function's name is used to call it when it is needed to perform work. As in C, functions cannot be overloaded: two functions in the same scope cannot have the same name, even if their parameters differ.</p>
 
-<p>Following the name is a parameter list. The parameter list is a comma separated list of variable declarations enclosed in parentheses. Each parameter holds a value passed to the function as one of its inputs. The parameter list may be empty if the function requires no inputs, however, the parentheses are not optional.</p>
+<p>Following the name is a parameter list. The parameter list is a comma separated list of variable declarations enclosed in parentheses. Each parameter holds a value passed to the function as one of its inputs. Every parameter must have a name and, unlike C++, a parameter cannot have a default value. The parameter list may be empty if the function requires no inputs, however, the parentheses are not optional. Unlike C, an empty parameter list cannot be written as <span class="token">(void)</span>.</p>
 
 <p>The final part of a function definition is the body. The body is a code block enclosed in curly braces, as we saw in the <a href="#compound_statements">Compound Statements</a> section, that contains all of the statements that perform the function's work.</p>
 
@@ -1562,9 +1646,9 @@ void TryToModifyAFunctionArgument()
 
 <p>The enumerator list consists of a comma separated list of enumerators. A comma following the last enumerator is allowed, but not required.</p>
 
-<p>An enumerator can be a single identifier. In that case its value is 0 if it is the first enumerator, or it takes the value of the previous enumerator + 1. Alternatively an enumerator can be an identifier followed by an equal sign and a constant expression. In that case it takes on the value of the constant expression, which must be an integer of 32 bits or less that can be evaluated at compile time. The expression may refer to other enumerators and constants.</p>
+<p>An enumerator can be a single identifier. In that case its value is 0 if it is the first enumerator, or it takes the value of the previous enumerator + 1. Alternatively an enumerator can be an identifier followed by an equal sign and a <a href="#constant_expressions">constant expression</a>. In that case it takes on the value of the constant expression, which must be an integer of 32 bits or less that can be evaluated at compile time. The expression may refer to other enumerators and constants.</p>
 
-<p>Enumerated types can be declared at file scope or within a namespace. As in C, the enumerators are not scoped by the name of the enumeration; they are placed directly in the enclosing scope (the file or namespace in which the enumeration is declared). They are therefore referred to as <span class="token">Moo</span>, not <span class="token">AnimalSound::Moo</span>, and their names must not clash with other names in that scope.</p>
+<p>Enumerated types can be declared at file scope or within a namespace, but not within a function or a struct. As in C, the enumerators are not scoped by the name of the enumeration; they are placed directly in the enclosing scope (the file or namespace in which the enumeration is declared). They are therefore referred to as <span class="token">Moo</span>, not <span class="token">AnimalSound::Moo</span>, and their names must not clash with other names in that scope.</p>
 
 <p>We can declare and initialize a variable of an enumerated type as we would a variable of any other type. In this case, we declare the type as <span class="token">AnimalSound</span>, and use the name of any one of the enumerators in the initializer. We could also have used any other expression, such as a function call, that resolves to an <span class="token">AnimalSound</span>.</p>
 
@@ -1578,7 +1662,7 @@ AnimalSound other = 1;    // OK: other is Oink.</pre>
 <h4 id="array_types">Array Types</h4>
 <p>An array is a collection of elements of the same type stored contiguously in memory. As noted in the <a href="#diff_type_declarations">Type Declarations</a> section, one notable difference between Bond and C is that all parts of a type descriptor, including array dimensions, appear before the variable name.</p>
 
-<p>An array type is written by placing the length in square brackets after the element type. The length must be an integer constant expression that can be evaluated at compile time, of an integer type of 32 bits or less, and it cannot be zero. Like any other local variable, an array must be initialized when it is declared; empty braces initialize all of its elements to zero.</p>
+<p>An array type is written by placing the length in square brackets after the element type. The length must be an integer <a href="#constant_expressions">constant expression</a> that can be evaluated at compile time, of an integer type of 32 bits or less, and it cannot be zero or negative. Like any other local variable, an array must be initialized when it is declared; empty braces initialize all of its elements to zero.</p>
 
 <pre class="code">int[5] numbers = {};
 float[10] samples = {};
@@ -1594,7 +1678,7 @@ char[32] buffer = {};</pre>
 int[] values = {1, 2, 3}; // Length is inferred as 3.
 int[] none = {};          // Error: the length cannot be inferred.</pre>
 
-<p>If the initializer list has fewer elements than the array, the remaining elements are initialized to zero. It is an error for it to have more elements than the array.</p>
+<p>If the initializer list has fewer elements than the array, the remaining elements are initialized to zero. It is an error for it to have more elements than the array. A comma following the last element is allowed, but not required.</p>
 
 <pre class="code">int[5] partial = {1, 2}; // Elements are 1, 2, 0, 0, 0.</pre>
 
@@ -1656,6 +1740,11 @@ for (int i = 0; i &lt; 5; ++i)
 
 <p>This declares a 2-by-3 array. The first dimension has 2 elements, each of which is an array of 3 integers. Note that the syntax <span class="token">int[2][3]</span> is equivalent to C's <span class="token">int matrix[2][3]</span>.</p>
 
+<p>Unlike C, the inner braces of an initializer list cannot be omitted. This also applies to the initializer lists of arrays of structs and of structs that contain arrays or other structs. If an inner list has fewer elements than the inner array, the remaining elements are initialized to zero.</p>
+
+<pre class="code">int[2][3] a = {1, 2, 3, 4, 5, 6}; // Error: the inner braces are missing.
+int[2][3] b = {{1}, {4}};         // The rows are 1, 0, 0 and 4, 0, 0.</pre>
+
 <p>Elements of a multidimensional array are accessed using successive applications of the index operator.</p>
 
 <pre class="code">int[2][3] m = {{1, 2, 3}, {4, 5, 6}};
@@ -1666,6 +1755,17 @@ m[0][1] = 20;      // Modify element at row 0, column 1.</pre>
 
 <pre class="code">int[2][3][4] cube = {};
 cube[0][1][2] = 42;</pre>
+
+<p>When a multidimensional array type appears as a parameter type, only the first dimension is converted to a pointer, so its length can be omitted. The other dimensions must match those of the array passed to the function.</p>
+
+<pre class="code">// The type of the parameter matrix is int[3] * const.
+void ClearFirstColumn(int[][3] matrix, int numRows)
+{
+    for (int i = 0; i &lt; numRows; ++i)
+    {
+        matrix[i][0] = 0;
+    }
+}</pre>
 
 <h4 id="pointer_types">Pointer Types</h4>
 
@@ -1694,7 +1794,7 @@ Bond::StdOut()-&gt;PrintStr(&quot;val is: &quot;)-&gt;PrintI(val)-&gt;PrintStr(&
 *ptr is: 32
 val is: 32</pre>
 
-<p>Pointers can point to multiple values stored contiguously in memory. An array is converted to a pointer to its first element when assigned to a pointer, as in the example below. Like with arrays, accessing the elements is done with the index operator <span class="token">[]</span>, but take care because pointers do not know how many elements they point to. Additionally, integer arithmetic can be performed on pointers. Adding an integer to or subtracting an integer from a pointer with the <span class="token">+</span>, <span class="token">-</span>, <span class="token">+=</span> and <span class="token">-=</span> operators moves it by that number of elements, and the <span class="token">++</span> and <span class="token">--</span> operators move it by one element. Subtracting two pointers gives the number of elements between them; both must point to the same type, though either may point to <span class="token">const</span>. The result of that subtraction is a <span class="token">long</span> when Bond runs with 64-bit pointers and an <span class="token">int</span> when it runs with 32-bit pointers, which is why the example below casts it to <span class="token">int</span>.</p>
+<p>Pointers can point to multiple values stored contiguously in memory. An array is converted to a pointer to its first element when assigned to a pointer, as in the example below. Like with arrays, accessing the elements is done with the index operator <span class="token">[]</span>, but take care because pointers do not know how many elements they point to. Additionally, integer arithmetic can be performed on pointers. Adding an integer to or subtracting an integer from a pointer with the <span class="token">+</span>, <span class="token">-</span>, <span class="token">+=</span> and <span class="token">-=</span> operators moves it by that number of elements, and the <span class="token">++</span> and <span class="token">--</span> operators move it by one element. A pointer cannot be subtracted from an integer. Subtracting two pointers gives the number of elements between them; both must point to the same type, though either may point to <span class="token">const</span>. The result of that subtraction is a <span class="token">long</span> when Bond runs with 64-bit pointers and an <span class="token">int</span> when it runs with 32-bit pointers, which is why the example below casts it to <span class="token">int</span>.</p>
 
 <pre class="code">int[5] data = {10, 20, 30, 40, 50};
 int *ptr = data;
@@ -1721,6 +1821,18 @@ ptr[2] is: 30
 ptr[2] is: 31
 ptr[2] is: 32
 distance is: 4</pre>
+
+<p>Pointers and arrays can be combined in the same type. Since all parts of a type appear before the variable name, an array of pointers and a pointer to an array differ only in the order of the <span class="token">*</span> and the square brackets. Whichever is closest to the variable name determines what the variable is.</p>
+
+<pre class="code">int a = 1;
+int b = 2;
+int[2][3] matrix = {{1, 2, 3}, {4, 5, 6}};
+
+int *[2] pointers = {&amp;a, &amp;b}; // An array of 2 pointers. C equivalent is: int *pointers[2].
+int[3] *rows = matrix;        // A pointer to an array of 3 ints. C equivalent is: int (*rows)[3].
+
+int c = *pointers[1];         // c is 2.
+int d = rows[1][2];           // d is 6.</pre>
 
 <p>As we saw in the <a href="#function_calls">Function Calls</a> section, functions receive copies of their arguments, therefore they cannot modify the original values. This limitation can be overcome by instead passing pointers.</p>
 
@@ -1809,7 +1921,7 @@ if (ptr != null)
 <p>A structure type, or struct, is a composite data type that groups related variables together under a single name. Unlike C, Bond structs can also contain member functions, a feature borrowed from C++.</p>
 
 <h5 id="struct_definitions">Defining Structures</h5>
-<p>A struct is declared using the <span class="token">struct</span> keyword followed by a name, a body enclosed in curly braces and a semicolon. The body contains a list of member variable declarations and member function definitions. Member variables and member functions can appear in any order within the body, and the body may be empty. Structs can be declared at file scope or within a namespace, but not within a function.</p>
+<p>A struct is declared using the <span class="token">struct</span> keyword followed by a name, a body enclosed in curly braces and a semicolon. The body contains a list of member variable declarations and member function definitions. Member variables and member functions can appear in any order within the body, and the body may be empty. Structs can be declared at file scope or within a namespace, but not within a function or another struct.</p>
 
 <pre class="code">struct Point
 {
@@ -1842,6 +1954,21 @@ if (ptr != null)
 };</pre>
 
 <p>Unlike C++, member variable declarations cannot have initializers, and member variables cannot be declared <span class="token">const</span>. Members are initialized when an instance is initialized, as described next.</p>
+
+<p>As in C, the member variables are stored in memory in the order in which they are declared, with padding inserted where it is needed to align them. However, the size and alignment of a struct are always at least 4 bytes, even if the struct is empty or all of its members are smaller. This matters when a struct is shared with C++ code, since the C++ struct must have the same layout.</p>
+
+<pre class="code">struct Mixed // Occupies 12 bytes.
+{
+    char a;  // At offset 0, followed by 3 bytes of padding.
+    int b;   // At offset 4.
+    short c; // At offset 8, followed by 2 bytes of padding.
+};
+
+struct Small // Occupies 4 bytes. The equivalent C struct occupies 2 bytes.
+{
+    char a;  // At offset 0.
+    char b;  // At offset 1, followed by 2 bytes of padding.
+};</pre>
 
 <h5 id="struct_instantiation">Instantiation and Initialization</h5>
 <p>A variable of a struct type is declared the same way as any other variable. The variable is called an instance of that struct type. Declaring a struct variable allocates memory for all of its members on the stack. Like any other local variable, it must be initialized; empty braces initialize all of its members to zero.</p>
@@ -2003,6 +2130,8 @@ c.x = 100;
 c.y = 200;
 c.radius = 50;</pre>
 
+<p>Unlike C++, a name cannot begin with the <span class="token">::</span> operator to refer explicitly to a symbol declared at file scope. When another symbol hides one declared at file scope, there is no other way to refer to the hidden symbol.</p>
+
 <h4 id="using_statements"><span class="token">using</span> Statements</h4>
 <p>The <span class="token">using</span> keyword provides a way to bring namespaced identifiers into the current scope without having to qualify them with the <span class="token">::</span> operator. There are two forms of using statements.</p>
 
@@ -2113,7 +2242,11 @@ int Example()
 <tr><td><span class="token">AllocateAlignedCollected</span></td><td><span class="token">memory.bond</span></td><td>An aligned block of memory</td></tr>
 <tr><td><span class="token">CreateInputStreamCollected</span></td><td><span class="token">io.bond</span></td><td>A file opened for reading, which is closed when released</td></tr>
 <tr><td><span class="token">CreateOutputStreamCollected</span></td><td><span class="token">io.bond</span></td><td>A file opened for writing, which is flushed and closed when released</td></tr>
+<tr><td><span class="token">CreateMemoryInputStreamCollected</span></td><td><span class="token">io.bond</span></td><td>A stream that reads from a block of memory</td></tr>
+<tr><td><span class="token">CreateMemoryOutputStreamCollected</span></td><td><span class="token">io.bond</span></td><td>A stream that writes to a block of memory</td></tr>
 </table>
+
+<p>Note that a stream that reads from or writes to a block of memory does not copy or free that memory, which must therefore outlive the stream.</p>
 
 <p>A resource acquired with one of these functions must not be released manually (e.g. a block of memory returned by <span class="token">Bond::AllocateCollected</span> must not be passed to <span class="token">Bond::Free</span>), and it must not be used after the function that acquired it has returned. In particular, a function must not return a pointer to collected memory that it allocated itself.</p>
 
@@ -2135,7 +2268,7 @@ int Example()
     return sum;
 }</pre>
 
-<p>Sometimes a function needs to allocate a resource on behalf of its caller, so that the resource outlives the function that allocated it. For that purpose, <span class="token">Bond::GetCollector</span> returns a pointer to the collector of the function that calls it, which can be passed to another function. The <span class="token">AllocateWithCollector</span>, <span class="token">AllocateAlignedWithCollector</span>, <span class="token">CreateInputStreamWithCollector</span> and <span class="token">CreateOutputStreamWithCollector</span> functions register the resource with the given collector rather than with the collector of their caller. If the given collector is <span class="token">null</span>, they use the collector of their caller.</p>
+<p>Sometimes a function needs to allocate a resource on behalf of its caller, so that the resource outlives the function that allocated it. For that purpose, <span class="token">Bond::GetCollector</span> returns a pointer to the collector of the function that calls it, which can be passed to another function. The <span class="token">AllocateWithCollector</span>, <span class="token">AllocateAlignedWithCollector</span>, <span class="token">CreateInputStreamWithCollector</span>, <span class="token">CreateOutputStreamWithCollector</span>, <span class="token">CreateMemoryInputStreamWithCollector</span> and <span class="token">CreateMemoryOutputStreamWithCollector</span> functions register the resource with the given collector rather than with the collector of their caller. If the given collector is <span class="token">null</span>, they use the collector of their caller.</p>
 
 <p>The following program demonstrates both techniques. <span class="token">MakeSquares</span> allocates an array that is registered with the collector of <span class="token">WriteSquares</span>, so the array remains valid after <span class="token">MakeSquares</span> returns. Both the array and the output file are released when <span class="token">WriteSquares</span> returns, despite <span class="token">WriteSquares</span> never freeing them explicitly.</p>
 
@@ -2269,7 +2402,7 @@ native
 <p>Accessing a member variable of a native struct, such as <span class="token">p.X</span> in the example above, calls a native getter function to read its value and a native setter function to assign it. As a consequence, the address of a member variable of a native struct cannot be taken. Member variables can be declared in both opaque and sized native structs.</p>
 
 <h4 id="native_bindings">Implementing and Binding Native Code</h4>
-<p>Every native function, member function, getter and setter is implemented in C++ by a function with the following signature, which receives its arguments and returns its value through a <span class="token">Bond::StackFrame</span>.</p>
+<p>Every native function, member function, getter and setter is implemented by a C++ function. There are two ways to write these functions. They can have the following signature, in which case they receive their arguments and return their value through a <span class="token">Bond::StackFrame</span>. Alternatively, they can be <a href="#native_typed_functions">plain C++ functions</a>, which are covered at the end of this section.</p>
 
 <pre class="code">void Function(Bond::StackFrame &amp;frame);</pre>
 
@@ -2295,6 +2428,7 @@ void Point2__Y__set(Bond::StackFrame &amp;frame);
 <p>The application implements these functions. Arguments are read with <span class="token">frame.GetArg&lt;Type&gt;(index)</span>, and the return value is set with <span class="token">frame.SetReturnValue(value)</span>. For member functions, getters and setters, argument 0 is the <span class="token">this</span> pointer and the declared parameters follow it. A setter receives the new value as argument 1.</p>
 
 <pre class="code">#include "geobindings.h"
+#include "bond/vm/vm.h"
 #include &lt;cmath&gt;
 
 namespace Geo
@@ -2339,13 +2473,75 @@ void Point2__X__set(Bond::StackFrame &amp;frame)
 <p>Finally, the application registers the binding collection with the <span class="token">Bond::CboLoader</span> that loads the compiled Bond code, which must include the CBO file containing the native declarations (<span class="token">geo.cbo</span> in this example). When the code is loaded, every native function is bound to its C++ implementation by name. Loading fails if a native function of the loaded code has no implementation, or if a binding names a function that is not a native function of the loaded code.</p>
 
 <pre class="code">Bond::CboLoader cboLoader(allocator);
-Bond::LoadAllLibs(cboLoader);                        // The Standard Bond Library.
-cboLoader.AddNativeBinding(GEO_BINDING_COLLECTION);  // The application's native functions.
-cboLoader.AddCboFile(geoCboStream);                  // geo.cbo
-cboLoader.AddCboFile(appCboStream);                  // The application's Bond code.
+Bond::AddAllLibs(cboLoader);                                   // The Standard Bond Library.
+cboLoader.AddNativeBindingCollection(GEO_BINDING_COLLECTION);  // The application's native functions.
+cboLoader.AddCboFile(geoCboStream);                            // geo.cbo
+cboLoader.AddCboFile(appCboStream);                            // The application's Bond code.
 Bond::CodeSegmentHandle codeSegmentHandle = cboLoader.Load();</pre>
 
 <p>Note that the <span class="token">bond</span> command line tool only binds the native functions of the Standard Bond Library, so programs that use other native functions must be run by an application that registers their bindings. <a href="embedding.html#native_functions">Embedding Bond</a> describes how an application does this, and how it <a href="embedding.html#loading">loads</a> and runs Bond code.</p>
+
+<h5 id="native_typed_functions">Plain C++ Functions</h5>
+<p>Native code can also be implemented by plain C++ functions, whose parameters and return types correspond to those of the Bond declarations. Bond then converts the arguments and the return value automatically. The application declares the functions in a header of its own, using the same names as above:</p>
+
+<pre class="code">// geonatives.h
+#include &lt;cstdint&gt;
+
+namespace Geo
+{
+
+struct Mesh;
+
+struct Point2
+{
+    int32_t x;
+    int32_t y;
+};
+
+double Hypot(double x, double y);
+int32_t Mesh__GetVertexCount(const Mesh *mesh);
+Mesh *LoadMesh(const char *fileName);
+void FreeMesh(Mesh *mesh);
+int32_t Point2__LengthSquared(const Point2 *p);
+int32_t Point2__X__get(const Point2 *p);
+void Point2__X__set(Point2 *p, int32_t x);
+int32_t Point2__Y__get(const Point2 *p);
+void Point2__Y__set(Point2 *p, int32_t y);
+
+}</pre>
+
+<p>The header is passed to <span class="token">bondc</span> with the <span class="token">-t</span> option:</p>
+
+<pre class="code">bondc -o geo.cbo -b GEO_BINDING_COLLECTION -c geobindings.cpp -h geobindings.h -i geobindings.h -t geonatives.h geo.bond</pre>
+
+<p>With this option, the generated header does not declare the functions. Instead, the generated source file includes <span class="token">geonatives.h</span> and binds each function with <span class="token">Bond::BindNative</span>, which is declared in <span class="token">bond/api/bindnative.h</span>. The implementations no longer need to access the stack frame:</p>
+
+<pre class="code">#include "geonatives.h"
+#include &lt;cmath&gt;
+
+namespace Geo
+{
+
+double Hypot(double x, double y)
+{
+    return std::hypot(x, y);
+}
+
+int32_t Point2__X__get(const Point2 *p)
+{
+    return p-&gt;x;
+}
+
+void Point2__X__set(Point2 *p, int32_t x)
+{
+    p-&gt;x = x;
+}
+
+// The remaining functions are implemented similarly.
+
+}</pre>
+
+<p>The C++ types that correspond to the primitive types are listed in the <a href="#primitive_types">Primitive Types</a> section. A function that needs its stack frame can have an additional first parameter of type <span class="token">Bond::StackFrame &amp;</span>, and functions of both kinds can be declared in the same header. Loading fails if the signature of a plain C++ function does not match the Bond declaration of the native function to which it is bound.</p>
 
 
 <br>
