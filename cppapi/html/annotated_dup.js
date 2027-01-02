@@ -15,6 +15,7 @@ var annotated_dup =
       [ "Collectable", "class_bond_1_1_collectable.html", "class_bond_1_1_collectable" ],
       [ "Collector", "class_bond_1_1_collector.html", "class_bond_1_1_collector" ],
       [ "CommandLineArgs", "class_bond_1_1_command_line_args.html", "class_bond_1_1_command_line_args" ],
+      [ "Compiler", "class_bond_1_1_compiler.html", "class_bond_1_1_compiler" ],
       [ "CompilerError", "class_bond_1_1_compiler_error.html", "class_bond_1_1_compiler_error" ],
       [ "CompilerErrorBuffer", "class_bond_1_1_compiler_error_buffer.html", "class_bond_1_1_compiler_error_buffer" ],
       [ "CompoundStatement", "class_bond_1_1_compound_statement.html", "class_bond_1_1_compound_statement" ],

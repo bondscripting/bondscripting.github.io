@@ -20,6 +20,7 @@ var hierarchy =
     ] ],
     [ "Bond::Collector", "class_bond_1_1_collector.html", null ],
     [ "Bond::CommandLineArgs", "class_bond_1_1_command_line_args.html", null ],
+    [ "Bond::Compiler", "class_bond_1_1_compiler.html", null ],
     [ "Bond::CompilerError", "class_bond_1_1_compiler_error.html", null ],
     [ "Bond::CompilerErrorBuffer", "class_bond_1_1_compiler_error_buffer.html", null ],
     [ "Bond::ConstantTables", "struct_bond_1_1_constant_tables.html", null ],
